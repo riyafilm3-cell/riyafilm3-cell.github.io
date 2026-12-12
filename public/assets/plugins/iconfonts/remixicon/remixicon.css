@@ -10,8 +10,8 @@
 */
 @font-face {
   font-family: "remixicon";
-  src: url('/public/assets/plugins/iconfonts/remixicon//public/assets/plugins/iconfonts/remixicon/fonts/remixicon.eot'); /* IE9*/
-  src: url('/public/assets/plugins/iconfonts/remixicon//public/assets/plugins/iconfonts/remixicon/fonts/remixicon.eot') format('embedded-opentype'), /* IE6-IE8 */
+  src: url('/public/assets/plugins/iconfonts/remixicon/fonts/remixicon.eot'); /* IE9*/
+  src: url('/public/assets/plugins/iconfonts/remixicon/fonts/remixicon.eot') format('embedded-opentype'), /* IE6-IE8 */
   url("/public/assets/plugins/iconfonts/remixicon//public/assets/plugins/iconfonts/remixicon/fonts/remixicon.woff2") format("woff2"),
   url("/public/assets/plugins/iconfonts/remixicon/fonts/remixicon.woff") format("woff"),
   url('/public/assets/plugins/iconfonts/remixicon/fonts/remixicon.ttf') format('truetype'); /* chrome, firefox, opera, Safari, Android, iOS 4.2+*/

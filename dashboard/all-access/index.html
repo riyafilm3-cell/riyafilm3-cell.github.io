@@ -1,0 +1,1667 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+
+    
+    <meta charset="UTF-8">
+    <meta name="csrf-token" content="pJELCvdzxLVTXG6ZoLNhv81ga0iMw6fdZnwpgDaq">
+    <meta name='viewport' content='width=device-width, initial-scale=1.0, user-scalable=0'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Photonweddifly">
+    <meta name="author" content="Givni Pvt. Ltd.">
+    <meta name="keywords" content="Photo Management">
+
+    
+    <link rel="shortcut icon" type="image/x-icon" href="/public/assets/images/brand/favicon.png" />
+
+    
+    <title>All-Access</title>
+
+    
+    <link id="style" href="/public/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+
+    
+    <link href="/public/assets/css/clean-switch.css" rel="stylesheet" />
+    <link href="/public/assets/css/style.css" rel="stylesheet" />
+    <link href="/public/assets/css/custom.css" rel="stylesheet" />
+    <link href="/public/assets/css/skin-modes.css" rel="stylesheet" />
+
+    
+    <link href="/public/assets/css/icons.css" rel="stylesheet" />
+
+    
+    <script src="/public/assets/js/jquery.min.js"></script>
+
+    
+    <link href="/vendor/cdn.jsdelivr.net/9ad4e69a4e.css" rel="stylesheet" />
+
+    
+    <link href="/vendor/releases.transloadit.com/23f61fc6f0.css" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css"
+        href="/vendor/cdnjs.cloudflare.com/fb023bae3b.css">
+
+    <link href="/public/plugins/sweetalert2/sweetalert2.min.css" rel="stylesheet">
+    <link href="/public/assets/plugins/icheck-material/icheck-material.min.css" rel="stylesheet">
+
+    <script src="/vendor/cdnjs.cloudflare.com/75816df71d.js"></script>
+
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#f00047">
+
+    
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    
+    <link href="/public/assets/iconfonts/boxicons/css/boxicons.min.css" rel="stylesheet" />
+    <link href="/vendor/unpkg.com/a61c7a1a85.css" rel="stylesheet" />
+
+    <style>
+        @media print {
+
+            header,
+            footer {
+                display: none;
+            }
+        }
+
+        /* ===== Global font across the user dashboard — Poppins (semi weight) ===== */
+        body.app,
+        body.app *:not(.fa):not(.fas):not(.far):not(.fab):not([class*="fa-"]):not(.material-icons):not(i):not(.typcn):not([class^="icon-"]):not([class*=" icon-"]) {
+            font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        }
+        body.app {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            font-weight: 400;
+        }
+        /* Soften heavy weights — semi, not heavy-bold */
+        body.app h1, body.app h2, body.app h3, body.app h4, body.app h5, body.app h6,
+        body.app .page-title, body.app .card-title, body.app b, body.app strong, body.app .fw-bold {
+            font-weight: 600 !important;
+        }
+
+        /* ===== Photographer sidebar — modern, light (clean reference style) ===== */
+        .app-sidebar .side-menu { padding: 6px 0 16px; }
+
+        /* Section headings (MENU / BUSINESS TOOL / OTHER) */
+        .app-sidebar .side-menu h3 {
+            font-size: 11px !important; font-weight: 600 !important;
+            color: #aeb6c2 !important; letter-spacing: .1em; text-transform: uppercase;
+            padding-left: 22px !important; margin: 16px 0 4px !important;
+        }
+
+        /* Menu item row — pill */
+        .app-sidebar .side-menu__item {
+            position: relative; display: flex !important; align-items: center; gap: 12px;
+            border-radius: 12px; margin: 3px 12px; padding: 10px 14px !important;
+            transition: background .18s ease;
+        }
+        .app-sidebar .side-menu__item::before {
+            content: ""; position: absolute; left: -4px; top: 50%;
+            width: 4px; height: 60%; border-radius: 4px; background: #e23751;
+            transform: translateY(-50%) scaleY(0); transform-origin: center;
+            transition: transform .22s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        /* Icon — clean outline (Boxicons), light gray */
+        .app-sidebar .side-menu__icon {
+            width: 22px !important; height: 22px !important; min-width: 22px;
+            font-size: 21px !important; line-height: 1 !important; color: #8a93a2 !important;
+            background: transparent !important; box-shadow: none !important;
+            margin: 0 !important; padding: 0 !important;
+            display: inline-flex !important; align-items: center; justify-content: center;
+            transition: color .18s ease, transform .18s ease;
+        }
+        .app-sidebar .side-menu__label {
+            flex: 1; font-size: 15px !important; font-weight: 500 !important;
+            color: #334155 !important; transition: color .15s ease;
+        }
+
+        /* Hover */
+        .app-sidebar .side-menu__item:hover { background: #f6f7f9; }
+        .app-sidebar .side-menu__item:hover .side-menu__icon { transform: scale(1.06); }
+
+        /* Active / expanded — full brand-gradient pill + white text */
+        .app-sidebar .side-menu__item.active,
+        .app-sidebar .slide.is-expanded > .side-menu__item {
+            background: linear-gradient(135deg, #e23751, #c22942) !important;
+            box-shadow: 0 8px 18px -6px rgba(226, 55, 81, .55);
+        }
+        .app-sidebar .side-menu__item.active::before,
+        .app-sidebar .slide.is-expanded > .side-menu__item::before { transform: translateY(-50%) scaleY(0); }
+        .app-sidebar .side-menu__item.active .side-menu__icon,
+        .app-sidebar .slide.is-expanded > .side-menu__item .side-menu__icon { color: #fff !important; }
+        .app-sidebar .side-menu__item.active .side-menu__label,
+        .app-sidebar .slide.is-expanded > .side-menu__item .side-menu__label { color: #fff !important; font-weight: 600 !important; }
+        .app-sidebar .slide.is-expanded > .side-menu__item .angle { color: #fff !important; }
+
+        /* Dropdown arrow */
+        .app-sidebar .side-menu .angle { color: #cbd5e1; font-size: 12px; transition: transform .22s ease, color .18s ease; }
+        .app-sidebar .slide.is-expanded .angle { transform: rotate(90deg); color: #e23751; }
+
+        /* Submenu */
+        .app-sidebar .slide-menu { padding: 2px 0 6px; }
+        .app-sidebar .slide-menu .slide-item {
+            position: relative; font-size: 14px !important; font-weight: 400 !important;
+            color: #64748b !important; padding: 7px 12px 7px 44px !important; margin: 1px 12px; border-radius: 9px;
+            transition: color .15s, background .15s;
+        }
+        .app-sidebar .slide-menu .slide-item::after { display: none !important; }
+        .app-sidebar .slide-menu .slide-item::before {
+            content: "" !important; position: absolute; left: 26px; top: 50%; transform: translateY(-50%);
+            width: 6px; height: 6px; border-radius: 50%; background: #cbd5e1 !important; border: 0 !important; margin: 0 !important;
+            transition: background .15s ease;
+        }
+        .app-sidebar .slide-menu .slide-item:hover { background: #f6f7f9; color: #e23751 !important; }
+        .app-sidebar .slide-menu .slide-item:hover::before,
+        .app-sidebar .slide-menu .slide-item.active::before { background: #e23751 !important; }
+        .app-sidebar .slide-menu .slide-item.active { color: #e23751 !important; font-weight: 500 !important; }
+        .app-sidebar .side-menu-label1 a {
+            font-size: 11px !important; font-weight: 600 !important; color: #aeb6c2 !important;
+            text-transform: uppercase; letter-spacing: .08em;
+        }
+
+        /* ===== User dashboard — global component polish ===== */
+        body.app { background: #f4f6f9; }
+
+        /* Page header + titles */
+        .app-content .page-header { margin-bottom: 16px; }
+        .app-content .page-title {
+            font-size: 24px !important; font-weight: 700 !important; color: #1e293b !important;
+        }
+        .app-content h1, .app-content h2, .app-content h3,
+        .app-content h4, .app-content h5, .app-content h6 { color: #1e293b; }
+        .app-content .card-title {
+            font-size: 17px !important; font-weight: 700 !important; color: #1e293b !important;
+        }
+
+        /* Cards — clear, defined */
+        .app-content .card {
+            background: #fff !important;
+            border: 1px solid #e9ecf2 !important;
+            border-radius: 16px !important;
+            box-shadow: 0 2px 8px rgba(16, 24, 40, .06) !important;
+        }
+        .app-content .card-body { padding: 22px 24px !important; }
+        .app-content .card-footer { background: #fff; border-top: 1px solid #eef0f4; }
+
+        /* Tables — readable headers + rows */
+        .app-content .table > :not(caption) > * > * { padding: 13px 14px; }
+        .app-content .table thead td,
+        .app-content .table thead th {
+            font-weight: 700 !important; color: #1e293b !important;
+            text-transform: uppercase; font-size: 11.5px; letter-spacing: .04em;
+            border-bottom: 2px solid #eef0f4 !important; background: #fafbfc;
+        }
+        .app-content .table tbody td { color: #475569; font-size: 14px; font-weight: 500; }
+        .app-content .table tbody tr { border-bottom: 1px solid #f1f3f7; }
+        .app-content .table tbody tr:hover { background: #fafbfc; }
+        .app-content .table tbody tr td.fw-bold,
+        .app-content .table tbody tr.fw-bold td { color: #1e293b !important; font-weight: 700 !important; }
+
+        /* Buttons */
+        .app-content .btn { font-weight: 600; border-radius: 9px; }
+        .app-content .btn-primary {
+            background: linear-gradient(135deg, #e23751, #c22942) !important;
+            border-color: #e23751 !important; color: #fff !important;
+            box-shadow: 0 7px 16px -7px rgba(226, 55, 81, .6);
+        }
+        .app-content .btn-outline-cyan {
+            border: 1px solid #e9ecf2; color: #0ea5e9; background: #fff;
+        }
+        .app-content .btn-outline-cyan:hover { background: #e0f2fe; color: #0284c7; }
+
+        /* Badges — solid + bold */
+        .app-content .badge { font-weight: 600; padding: .45em .85em; font-size: 11.5px; }
+        .app-content .badge.bg-success, .app-content .badge.btn-success { background: #10b981 !important; color: #fff; }
+        .app-content .badge.bg-danger, .app-content .badge.btn-danger { background: #ef4444 !important; color: #fff; }
+        .app-content .badge.btn-warning { background: #f59e0b !important; color: #fff; }
+        .app-content .badge.btn-info { background: #0ea5e9 !important; color: #fff; }
+        .app-content .badge.btn-secondary { background: #94a3b8 !important; color: #fff; }
+
+        /* ===== SweetAlert2 popup — frosted glass card ===== */
+        .swal2-backdrop-show { background: rgba(15, 23, 42, .3) !important; }
+        .swal2-popup {
+            width: 360px !important;
+            max-width: 92vw !important;
+            padding: 26px 24px 30px !important;
+            border-radius: 24px !important;
+            background: rgba(255, 255, 255, .55) !important;
+            backdrop-filter: blur(20px) saturate(170%) !important;
+            -webkit-backdrop-filter: blur(20px) saturate(170%) !important;
+            border: 1px solid rgba(255, 255, 255, .65) !important;
+            box-shadow: 0 26px 60px -18px rgba(16, 24, 40, .45) !important;
+            font-family: 'Inter', sans-serif !important;
+        }
+        .swal2-popup.swal2-show {
+            animation: swalPop .55s cubic-bezier(.34, 1.56, .64, 1) !important;
+        }
+        .swal2-popup.swal2-hide {
+            animation: swalOut .22s ease forwards !important;
+        }
+        @keyframes swalPop {
+            0%   { opacity: 0; transform: scale(.72) translateY(34px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes swalOut {
+            to { opacity: 0; transform: scale(.85); }
+        }
+        .swal2-title {
+            font-size: 27px !important; font-weight: 700 !important;
+            color: #0f172a !important; padding-top: 4px !important;
+        }
+        .swal2-html-container { font-size: 15px !important; color: #334155 !important; }
+
+        /* Action buttons */
+        .swal2-actions { gap: 10px; margin-top: 6px !important; }
+        .swal2-confirm.swal2-styled {
+            background: linear-gradient(135deg, #e23751, #c22942) !important;
+            border: none !important; border-radius: 999px !important;
+            padding: 12px 44px !important; font-weight: 600 !important; font-size: 15px !important;
+            box-shadow: 0 12px 24px -7px rgba(226, 55, 81, .6) !important;
+            transition: transform .2s ease, box-shadow .2s ease !important;
+        }
+        .swal2-confirm.swal2-styled:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 30px -7px rgba(226, 55, 81, .7) !important;
+        }
+        .swal2-confirm.swal2-styled:focus { box-shadow: 0 0 0 4px rgba(226, 55, 81, .25) !important; }
+        .swal2-cancel.swal2-styled {
+            border-radius: 999px !important; padding: 12px 36px !important;
+            font-weight: 600 !important; font-size: 15px !important;
+        }
+
+        /* ===== Success icon — transparent + animated ===== */
+        .swal2-icon {
+            margin: 10px auto 8px !important;
+            background: transparent !important;
+            transform: scale(.85);
+        }
+        /* remove the white mask blocks */
+        .swal2-success-circular-line-left,
+        .swal2-success-circular-line-right,
+        .swal2-success-fix {
+            background: transparent !important;
+        }
+        .swal2-icon.swal2-success {
+            border-color: transparent !important;
+            position: relative;
+        }
+        /* soft pulsing halo behind the check */
+        .swal2-icon.swal2-success::before {
+            content: ""; position: absolute; inset: -10px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(34, 197, 94, .28) 0%, rgba(34, 197, 94, 0) 70%);
+            animation: swalHalo 1.9s ease-in-out infinite;
+            z-index: 0;
+        }
+        @keyframes swalHalo {
+            0%, 100% { transform: scale(.85); opacity: .55; }
+            50%      { transform: scale(1.15); opacity: 1; }
+        }
+        /* the ring pops in */
+        .swal2-icon.swal2-success .swal2-success-ring {
+            border: 4px solid #22c55e !important;
+            box-shadow: 0 0 0 6px rgba(34, 197, 94, .08);
+            animation: swalRing .55s cubic-bezier(.34, 1.56, .64, 1) both !important;
+        }
+        @keyframes swalRing {
+            0%   { transform: scale(0); opacity: 0; }
+            60%  { transform: scale(1.12); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        /* checkmark — crisp green; keep SweetAlert2's native em-based
+           positioning so the tick stays aligned at any icon size */
+        .swal2-icon.swal2-success [class^='swal2-success-line'] {
+            background-color: #16a34a !important;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .swal2-popup.swal2-show, .swal2-icon.swal2-success::before,
+            .swal2-icon.swal2-success .swal2-success-ring,
+            .swal2-icon.swal2-success [class^='swal2-success-line'] {
+                animation: none !important;
+            }
+        }
+
+        /*
+         * The row with the page's name and the button that starts something new, kept on screen.
+         *
+         * The header is fixed and the page scrolls underneath it, so "+ New Invitation", "Add
+         * Photo Selection" and every other way of beginning a job scrolled up behind the header
+         * and was simply gone. On a tall desktop screen most of these pages do not scroll at all,
+         * so the button never moved and the fault looked like it only happened on laptops — which
+         * is exactly how the studios reported it.
+         *
+         * There was a second, quieter half to it. Between about 1000px and 1100px wide the header
+         * is 83px tall while the first row of the page sits at 86px, so three pixels is all that
+         * stands between the page's own heading and the header on top of it. A browser at 110%, a
+         * window a little narrower, one more button in the header, and the heading is underneath
+         * it before anybody has scrolled anything. Pinning the row to the real measured height of
+         * the header ends both.
+         */
+        /* Sticky needs an ancestor that actually scrolls. .app-content carries overflow:hidden,
+           which makes it a scroll container that cannot scroll, and a sticky child of one of those
+           never sticks. clip stops the same sideways overspill without becoming one. */
+        .app-content { overflow: visible; overflow-x: clip; }
+
+        /* From a tablet up. On a phone the title and the button stack, so the row is 100px tall and
+           pinning it would hold a quarter of the screen for a button, which is a poor trade on the
+           one screen where scrolling back up is a flick of the thumb. The studios reporting this
+           are on laptops. */
+        @media (min-width: 768px) {
+            .page-header {
+                position: sticky;
+                /* Measured, not guessed — the header is 75px at most widths and 83px at some, and
+                   the script in the header partial keeps this in step with whatever it really is. */
+                top: var(--app-header-h, 84px);
+                z-index: 6;
+                /* The page's own colour, so rows passing underneath do not show through. */
+                background: #f4f6f9;
+                margin-top: 0;
+                padding-top: 12px;
+                padding-bottom: 10px;
+            }
+        }
+    </style>
+            <style>
+            .can-visible-to-this-device {}
+        </style>
+    
+    </head>
+
+<body class="ltr app sidebar-mini ">
+
+    
+
+    <div class="page">
+        <div class="page-main">
+            <style>
+    /* These two keep the width their own label needs. Squeezed below it the label ran past
+       the pill, and white text on a white header is nothing at all - which is why "Install
+       App" looked cut in half rather than merely narrow. */
+    .app-header .btn-purple,
+    .app-header .btn-orange { flex: 0 0 auto; }
+
+    /* And so does the studio's own picture. It was being narrowed - 32 wide at a big window,
+       12 at a small one - while staying 32 tall, so the round photograph became a sliver and
+       then nothing, leaving a name with a gap where the face should be. The picture is loaded
+       and whole; it was only ever the one thing in the row with any give in it. */
+    .app-header .profile-1 .nav-link > span { flex: 0 0 auto; }
+    .app-header .profile-1 img.profile-user { width: 32px; min-width: 32px; height: 32px; object-fit: cover; }
+
+    /* The studio's name, on one line.
+       A name of two or three words had nothing stopping it wrapping, so "BHAGAT PHOTO ART-2" broke
+       into three stacked lines, the header grew to three rows tall, and a header that is fixed at
+       one row's height then sat over the top of the page and cut the greeting in half. The name is
+       also the last thing in the row, so on a narrower window it ran off the right edge instead.
+       One line, and the end trimmed with a … when there is no room - the whole name is still on the
+       tooltip and at the top of the menu it opens, so nothing is actually lost. */
+    .app-header .profile-1 #profile-heading {
+        display: flex; align-items: center; flex-wrap: nowrap;
+        max-width: 180px; line-height: 1.25;
+    }
+    .app-header .profile-1 .hdr-uname {
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+    }
+    .app-header .profile-1 #profile-heading .user-angle { flex: 0 0 auto; }
+    /* The name holds its width and the search box gives way instead: a studio came here knowing its
+       own name and not knowing how wide the search box is. */
+    .app-header .profile-1 .nav-link > .text-center { flex: 0 0 auto; }
+    /* Full name at the top of the menu, for the one in a hundred whose name is too long to fit. */
+    .app-header .profile-1 .hdr-whoami {
+        padding: 9px 14px 8px; border-bottom: 1px solid #eef0f4; margin-bottom: 4px;
+        font-size: 12.5px; font-weight: 700; color: #0f172a; max-width: 240px;
+        white-space: normal; overflow-wrap: anywhere;
+    }
+
+    /* Mobile: show Search + Demo Video + Profile inline in the top header (one line, no ⋮ toggle) */
+    @media (max-width: 767.98px) {
+        .app-header .navresponsive-toggler { display: none !important; }
+        .app-header .main-container > .d-flex { flex-wrap: nowrap !important; align-items: center !important; }
+        .app-header .header-right-icons { align-items: center !important; flex-wrap: nowrap !important; }
+        .app-header .responsive-navbar,
+        .app-header .navbar.responsive-navbar,
+        .app-header .responsive-navbar.navbar-collapse {
+            position: static !important; width: auto !important;
+            flex: 0 0 auto !important; flex-basis: auto !important; flex-grow: 0 !important;
+            display: flex !important; background: transparent !important; box-shadow: none !important; padding: 0 !important;
+        }
+        .app-header .responsive-navbar .navbar-collapse,
+        .app-header #navbarSupportedContent-4 {
+            display: flex !important; flex: 0 0 auto !important; flex-basis: auto !important; flex-grow: 0 !important;
+            height: auto !important; visibility: visible !important; padding: 0 !important; border: 0 !important;
+            background: transparent !important; box-shadow: none !important;
+            position: static !important; margin-top: 0 !important; width: auto !important;
+            top: auto !important; left: auto !important; right: auto !important; z-index: auto !important;
+        }
+        .app-header #navbarSupportedContent-4 > .d-flex { align-items: center !important; flex-wrap: nowrap !important; }
+        .app-header .btn-purple { padding: 6px 12px !important; font-size: 12.5px !important; white-space: nowrap; }
+        .app-header .btn-orange { padding: 6px 11px !important; font-size: 12.5px !important; white-space: nowrap; }
+        .app-header .profile-1 .d-flex.d-lg-none-max { display: none !important; }
+        .app-header .logo-horizontal { display: none !important; }
+    }
+
+    /* The badge goes first when the row is tight: it is an announcement, while the search box,
+       the two buttons and the studio's own name are things the studio came here to use. It starts
+       showing at 992px, which is about ninety pixels before the row can actually hold it. */
+    @media (max-width: 1100px) {
+        .app-header .hdr-psd { display: none !important; }
+    }
+
+    /* Below this the row cannot hold both labels, the badge and the studio's name at once, and
+       something has to give. The two buttons become their icons - they keep their tooltips, and
+       the studio's own name stays whole, which is the part worth reading. This used to start only
+       on a small phone, so a laptop squashed the labels instead of dropping them. */
+    @media (max-width: 1250px) {
+        .app-header .btn-purple, .app-header .btn-orange {
+            font-size: 0 !important; padding: 8px 10px !important; gap: 0 !important;
+        }
+        .app-header .btn-purple i, .app-header .btn-orange i { font-size: 15px !important; }
+        .app-header .btn-purple, .app-header .btn-orange { margin-left: 6px !important; }
+    }
+
+    /* ===== Header global search ===== */
+    .hdr-search { position: relative; flex: 0 1 230px; max-width: 230px; }
+    /* ===== "Photon PSD" premium blinking badge (admin-editable text + link) ===== */
+    .hdr-psd {
+        display: inline-flex; align-items: center; gap: 7px; margin-left: 14px; padding: 0 18px; height: 38px;
+        border-radius: 999px; background: linear-gradient(135deg, #f43f5e, #c22942);
+        color: #fff !important; font-weight: 800; font-size: 14px; letter-spacing: .4px;
+        text-decoration: none !important; white-space: nowrap;
+        box-shadow: 0 6px 16px -5px rgba(226,55,81,.6), inset 0 1px 0 rgba(255,255,255,.25);
+        animation: hdrPsdBlink 1.15s ease-in-out infinite; transition: transform .15s ease, filter .15s ease;
+    }
+    .hdr-psd:hover { transform: translateY(-1px); filter: brightness(1.07); }
+    .hdr-psd.is-link { cursor: pointer; }
+    .hdr-psd:not(.is-link) { cursor: default; }
+    .hdr-psd i { font-size: 13px; }
+    @keyframes hdrPsdBlink {
+        0%, 100% { opacity: 1;   box-shadow: 0 6px 16px -5px rgba(226,55,81,.6), inset 0 1px 0 rgba(255,255,255,.25); }
+        50%      { opacity: .5;  box-shadow: 0 6px 24px -3px rgba(226,55,81,.9), inset 0 1px 0 rgba(255,255,255,.3); }
+    }
+    @media (prefers-reduced-motion: reduce) { .hdr-psd { animation: none; } }
+    .hdr-search-ic { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 15px; pointer-events: none; z-index: 2; }
+    .hdr-search-input { height: 42px; border-radius: 999px !important; border: 1.5px solid #eef0f4 !important; background: #f6f7f9 !important; padding: 0 16px 0 40px !important; font-size: 13.5px; transition: border-color .15s, box-shadow .15s, background .15s; }
+    .hdr-search-input:focus { border-color: #e23751 !important; background: #fff !important; box-shadow: 0 0 0 4px rgba(226, 55, 81, .1) !important; }
+    .hdr-search-results { position: absolute; top: 50px; left: 0; right: 0; background: #fff; border: 1px solid #eef0f4; border-radius: 14px; box-shadow: 0 18px 40px -12px rgba(16, 24, 40, .25); padding: 6px; z-index: 1050; display: none; max-height: 380px; overflow-y: auto; }
+    .hdr-search-results.show { display: block; animation: hdrFade .18s ease; }
+    @keyframes hdrFade { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+    .hdr-sr-item { display: flex; align-items: center; gap: 11px; padding: 9px 11px; border-radius: 10px; text-decoration: none; transition: background .12s; }
+    .hdr-sr-item:hover { background: #f6f7f9; }
+    .hdr-sr-ic { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: #fff; font-size: 21px; flex-shrink: 0; }
+    .hdr-sr-main { min-width: 0; flex: 1; }
+    .hdr-sr-title { font-weight: 600; font-size: 13.5px; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hdr-sr-sub { font-size: 11.5px; color: #94a3b8; }
+    .hdr-sr-type { font-size: 10px; font-weight: 600; color: #94a3b8; background: #f1f3f7; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .hdr-sr-empty { padding: 18px; text-align: center; color: #94a3b8; font-size: 13px; }
+
+    /* ===== Header quick-access icons ===== */
+    .hdr-quick { gap: 2px; }
+    .hdr-qbtn { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 40px; min-width: 40px; padding: 0 11px; border-radius: 10px; color: #64748b; text-decoration: none; font-size: 18px; line-height: 1; transition: background .15s, color .15s; }
+    .hdr-qbtn:hover { background: #fdeef2; color: #e23751; }
+    .hdr-qlabel { font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+    .hdr-qbadge { position: absolute; top: 3px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px; background: #e23751; color: #fff; font-size: 9.5px; font-weight: 700; border-radius: 999px; display: grid; place-items: center; line-height: 1; }
+    .hdr-qsep { width: 1px; height: 22px; background: #eef0f4; margin: 0 4px; align-self: center; }
+    .hdr-notif-menu { width: 320px; padding: 0; border: 1px solid #eef0f4; border-radius: 14px; box-shadow: 0 18px 44px -14px rgba(16, 24, 40, .28); overflow: hidden; }
+    .hdr-notif-head { padding: 13px 16px; font-weight: 700; font-size: 14px; color: #0f172a; border-bottom: 1px solid #f1f3f7; }
+    .hdr-notif-row { position: relative; display: flex; align-items: stretch; border-bottom: 1px solid #f6f7f9; overflow: hidden; touch-action: pan-y; transition: transform .22s ease, opacity .22s ease, max-height .25s ease; max-height: 90px; }
+    .hdr-notif-row.swiping { transition: none; }
+    .hdr-notif-row.dismissed { transform: translateX(110%); opacity: 0; max-height: 0; border-bottom: 0; }
+    .hdr-notif-row .hdr-notif-item { flex: 1; border-bottom: 0; }
+    .hdr-notif-done { flex: 0 0 auto; align-self: center; margin-right: 10px; width: 26px; height: 26px; border: 1px solid #e5e7eb; background: #fff; border-radius: 999px; color: #94a3b8; font-size: 13px; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .12s, color .12s, border-color .12s; }
+    .hdr-notif-row:hover .hdr-notif-done { opacity: 1; }
+    @media (hover: none) { .hdr-notif-done { opacity: .8; } }
+    .hdr-notif-done:hover { color: #16a34a; border-color: #16a34a; }
+    .hdr-notif-item { display: flex; gap: 11px; align-items: flex-start; padding: 11px 16px; text-decoration: none; transition: background .12s; }
+    .hdr-notif-item:last-child { border-bottom: 0; }
+    .hdr-notif-item:hover { background: #f9fafb; }
+    .hdr-notif-ic { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: #fff; font-size: 21px; flex-shrink: 0; }
+    .hdr-notif-item strong { display: block; font-size: 13px; color: #0f172a; }
+    .hdr-notif-item small { font-size: 11.5px; color: #94a3b8; }
+    .hdr-notif-empty { padding: 26px 16px; text-align: center; color: #94a3b8; font-size: 13px; }
+    .hdr-notif-empty i { color: #16a34a; font-size: 22px; }
+    .hdr-notif-item { position: relative; }
+    .hdr-notif-item.unread { background: #fff7f9; }
+    .hdr-notif-dot { position: absolute; top: 50%; right: 14px; transform: translateY(-50%); width: 8px; height: 8px; border-radius: 50%; background: #e23751; }
+</style>
+<div class="app-header header sticky">
+    <div class="container-fluid main-container">
+        <div class="d-flex">
+            <a aria-label="Hide Sidebar" class="app-sidebar__toggle" data-bs-toggle="sidebar" href="#"></a>
+            
+            <a class="logo-horizontal " href="/dashboard/index">
+                <img loading="lazy" src="/public/assets/images/brand/logo.png" class="header-brand-img desktop-logo"
+                    alt="logo">
+            </a>
+            
+            
+            <div class="hdr-search ms-3 d-none d-xl-block" id="hdrSearchWrap">
+                <i class="fe fe-search hdr-search-ic"></i>
+                <input type="search" id="hdrSearch" class="form-control hdr-search-input" autocomplete="off"
+                    placeholder="Search events, clients, mobile no…" data-url="/dashboard/search">
+                <div class="hdr-search-results" id="hdrSearchResults"></div>
+            </div>
+            
+                                        <a href="https://psdbazaar.givnitech.com/" target="_blank" rel="noopener" class="hdr-psd is-link d-none d-lg-inline-flex" title="PSD Background- Coming Soon"><i class="fe fe-zap"></i>PSD Background- Coming Soon</a>
+                        <div class="page-navigation-btn d-none" style="z-index: 99999">
+                <a href="javascript:history.back()" class="btn btn-outline-primary btn-icon text-white me-2 backward-btn" title="Go Back">
+                    <i class="fe fe-arrow-left"></i>
+                </a>
+                <a href="javascript:void(0)" onclick="location.reload();" class="btn btn-outline-primary btn-icon text-white me-2" title="Refresh Page">
+                    <i class="fe fe-refresh-cw"></i>
+                </a>
+            </div>
+
+            <div class="d-flex order-lg-2 ms-auto header-right-icons">
+                
+                <div class="hdr-quick d-none d-lg-flex align-items-center me-2">
+                    <div class="dropdown" id="hdrNotifDrop">
+                        <a href="#" class="hdr-qbtn" data-bs-toggle="dropdown" aria-expanded="false" title="Notifications"
+                            data-read-url="/dashboard/notifications/read">
+                            <i class="fe fe-bell"></i>
+                                                    </a>
+                        <div class="dropdown-menu dropdown-menu-end hdr-notif-menu">
+                            <div class="hdr-notif-head d-flex align-items-center justify-content-between">
+                                <span>Notifications </span>
+                                                            </div>
+                            <div style="max-height:340px;overflow-y:auto;">
+                                                                    <div class="hdr-notif-empty"><i class="fe fe-check-circle"></i><div class="mt-1">You're all caught up!</div></div>
+                                                            </div>
+                        </div>
+                    </div>
+                    <span class="hdr-qsep"></span>
+                    <a href="/dashboard/referral" class="hdr-qbtn" title="Wallet balance">
+                        <i class="fe fe-credit-card"></i>
+                        <span class="hdr-qlabel">₹0.00</span>
+                    </a>
+                    <a href="/dashboard/whatsapp-credit" class="hdr-qbtn" title="WhatsApp Credit">
+                        <i class="fe fe-message-square"></i>
+                    </a>
+                    <span class="hdr-qsep"></span>
+                    <a href="/dashboard/help" class="hdr-qbtn" title="Help Center">
+                        <i class="fe fe-help-circle"></i>
+                    </a>
+                    <a href="https://wa.me/919234178017" target="_blank" rel="noopener" class="hdr-qbtn" title="WhatsApp Support">
+                        <i class="fa fa-whatsapp" style="color:#25d366;"></i>
+                    </a>
+                </div>
+                <div class="dropdown d-xl-none d-md-block d-none">
+                    <a href="#" class="nav-link icon" data-bs-toggle="dropdown">
+                        <svg xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24" viewBox="0 0 24 24">
+                            <path fill=""
+                                d="M21.2529297,17.6464844l-2.8994141-2.8994141c-0.0021973-0.0021973-0.0043945-0.0043945-0.0065918-0.0065918c-0.8752441-0.8721313-2.2249146-0.9760132-3.2143555-0.3148804l-0.8467407-0.8467407c1.0981445-1.2668457,1.7143555-2.887146,1.715332-4.5747681c0.0021973-3.8643799-3.1286621-6.9989014-6.993042-7.0011597S2.0092773,5.1315308,2.007019,8.9959106S5.1356201,15.994812,9,15.9970703c1.6889038,0.0029907,3.3114014-0.6120605,4.5789185-1.7111206l0.84729,0.84729c-0.6630859,0.9924316-0.5566406,2.3459473,0.3208618,3.2202759l2.8994141,2.8994141c0.4780884,0.4786987,1.1271973,0.7471313,1.8037109,0.7460938c0.6766357,0.0001831,1.3256226-0.2686768,1.803894-0.7472534C22.2493286,20.2558594,22.2488403,18.6417236,21.2529297,17.6464844z M9.0084229,14.9970703c-3.3120728,0.0023193-5.9989624-2.6807861-6.0012817-5.9928589S5.6879272,3.005249,9,3.0029297c1.5910034-0.0026855,3.1175537,0.628479,4.2421875,1.7539062c1.1252441,1.1238403,1.7579956,2.6486206,1.7590942,4.2389526C15.0036011,12.3078613,12.3204956,14.994751,9.0084229,14.9970703z M20.5458984,20.5413818c-0.604126,0.6066284-1.5856934,0.6087036-2.1923828,0.0045166l-2.8994141-2.8994141c-0.2913818-0.2910156-0.4549561-0.6861572-0.4544678-1.0979614C15.0006714,15.6928101,15.6951294,15,16.5507812,15.0009766c0.4109497-0.0005493,0.8051758,0.1624756,1.0957031,0.453125l2.8994141,2.8994141C21.1482544,18.9584351,21.1482544,19.9364624,20.5458984,20.5413818z" />
+                        </svg>
+                    </a>
+                    <div class="dropdown-menu header-search dropdown-menu-start">
+                        <div class="input-group w-100 p-2">
+                            <input type="text" class="form-control" placeholder="Search....">
+                            <div class="input-group-text btn btn-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24"
+                                    viewBox="0 0 24 24">
+                                    <path
+                                        d="M21.2529297,17.6464844l-2.8994141-2.8994141c-0.0021973-0.0021973-0.0043945-0.0043945-0.0065918-0.0065918c-0.8752441-0.8721313-2.2249146-0.9760132-3.2143555-0.3148804l-0.8467407-0.8467407c1.0981445-1.2668457,1.7143555-2.887146,1.715332-4.5747681c0.0021973-3.8643799-3.1286621-6.9989014-6.993042-7.0011597S2.0092773,5.1315308,2.007019,8.9959106S5.1356201,15.994812,9,15.9970703c1.6889038,0.0029907,3.3114014-0.6120605,4.5789185-1.7111206l0.84729,0.84729c-0.6630859,0.9924316-0.5566406,2.3459473,0.3208618,3.2202759l2.8994141,2.8994141c0.4780884,0.4786987,1.1271973,0.7471313,1.8037109,0.7460938c0.6766357,0.0001831,1.3256226-0.2686768,1.803894-0.7472534C22.2493286,20.2558594,22.2488403,18.6417236,21.2529297,17.6464844z M9.0084229,14.9970703c-3.3120728,0.0023193-5.9989624-2.6807861-6.0012817-5.9928589S5.6879272,3.005249,9,3.0029297c1.5910034-0.0026855,3.1175537,0.628479,4.2421875,1.7539062c1.1252441,1.1238403,1.7579956,2.6486206,1.7590942,4.2389526C15.0036011,12.3078613,12.3204956,14.994751,9.0084229,14.9970703z M20.5458984,20.5413818c-0.604126,0.6066284-1.5856934,0.6087036-2.1923828,0.0045166l-2.8994141-2.8994141c-0.2913818-0.2910156-0.4549561-0.6861572-0.4544678-1.0979614C15.0006714,15.6928101,15.6951294,15,16.5507812,15.0009766c0.4109497-0.0005493,0.8051758,0.1624756,1.0957031,0.453125l2.8994141,2.8994141C21.1482544,18.9584351,21.1482544,19.9364624,20.5458984,20.5413818z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="navbar-toggler navresponsive-toggler d-md-none ms-auto" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent-4"
+                    aria-controls="navbarSupportedContent-4" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon fe fe-more-vertical"></span>
+                </button>
+                <div class="navbar navbar-collapse responsive-navbar p-0">
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent-4">
+                        <div class="d-flex order-lg-2">
+                            <div class="dropdown d-md-none d-flex">
+                                <a href="#" class="nav-link icon" data-bs-toggle="dropdown">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="header-icon"
+                                        enable-background="new 0 0 24 24" viewBox="0 0 24 24">
+                                        <path
+                                            d="M21.2529297,17.6464844l-2.8994141-2.8994141c-0.0021973-0.0021973-0.0043945-0.0043945-0.0065918-0.0065918c-0.8752441-0.8721313-2.2249146-0.9760132-3.2143555-0.3148804l-0.8467407-0.8467407c1.0981445-1.2668457,1.7143555-2.887146,1.715332-4.5747681c0.0021973-3.8643799-3.1286621-6.9989014-6.993042-7.0011597S2.0092773,5.1315308,2.007019,8.9959106S5.1356201,15.994812,9,15.9970703c1.6889038,0.0029907,3.3114014-0.6120605,4.5789185-1.7111206l0.84729,0.84729c-0.6630859,0.9924316-0.5566406,2.3459473,0.3208618,3.2202759l2.8994141,2.8994141c0.4780884,0.4786987,1.1271973,0.7471313,1.8037109,0.7460938c0.6766357,0.0001831,1.3256226-0.2686768,1.803894-0.7472534C22.2493286,20.2558594,22.2488403,18.6417236,21.2529297,17.6464844z M9.0084229,14.9970703c-3.3120728,0.0023193-5.9989624-2.6807861-6.0012817-5.9928589S5.6879272,3.005249,9,3.0029297c1.5910034-0.0026855,3.1175537,0.628479,4.2421875,1.7539062c1.1252441,1.1238403,1.7579956,2.6486206,1.7590942,4.2389526C15.0036011,12.3078613,12.3204956,14.994751,9.0084229,14.9970703z M20.5458984,20.5413818c-0.604126,0.6066284-1.5856934,0.6087036-2.1923828,0.0045166l-2.8994141-2.8994141c-0.2913818-0.2910156-0.4549561-0.6861572-0.4544678-1.0979614C15.0006714,15.6928101,15.6951294,15,16.5507812,15.0009766c0.4109497-0.0005493,0.8051758,0.1624756,1.0957031,0.453125l2.8994141,2.8994141C21.1482544,18.9584351,21.1482544,19.9364624,20.5458984,20.5413818z" />
+                                    </svg>
+                                </a>
+                                <div class="dropdown-menu header-search dropdown-menu-start">
+                                    <div class="input-group w-100 p-2">
+                                        <input type="text" class="form-control" placeholder="Search....">
+                                        <div class="input-group-text btn btn-primary">
+                                            <svg xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24"
+                                                viewBox="0 0 24 24">
+                                                <path
+                                                    d="M21.2529297,17.6464844l-2.8994141-2.8994141c-0.0021973-0.0021973-0.0043945-0.0043945-0.0065918-0.0065918c-0.8752441-0.8721313-2.2249146-0.9760132-3.2143555-0.3148804l-0.8467407-0.8467407c1.0981445-1.2668457,1.7143555-2.887146,1.715332-4.5747681c0.0021973-3.8643799-3.1286621-6.9989014-6.993042-7.0011597S2.0092773,5.1315308,2.007019,8.9959106S5.1356201,15.994812,9,15.9970703c1.6889038,0.0029907,3.3114014-0.6120605,4.5789185-1.7111206l0.84729,0.84729c-0.6630859,0.9924316-0.5566406,2.3459473,0.3208618,3.2202759l2.8994141,2.8994141c0.4780884,0.4786987,1.1271973,0.7471313,1.8037109,0.7460938c0.6766357,0.0001831,1.3256226-0.2686768,1.803894-0.7472534C22.2493286,20.2558594,22.2488403,18.6417236,21.2529297,17.6464844z M9.0084229,14.9970703c-3.3120728,0.0023193-5.9989624-2.6807861-6.0012817-5.9928589S5.6879272,3.005249,9,3.0029297c1.5910034-0.0026855,3.1175537,0.628479,4.2421875,1.7539062c1.1252441,1.1238403,1.7579956,2.6486206,1.7590942,4.2389526C15.0036011,12.3078613,12.3204956,14.994751,9.0084229,14.9970703z M20.5458984,20.5413818c-0.604126,0.6066284-1.5856934,0.6087036-2.1923828,0.0045166l-2.8994141-2.8994141c-0.2913818-0.2910156-0.4549561-0.6861572-0.4544678-1.0979614C15.0006714,15.6928101,15.6951294,15,16.5507812,15.0009766c0.4109497-0.0005493,0.8051758,0.1624756,1.0957031,0.453125l2.8994141,2.8994141C21.1482544,18.9584351,21.1482544,19.9364624,20.5458984,20.5413818z" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            
+                            <div class="d-flex order-lg-12 align-items-center">
+                                <a href="/dashboard/help" class="btn btn-purple" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Help Center">
+                                    <i class="fa fa-play-circle"></i> <span class="hdr-btn-label">Demo Video</span>
+                                </a>
+                                <button class="btn btn-orange ms-2 d-none" id="install-app-btn" data-bs-placement="bottom" data-bs-toggle="tooltip" title="Install to PC / Phone">
+                                    <i class="fa fa-windows"></i> Install App
+                                </button>
+                                <div class="dropdown d-md-flex profile-1">
+                                    <a href="#" data-bs-toggle="dropdown"
+                                        class="nav-link pe-2 leading-none d-flex animate">
+                                        <span>
+                                                                                            <img loading="lazy" src="/public/assets/images/user.png" alt="profile-user"
+                                                    class="avatar  profile-user brround cover-image">
+                                                                                    </span>
+                                        <div class="text-center p-1 d-flex d-lg-none-max">
+                                            <h6 class="mb-0 text-uppercase" id="profile-heading">
+                                                
+                                                <span class="hdr-uname" title="Demo Studio">Demo Studio</span>
+                                                <i class="user-angle ms-1 fa fa-angle-down "></i>
+                                            </h6>
+                                        </div>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                                                                                    <div class="hdr-whoami">Demo Studio</div>
+                                                                                <a class="dropdown-item" href="/logout">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-inner-icn"
+                                                enable-background="new 0 0 24 24" viewBox="0 0 24 24">
+                                                <path
+                                                    d="M10.6523438,16.140625c-0.09375,0.09375-0.1464233,0.2208862-0.1464233,0.3534546c0,0.276123,0.2238159,0.5,0.499939,0.500061c0.1326294,0.0001221,0.2598267-0.0525513,0.3534546-0.1464844l4.4941406-4.4941406c0.000061-0.000061,0.0001221-0.000061,0.0001831-0.0001221c0.1951294-0.1952515,0.1950684-0.5117188-0.0001831-0.7068481L11.359314,7.1524048c-0.1937256-0.1871338-0.5009155-0.1871338-0.6947021,0c-0.1986084,0.1918335-0.2041016,0.5083618-0.0122681,0.7069702L14.2930298,11.5H2.5C2.223877,11.5,2,11.723877,2,12s0.223877,0.5,0.5,0.5h11.7930298L10.6523438,16.140625z M16.4199829,3.0454102C11.4741821,0.5905762,5.4748535,2.6099243,3.0200195,7.5556641C2.8970337,7.8029175,2.9978027,8.1030884,3.2450562,8.2260742C3.4923706,8.3490601,3.7925415,8.248291,3.9155273,8.0010376c0.8737793-1.7612305,2.300354-3.1878052,4.0615845-4.0615845C12.428833,1.730835,17.828064,3.5492554,20.0366821,8.0010376c2.2085571,4.4517212,0.3901367,9.8509521-4.0615845,12.0595703c-4.4517212,2.2085571-9.8510132,0.3901367-12.0595703-4.0615845c-0.1229858-0.2473145-0.4231567-0.3480835-0.6704102-0.2250977c-0.2473145,0.1229858-0.3480835,0.4230957-0.2250977,0.6704102c1.6773682,3.4109497,5.1530762,5.5667114,8.9541016,5.5537109c3.7976685,0.0003662,7.2676392-2.1509399,8.9560547-5.5526733C23.3850098,11.4996338,21.3657227,5.5002441,16.4199829,3.0454102z" />
+                                            </svg>
+                                            Log out
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    (function () {
+        var input = document.getElementById('hdrSearch');
+        if (!input) return;
+        var box = document.getElementById('hdrSearchResults');
+        var wrap = document.getElementById('hdrSearchWrap');
+        var url = input.getAttribute('data-url');
+        var timer;
+
+        function esc(s) {
+            return (s == null ? '' : String(s)).replace(/[&<>"]/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+            });
+        }
+        function render(items) {
+            if (!items || !items.length) {
+                box.innerHTML = '<div class="hdr-sr-empty">No matching events found.</div>';
+            } else {
+                box.innerHTML = items.map(function (r) {
+                    return '<a class="hdr-sr-item" href="/dashboard/'%20+%20r.url%20+%20'">' +
+                        '<span class="hdr-sr-ic" style="color:' + r.color + '"><i class="bx ' + r.icon + '"></i></span>' +
+                        '<span class="hdr-sr-main"><span class="hdr-sr-title">' + esc(r.title) + '</span>' +
+                        (r.sub ? '<span class="hdr-sr-sub">' + esc(r.sub) + '</span>' : '') + '</span>' +
+                        '<span class="hdr-sr-type">' + esc(r.type) + '</span></a>';
+                }).join('');
+            }
+            box.classList.add('show');
+        }
+
+        input.addEventListener('input', function () {
+            clearTimeout(timer);
+            var q = input.value.trim();
+            if (q.length < 2) { box.classList.remove('show'); box.innerHTML = ''; return; }
+            timer = setTimeout(function () {
+                fetch(url + '?q=' + encodeURIComponent(q), { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                    .then(function (r) { return r.json(); })
+                    .then(function (d) { render(d.results || []); })
+                    .catch(function () { });
+            }, 250);
+        });
+        input.addEventListener('focus', function () { if (box.innerHTML.trim()) box.classList.add('show'); });
+        document.addEventListener('click', function (e) { if (wrap && !wrap.contains(e.target)) box.classList.remove('show'); });
+    })();
+
+    /* Notifications: per-item mark-read (the ✓ button or a swipe) + "Mark all read".
+       An item leaves the list only when the user acts on it — nothing is marked read on its own. */
+    (function () {
+        var drop = document.getElementById('hdrNotifDrop');
+        if (!drop) return;
+        var bell = drop.querySelector('[data-read-url]');
+        var url = bell.getAttribute('data-read-url');
+        var token = document.querySelector('meta[name="csrf-token"]');
+
+        function post(id) {
+            return fetch(url, {
+                method: 'POST',
+                keepalive: true,   // the click may navigate away — the request must still go out
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': token ? token.getAttribute('content') : ''
+                },
+                body: JSON.stringify(id ? { id: id } : {})
+            });
+        }
+
+        function updateBadge(delta) {
+            var badge = document.getElementById('hdrNotifBadge');
+            if (!badge) return;
+            var n = parseInt(badge.textContent, 10) || 0;
+            n = delta === null ? 0 : Math.max(0, n - delta);
+            if (n <= 0) badge.remove(); else badge.textContent = n;
+        }
+
+        function dismissRow(row) {
+            row.classList.remove('swiping');
+            row.style.transform = '';
+            row.classList.add('dismissed');
+            setTimeout(function () {
+                var list = row.parentNode;
+                row.remove();
+                if (list && !list.querySelector('.hdr-notif-row')) {
+                    list.innerHTML = '<div class="hdr-notif-empty"><i class="fe fe-check-circle"></i><div class="mt-1">You\'re all caught up!</div></div>';
+                }
+            }, 260);
+        }
+
+        /* Full-message popup for notifications that carry no link — "read more". */
+        function openMessage(title, body) {
+            var back = document.createElement('div');
+            back.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:2000;display:flex;align-items:center;justify-content:center;padding:18px;';
+            var box = document.createElement('div');
+            box.style.cssText = 'background:#fff;border-radius:14px;max-width:420px;width:100%;padding:20px 22px;box-shadow:0 24px 60px -20px rgba(16,24,40,.5);';
+            var h = document.createElement('div');
+            h.style.cssText = 'font-weight:700;font-size:15px;color:#0f172a;margin-bottom:8px;';
+            h.textContent = title || 'Notification';
+            var p = document.createElement('div');
+            p.style.cssText = 'font-size:13.5px;color:#475569;line-height:1.6;white-space:pre-wrap;';
+            p.textContent = body || 'No further details.';   // title-only notifications still read properly
+            var b = document.createElement('button');
+            b.type = 'button'; b.textContent = 'Close';
+            b.style.cssText = 'margin-top:16px;border:0;background:#e23751;color:#fff;font-size:13px;font-weight:600;padding:8px 18px;border-radius:8px;cursor:pointer;';
+            box.appendChild(h); box.appendChild(p); box.appendChild(b); back.appendChild(box);
+            function close() { back.remove(); }
+            b.addEventListener('click', close);
+            back.addEventListener('click', function (e) { if (e.target === back) close(); });
+            document.body.appendChild(back);
+        }
+
+        /* Opening a notification IS reading it: it is marked read and leaves the list —
+           whether it links somewhere or only shows its message here. */
+        drop.addEventListener('click', function (e) {
+            var item = e.target.closest('.hdr-notif-item');
+            if (!item) return;
+            var row  = item.closest('.hdr-notif-row');
+            var id   = row ? row.getAttribute('data-notif-id') : null;
+            var href = item.getAttribute('href') || '';
+            var link = href && href.indexOf('javascript:') !== 0 && href !== '#';
+
+            if (id) { post(id).catch(function () {}); updateBadge(1); dismissRow(row); }
+            if (!link) {
+                e.preventDefault();
+                openMessage(item.getAttribute('data-title'), item.getAttribute('data-body'));
+            }
+        });
+
+        // ✓ button
+        drop.addEventListener('click', function (e) {
+            var btn = e.target.closest('.hdr-notif-done');
+            if (!btn) return;
+            e.preventDefault(); e.stopPropagation();
+            var row = btn.closest('.hdr-notif-row');
+            post(row.getAttribute('data-notif-id')).catch(function () {});
+            dismissRow(row);
+            updateBadge(1);
+        });
+
+        // Mark all read
+        var all = document.getElementById('hdrNotifReadAll');
+        if (all) all.addEventListener('click', function (e) {
+            e.preventDefault(); e.stopPropagation();
+            post(null).catch(function () {});
+            drop.querySelectorAll('.hdr-notif-row[data-notif-id]').forEach(function (row, i) {
+                setTimeout(function () { dismissRow(row); }, i * 60);
+            });
+            updateBadge(null);
+            all.remove();
+        });
+
+        // Swipe (touch) — stored items only (the ones carrying data-notif-id)
+        var sx = 0, sy = 0, cur = null, dx = 0, horiz = false;
+        drop.addEventListener('touchstart', function (e) {
+            var row = e.target.closest('.hdr-notif-row[data-notif-id]');
+            if (!row) return;
+            cur = row; dx = 0; horiz = false;
+            sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+            row.classList.add('swiping');
+        }, { passive: true });
+        drop.addEventListener('touchmove', function (e) {
+            if (!cur) return;
+            dx = e.touches[0].clientX - sx;
+            var dy = e.touches[0].clientY - sy;
+            if (!horiz && Math.abs(dy) > Math.abs(dx)) { cur.classList.remove('swiping'); cur = null; return; }
+            if (Math.abs(dx) > 8) horiz = true;
+            if (horiz) cur.style.transform = 'translateX(' + dx + 'px)';
+        }, { passive: true });
+        drop.addEventListener('touchend', function () {
+            if (!cur) return;
+            var row = cur; cur = null;
+            if (horiz && Math.abs(dx) > 70) {
+                post(row.getAttribute('data-notif-id')).catch(function () {});
+                row.style.transform = 'translateX(' + (dx > 0 ? 110 : -110) + '%)';
+                setTimeout(function () { dismissRow(row); }, 40);
+                updateBadge(1);
+            } else {
+                row.classList.remove('swiping');
+                row.style.transform = '';
+            }
+        });
+    })();
+
+    /**
+     * How tall the header really is, written where the stylesheet can read it.
+     *
+     * The header is fixed, and the page's own heading row — the one carrying "+ New Invitation",
+     * "Add Photo Selection" and every other way of starting a job — is pinned just below it. Where
+     * that line falls cannot be a number typed into a stylesheet: the header is 75px at most widths
+     * and 83px at some, and taller again if a browser is zoomed or a button is added to it. Three
+     * pixels of guesswork is all it took for a studio's heading to end up underneath the header.
+     *
+     * So it is measured, and measured again whenever the window changes.
+     */
+    (function () {
+        var header = document.querySelector('.app-header');
+        if (!header || !document.documentElement.style.setProperty) { return; }
+
+        var last = 0;
+
+        function tell() {
+            try {
+                var h = Math.round(header.getBoundingClientRect().height);
+                if (!h || h === last) { return; }
+                last = h;
+                document.documentElement.style.setProperty('--app-header-h', h + 'px');
+            } catch (e) {
+                // The stylesheet's own fallback is close enough; nothing here is worth a broken page.
+            }
+        }
+
+        tell();
+        window.addEventListener('resize', tell);
+        window.addEventListener('load', tell);
+
+        // The header holds a badge and a wallet figure that can arrive after the first paint and
+        // change its height with them.
+        if (window.ResizeObserver) {
+            try { new ResizeObserver(tell).observe(header); } catch (e) {}
+        }
+    })();
+</script>
+            <style>
+    .free-tag{display:inline-block;margin-left:7px;padding:1px 6px;border-radius:20px;
+        font-size:9px;font-weight:700;letter-spacing:.08em;line-height:1.7;vertical-align:middle;
+        color:#fff;background:#16a34a;box-shadow:0 0 0 0 #16a34a66;
+        animation:freeTagPulse 2.2s ease-in-out infinite}
+    @keyframes freeTagPulse{
+        0%,100%{opacity:1;box-shadow:0 0 0 0 #16a34a66}
+        50%    {opacity:.55;box-shadow:0 0 0 4px #16a34a00}
+    }
+    @media (prefers-reduced-motion: reduce){ .free-tag{animation:none;opacity:1} }
+    /* A shrunk sidebar has no room for it: the labels go, and the tag goes with them. */
+    .sidenav-toggled:not(.sidenav-toggled-open) .free-tag{display:none}
+</style>
+<div class="sticky">
+
+    <div class="app-sidebar__overlay" data-bs-toggle="sidebar"></div>
+    <div class="app-sidebar">
+        <div class="side-header">
+            <a class="header-brand1" href="/">
+                <img src="/public/assets/images/brand/logo.png" class="header-brand-img desktop-logo" alt="logo">
+            </a>
+        </div>
+        <div class="main-sidemenu">
+            <div class="slide-left disabled" id="slide-left"><svg xmlns="http://www.w3.org/2000/svg" fill="#7b8191" width="24" height="24" viewBox="0 0 24 24">
+                    <path d="M13.293 6.293 7.586 12l5.707 5.707 1.414-1.414L10.414 12l4.293-4.293z" />
+                </svg>
+            </div>
+            <ul class="side-menu">
+                <li>
+                    <h3>Menu</h3>
+                </li>
+                <li class="slide">
+                    <a class="side-menu__item has-link" data-bs-toggle="slide" href="/dashboard">
+                        <i class="bx bx-home-alt side-menu__icon" aria-hidden="true"></i>
+                        <span class="side-menu__label">Dashboard</span>
+                    </a>
+                </li>
+
+                <li class="slide">
+                    <a class="side-menu__item has-link" data-bs-toggle="slide" href="/dashboard/photo-selection">
+                        <i class="bx bx-image side-menu__icon" aria-hidden="true"></i>
+                        <span class="side-menu__label">Photo Selection</span>
+                    </a>
+                </li>
+
+                
+                <li class="slide ">
+                    <a class="side-menu__item" data-bs-toggle="slide" href="javascript:void(0)">
+                        <i class="bx bx-envelope-open side-menu__icon" aria-hidden="true"></i>
+                        <span class="side-menu__label">Invitation</span><i class="angle fa fa-angle-right"></i>
+                    </a>
+                    <ul class="slide-menu">
+                        <li class="side-menu-label1"><a href="javascript:void(0)">Invitation</a></li>
+                        <li>
+                            <a href="/dashboard/invitation"
+                               class="slide-item ">My Cards</a>
+                        </li>
+                        <li>
+                            <a href="/dashboard/invitation-designs"
+                               class="slide-item ">All Designs</a>
+                        </li>
+                        <li>
+                            <a href="/dashboard/invitation-purchases"
+                               class="slide-item ">Purchased Templates</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="slide ">
+                    <a class="side-menu__item" data-bs-toggle="slide" href="javascript:void(0)">
+                        <i class="bx bx-photo-album side-menu__icon" aria-hidden="true"></i>
+                        <span class="side-menu__label"> Digital Album</span><i class="angle fa fa-angle-right"></i>
+                    </a>
+                    <ul class="slide-menu">
+                        <li class="side-menu-label1"><a href="javascript:void(0)">Digital Album</a></li>
+                        <li><a href="/dashboard/e-album/studio" class="slide-item ">Studio</a></li>
+                        <li><a href="/dashboard/e-album/flipbook" class="slide-item ">Flipbook</a></li>
+                        <li><a href="/dashboard/e-album/user-flip-subscription" class="slide-item  can-visible-to-this-device">Flip
+                                Subscription</a>
+                        </li>
+                    </ul>
+                </li>
+
+                
+                <li class="slide ">
+                    <a class="side-menu__item" data-bs-toggle="slide" href="javascript:void(0)">
+                        <i class="bx bx-smile side-menu__icon" aria-hidden="true"></i>
+                        <span class="side-menu__label"> Ai Face Recognize</span><i class="angle fa fa-angle-right"></i>
+                    </a>
+                    <ul class="slide-menu">
+                        <li class="side-menu-label1"><a href="javascript:void(0)">Ai Face Recognize</a></li>
+
+                        <li><a href="/dashboard/face-recognize" class="slide-item ">Ai Face Recognize</a></li>
+                        <li><a href="/dashboard/face-recognize-master-code" class="slide-item ">Master Code</a></li>
+                                                    <li><a href="/dashboard/face-recognize-ftp-account" class="slide-item ">Cloud Beam</a></li>
+                                                <li><a href="/dashboard/user-face-recognize-subscription" class="slide-item  can-visible-to-this-device">Subscription</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="slide">
+                    <a class="side-menu__item has-link can-visible-to-this-device" data-bs-toggle="slide" href="/dashboard/subscription">
+                        <i class="bx bx-cube side-menu__icon" aria-hidden="true"></i>
+                        <span class="side-menu__label">All Subscription</span>
+                    </a>
+                </li>
+
+                <li class="slide">
+                    <a class="side-menu__item has-link can-visible-to-this-device" data-bs-toggle="slide" href="/dashboard/my-subscription">
+                        <i class="bx bx-archive side-menu__icon" aria-hidden="true"></i>
+                        <span class="side-menu__label">My Subscription</span>
+                    </a>
+                </li>
+
+                <li class="slide">
+                    <a class="side-menu__item has-link  active " data-bs-toggle="slide" href="/dashboard/all-access">
+                        <i class="bx bxs-star side-menu__icon" aria-hidden="true"></i>
+                        <span class="side-menu__label">All-Access</span>
+                    </a>
+                </li>
+                <li class="slide">
+                    <a class="side-menu__item has-link can-visible-to-this-device" data-bs-toggle="slide" href="/dashboard/referral">
+                        <i class="bx bx-gift side-menu__icon" aria-hidden="true"></i>
+                        <span class="side-menu__label">Refer &amp; Earn / Wallet</span>
+                    </a>
+                </li>
+                <li>
+                    <h3>Business Tool</h3>
+                </li>
+
+                <li class="slide">
+                    <a class="side-menu__item has-link can-visible-to-this-device " data-bs-toggle="slide" href="/dashboard/whatsapp-credit">
+                        <i class="bx bxl-whatsapp side-menu__icon" aria-hidden="true"></i>
+                        <span class="side-menu__label">WhatsApp Credit</span>
+                    </a>
+                </li>
+
+                <li class="slide">
+                    <a class="side-menu__item has-link" data-bs-toggle="slide" href="javascript:void(0);">
+                        <i class="bx bx-receipt side-menu__icon" aria-hidden="true"></i>
+                        <span class="side-menu__label">Billing <span class="free-tag">FREE</span></span>
+                        <i class="angle fa fa-angle-right"></i>
+                    </a>
+                    <ul class="slide-menu">
+                        <li class="side-menu-label1"><a href="javascript:void(0)">Billing</a></li>
+                        <li><a href="/dashboard/user-bills" class="slide-item ">My Bills</a></li>
+                        <li><a href="/dashboard/user-bills/create" class="slide-item ">Create Bill</a></li>
+                        <li><a href="/dashboard/user-bills/settings" class="slide-item ">Settings</a></li>
+                    </ul>
+                </li>
+                
+                                    <li class="slide">
+                        <a class="side-menu__item has-link can-visible-to-this-device " href="/dashboard/user-website">
+                            <i class="bx bx-globe side-menu__icon" aria-hidden="true"></i>
+                            <span class="side-menu__label">My Website <span class="free-tag">FREE</span></span>
+                        </a>
+                    </li>
+                
+                <li class="slide">
+                    <a class="side-menu__item has-link" href="/dashboard/profile#galleryBanner">
+                        <i class="bx bx-images side-menu__icon" aria-hidden="true"></i>
+                        <span class="side-menu__label">Gallery Banner <span class="free-tag">FREE</span></span>
+                    </a>
+                </li>
+
+                <li>
+                    <h3>Other</h3>
+                </li>
+
+                <li class="slide">
+                    <a class="side-menu__item has-link" data-bs-toggle="slide" href="/dashboard/profile">
+                        <i class="bx bx-id-card side-menu__icon" aria-hidden="true"></i>
+                        <span class="side-menu__label">My Profile</span>
+                    </a>
+                </li>
+
+                <li class="slide">
+                    <a class="side-menu__item has-link can-visible-to-this-device" data-bs-toggle="slide" href="/dashboard/help">
+                        <i class="bx bx-help-circle side-menu__icon" aria-hidden="true"></i>
+                        <span class="side-menu__label">Help Center</span>
+                    </a>
+                </li>
+                <li class="slide">
+                    <a class="side-menu__item has-link" data-bs-toggle="slide" href="/dashboard/tickets">
+                        <i class="bx bx-support side-menu__icon" aria-hidden="true"></i>
+                        <span class="side-menu__label">Support Tickets</span>
+                    </a>
+                </li>
+            </ul>
+            <hr>
+
+            <div class="text-center">
+                <a class="btn btn-primary d-inline-flex align-items-center justify-content-center gap-1" href="/logout"><i class="bx bx-power-off" aria-hidden="true" style="color:#fff;font-size:18px;"></i> Logout</a>
+            </div>
+
+            <div class="slide-right" id="slide-right"><svg xmlns="http://www.w3.org/2000/svg" fill="#7b8191" width="24" height="24" viewBox="0 0 24 24">
+                    <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                </svg>
+            </div>
+        </div>
+    </div>
+</div>
+
+            
+            <main>
+                                    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+        .aa-wrap { font-family: 'Poppins', sans-serif; }
+        .aa-wrap .main-content { background: linear-gradient(180deg, #fff6f8 0%, #f6f7fb 100%); }
+        .aa-wrap .page-title { font-weight: 700; color: #0f172a; position: relative; padding-bottom: 10px; }
+        .aa-wrap .page-title::after { content: ''; position: absolute; left: 0; bottom: 0; width: 62px; height: 4px; border-radius: 99px; background: linear-gradient(90deg, #e23751, #ff7a3c); }
+
+        /* hero banner */
+        .aa-banner { position: relative; overflow: hidden; border-radius: 18px; padding: 30px 32px; margin-bottom: 18px;
+            background: linear-gradient(120deg, #e23751, #c22942 72%, #8e1d31); box-shadow: 0 18px 44px -18px rgba(226, 55, 81, .5);
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; animation: aaUp .5s ease both; }
+        .aa-banner::after { content: ''; position: absolute; right: -40px; top: -50px; width: 220px; height: 220px; background: radial-gradient(circle, rgba(255,255,255,.16), transparent 70%); border-radius: 50%; }
+        .aa-banner-left { display: flex; align-items: center; gap: 18px; position: relative; z-index: 2; }
+        .aa-banner-ic { width: 60px; height: 60px; border-radius: 16px; background: rgba(255,255,255,.18); display: grid; place-items: center; color: #ffd54a; font-size: 30px; flex-shrink: 0; }
+        .aa-banner-sub { color: rgba(255,255,255,.82); font-size: 11px; letter-spacing: 2px; font-weight: 600; }
+        .aa-banner-title { color: #fff; font-weight: 800; font-size: 1.9rem; margin: 2px 0; }
+        .aa-banner-desc { color: rgba(255,255,255,.88); font-size: 13.5px; }
+        .aa-status-pill { position: relative; z-index: 2; background: rgba(255,255,255,.18); color: #fff; border-radius: 999px; padding: 9px 20px; font-weight: 600; font-size: 13.5px; display: inline-flex; align-items: center; gap: 8px; }
+        .aa-status-pill.on { background: #fff; color: #16a34a; }
+
+        /* status card */
+        .aa-card { background: #fff; border: 1px solid #eef0f4; border-radius: 16px; padding: 22px 24px; margin-bottom: 18px;
+            box-shadow: 0 16px 40px -24px rgba(16,24,40,.3); animation: aaUp .55s ease both; }
+        .aa-card-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+        .aa-stat { text-align: center; padding: 0 18px; }
+        .aa-stat .n { font-weight: 700; font-size: 20px; color: #0f172a; }
+        .aa-stat .l { font-size: 11.5px; color: #94a3b8; text-transform: uppercase; letter-spacing: .5px; margin-top: 2px; }
+        .aa-btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 12px; font-weight: 600; font-size: 14px; padding: 12px 26px; text-decoration: none; transition: transform .15s ease, filter .15s ease; }
+        .aa-btn-red { background: linear-gradient(135deg, #e23751, #c22942); color: #fff; box-shadow: 0 12px 26px -10px rgba(226,55,81,.55); }
+        .aa-btn-red:hover { transform: translateY(-2px); filter: brightness(1.05); color: #fff; }
+        .aa-btn-light { background: #fdeef2; color: #c22942; }
+        .aa-btn-light:hover { background: #f8dde4; color: #c22942; }
+
+        /* unlocked product cards */
+        .aa-section-title { font-weight: 700; color: #0f172a; font-size: 15px; margin: 6px 0 12px; display: flex; align-items: center; gap: 8px; }
+        .aa-section-title i { color: #e23751; }
+        .aa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+        @media (max-width: 820px) { .aa-grid { grid-template-columns: 1fr; } }
+        .aa-prod { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid #eef0f4; border-radius: 14px; padding: 18px; text-decoration: none;
+            box-shadow: 0 10px 28px -20px rgba(16,24,40,.35); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; animation: aaUp .6s ease both; }
+        .aa-prod:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -18px rgba(16,24,40,.4); border-color: var(--c); }
+        .aa-prod-ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; color: #fff; background: var(--c); flex-shrink: 0; }
+        .aa-prod .t { font-weight: 600; color: #0f172a; font-size: 14.5px; }
+        .aa-prod .s { font-size: 12px; color: #94a3b8; margin-top: 1px; }
+        .aa-prod .go { margin-left: auto; color: #cbd5e1; font-size: 18px; }
+
+        /* features */
+        .aa-feat { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 18px; }
+        @media (max-width: 620px) { .aa-feat { grid-template-columns: 1fr; } }
+        .aa-feat li { list-style: none; display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; color: #334155; font-weight: 500; padding: 4px 0; }
+        .aa-feat li i { color: #16a34a; margin-top: 2px; }
+
+        @keyframes aaUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+        /* ===== 100% square boxes ===== */
+        .aa-wrap .aa-banner,
+        .aa-wrap .aa-banner-ic,
+        .aa-wrap .aa-status-pill,
+        .aa-wrap .aa-card,
+        .aa-wrap .aa-btn,
+        .aa-wrap .aa-prod,
+        .aa-wrap .aa-prod-ic,
+        .aa-wrap .page-title::after { border-radius: 0 !important; }
+
+        /* ===== Transparent icons (no box background, colored glyph) ===== */
+        .aa-wrap .aa-prod-ic { background: transparent !important; color: var(--c) !important; }
+        .aa-wrap .aa-banner-ic { background: transparent !important; }
+
+        /* ===== Overview stat cards ===== */
+        .aa-wrap .aa-ov-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+        @media (max-width: 900px) { .aa-wrap .aa-ov-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 520px) { .aa-wrap .aa-ov-grid { grid-template-columns: 1fr; } }
+        .aa-wrap .aa-ov { display: flex; align-items: center; gap: 14px; background: #fdeef2; border: 1px solid #f8dde4; padding: 16px 18px; animation: aaUp .55s ease both; }
+        .aa-wrap .aa-ov-ic { width: 42px; height: 42px; display: grid; place-items: center; color: #e23751; font-size: 22px; flex-shrink: 0; }
+        .aa-wrap .aa-ov-l { font-size: 12px; color: #94a3b8; font-weight: 500; }
+        .aa-wrap .aa-ov-n { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 22px; color: #0f172a; line-height: 1.1; margin-top: 2px; }
+    </style>
+
+    <div class="app-content main-content mt-0 aa-wrap">
+        <div class="side-app">
+            <div class="main-container container-fluid">
+
+                <div class="page-header">
+                    <h1 class="page-title mb-0">All-Access Plan</h1>
+                </div>
+
+                
+                
+                <div class="aa-banner">
+                    <div class="aa-banner-left">
+                        <div class="aa-banner-ic"><i class="fa fa-star"></i></div>
+                        <div>
+                            <div class="aa-banner-sub">PHOTON · WEDDIFLY</div>
+                            <div class="aa-banner-title">All-Access</div>
+                            <div class="aa-banner-desc">One plan unlocks every Photon service — Photo Selection, Digital Album &amp; AI Face.</div>
+                        </div>
+                    </div>
+                                            <span class="aa-status-pill"><i class="fa fa-lock"></i> Not Subscribed</span>
+                                    </div>
+
+                
+                                    <style>
+                        .aa-plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 6px; }
+                        .aa-plan-card { border: 1px solid #f1d6dd; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 10px 28px -14px rgba(226,55,81,.35); display: flex; flex-direction: column; }
+                        .aa-plan-head { background: linear-gradient(135deg,#e23751,#c22942); color: #fff; padding: 20px 22px; text-align: center; }
+                        .aa-plan-badge { display: inline-block; background: rgba(255,255,255,.92); color: #e23751; font-size: 11px; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: 10px; }
+                        .aa-plan-name { font-family: 'Poppins',sans-serif; font-weight: 600; font-size: 16px; margin-bottom: 4px; }
+                        .aa-plan-price { font-family: 'Poppins',sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1; }
+                        .aa-plan-price span { font-size: 14px; font-weight: 500; opacity: .85; }
+                        .aa-plan-body { padding: 18px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+                        .aa-plan-body ul { list-style: none; padding: 0; margin: 0 0 18px; flex: 1; }
+                        .aa-plan-body li { font-size: 13.5px; color: #334155; margin-bottom: 11px; display: flex; align-items: start; gap: 9px; }
+                        .aa-plan-body li i { color: #16a34a; margin-top: 3px; }
+                        .aa-plan-body .aa-btn-red { width: 100%; justify-content: center; }
+                    </style>
+                    <div class="aa-plans-grid">
+                                                    <div class="aa-plan-card">
+                                <div class="aa-plan-head">
+                                    <span class="aa-plan-badge"><i class="fa fa-crown me-1"></i>All Services</span>
+                                    <div class="aa-plan-name">All Access</div>
+                                    <div class="aa-plan-price">₹1,999.00<span> / Yearly</span></div>
+                                </div>
+                                <div class="aa-plan-body">
+                                    <ul>
+                                                                                    <li><i class="fa fa-check"></i> <span>Unlimited Customer Galleries</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Online Photo Selection</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Digital Album with QR Code</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>AI Face Recognition</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Create Invoice &amp; Quotation for Client</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Create ( My Website ) Without Domain</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>High-Speed Gallery Loading</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Supports RAW Files</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Download Selected Photos</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Client Compressed Download</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Original Download Permission (On / Off)</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Custom Studio Branding</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Custom Logo &amp; Watermark</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Share Gallery via Link &amp; QR Code</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>WhatsApp Gallery Sharing</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Gmail Notifications</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Create Unlimited Events</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Mobile App (Android &amp; iOS)</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Full Access &amp; Permission Control</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Chat &amp; Call Support</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>1 Studio Profile Only</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Connect Your Own Google Drive</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Your Photos Stay in Your Google Drive</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>No Photon Weddifly Cloud Storage Required</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>WhatsApp Credits — Not Included, Available Separately</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>WhatsApp Notifications (Extra Charges Apply)</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Video Not 🚫 Support</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>FTP (Camera File Transfer) is not included in this plan.</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Slower Processing Than Other Plans</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Platinum Plan Access (Digital Album) — Not Included</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Create Invitation Templates ( Limited )</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Unlimited Photo Upload (Based on Google Drive Storage)</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>All-Access Plan: Data stored only on your Google Drive. (Photon Weddifly Cloud Storage Disabled)</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Normal Plan: Data stored only on Photon Weddifly Cloud Storage. (Google Drive Disabled)</span></li>
+                                                                                    <li><i class="fa fa-check"></i> <span>Both Plans: Both plans and both storage options work simultaneously.</span></li>
+                                                                            </ul>
+                                    <form method="GET" action="/dashboard/subscription/17/checkout">
+                                        <input type="hidden" name="opts" value="eyJzdG9yYWdlX2luZGV4IjotMX0=">
+                                        <button type="submit" class="aa-btn aa-btn-red"><i class="fa fa-star"></i> Buy Now</button>
+                                    </form>
+                                </div>
+                            </div>
+                                            </div>
+                
+                
+                <div class="aa-section-title"><i class="fe fe-bar-chart-2"></i> Overview</div>
+                <div class="aa-ov-grid">
+                    <div class="aa-ov">
+                        <span class="aa-ov-ic"><i class="fe fe-calendar"></i></span>
+                        <div><div class="aa-ov-l">Total Events</div><div class="aa-ov-n">1</div></div>
+                    </div>
+                    <div class="aa-ov">
+                        <span class="aa-ov-ic"><i class="fe fe-image"></i></span>
+                        <div><div class="aa-ov-l">Total Images</div><div class="aa-ov-n">6</div></div>
+                    </div>
+                    <div class="aa-ov">
+                        <span class="aa-ov-ic"><i class="fe fe-check-circle"></i></span>
+                        <div><div class="aa-ov-l">Total Selected</div><div class="aa-ov-n">0</div></div>
+                    </div>
+                    <div class="aa-ov">
+                        <span class="aa-ov-ic"><i class="fe fe-video"></i></span>
+                        <div><div class="aa-ov-l">Total Videos</div><div class="aa-ov-n">0</div></div>
+                    </div>
+                </div>
+
+                
+                <div class="aa-section-title"><i class="fe fe-unlock"></i> What's included</div>
+                <div class="aa-grid">
+                    <a class="aa-prod" style="--c:#e23751" href="/dashboard/photo-selection">
+                        <span class="aa-prod-ic"><i class="bx bx-image"></i></span>
+                        <div><div class="t">Photo Selection</div><div class="s">Client photo selection galleries</div></div>
+                        <i class="fa fa-angle-right go"></i>
+                    </a>
+                    <a class="aa-prod" style="--c:#f59e0b" href="/dashboard/e-album/flipbook">
+                        <span class="aa-prod-ic"><i class="bx bx-book"></i></span>
+                        <div><div class="t">Digital Album</div><div class="s">Flipbook digital albums</div></div>
+                        <i class="fa fa-angle-right go"></i>
+                    </a>
+                    <a class="aa-prod" style="--c:#0ea5e9" href="/dashboard/face-recognize">
+                        <span class="aa-prod-ic"><i class="bx bx-face"></i></span>
+                        <div><div class="t">AI Face Recognition</div><div class="s">Face-match guest galleries</div></div>
+                        <i class="fa fa-angle-right go"></i>
+                    </a>
+                </div>
+
+                
+                                    <div class="aa-card">
+                        <div class="aa-section-title" style="margin-top:0;"><i class="fa fa-gift"></i> Plan Features</div>
+                        <ul class="aa-feat ps-0 mb-0">
+                                                            <li><i class="fa fa-check-circle"></i><span>Unlimited Customer Galleries</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Online Photo Selection</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Digital Album with QR Code</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>AI Face Recognition</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Create Invoice &amp; Quotation for Client</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Create ( My Website ) Without Domain</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>High-Speed Gallery Loading</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Supports RAW Files</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Download Selected Photos</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Client Compressed Download</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Original Download Permission (On / Off)</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Custom Studio Branding</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Custom Logo &amp; Watermark</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Share Gallery via Link &amp; QR Code</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>WhatsApp Gallery Sharing</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Gmail Notifications</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Create Unlimited Events</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Mobile App (Android &amp; iOS)</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Full Access &amp; Permission Control</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Chat &amp; Call Support</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>1 Studio Profile Only</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Connect Your Own Google Drive</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Your Photos Stay in Your Google Drive</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>No Photon Weddifly Cloud Storage Required</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>WhatsApp Credits — Not Included, Available Separately</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>WhatsApp Notifications (Extra Charges Apply)</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Video Not 🚫 Support</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>FTP (Camera File Transfer) is not included in this plan.</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Slower Processing Than Other Plans</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Platinum Plan Access (Digital Album) — Not Included</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Create Invitation Templates ( Limited )</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Unlimited Photo Upload (Based on Google Drive Storage)</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>All-Access Plan: Data stored only on your Google Drive. (Photon Weddifly Cloud Storage Disabled)</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Normal Plan: Data stored only on Photon Weddifly Cloud Storage. (Google Drive Disabled)</span></li>
+                                                            <li><i class="fa fa-check-circle"></i><span>Both Plans: Both plans and both storage options work simultaneously.</span></li>
+                                                    </ul>
+                    </div>
+                
+            </div>
+        </div>
+    </div>
+            </main>
+
+        </div>
+        <footer class="footer">
+    <div class="container">
+        <div class="row align-items-center flex-row-reverse">
+            <div class="col-md-12 col-sm-12 text-center">
+                Copyright © 2023 <a href="#">Photonweddifly</a>. Designed with <span
+                    class="fa fa-heart text-danger"></span> by <a href="https://givni.in" target="_blank">
+                    Givni Pvt. Ltd. </a> All rights reserved
+            </div>
+        </div>
+    </div>
+</footer>
+ 
+    </div>
+
+    
+    <a href="#top" id="back-to-top"><i class="fa fa-long-arrow-up"></i></a>
+
+    
+    <a href="https://wa.me/919234178017" target="_blank" style="position: fixed; width: 60px; height: 60px; bottom: 20px; right: 20px; background-color: #25d366; color: #FFF; border-radius: 50px; text-align: center; font-size: 40px; box-shadow: 2px 2px 3px #999; z-index: 1000;">
+        <i class="fa fa-whatsapp whatsapp-icon"></i>
+    </a>
+
+    
+    
+
+    
+    <script src="/public/assets/plugins/bootstrap/js/popper.min.js"></script>
+    <script src="/public/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+
+    
+    <script src="/public/assets/plugins/sidemenu/sidemenu.js"></script>
+
+    
+    <script src="/public/assets/js/apexcharts.js"></script>
+
+    
+    <script src="/public/assets/plugins/select2/select2.full.min.js"></script>
+
+    
+    <script src="/public/assets/js/circle-progress.min.js"></script>
+
+    
+    <script src="/public/assets/plugins/datatable/js/jquery.dataTables.min.js"></script>
+    <script src="/public/assets/plugins/datatable/js/dataTables.bootstrap5.js"></script>
+    <script src="/public/assets/plugins/datatable/js/dataTables.buttons.min.js"></script>
+    <script src="/public/assets/plugins/datatable/js/buttons.bootstrap5.min.js"></script>
+    <script src="/public/assets/plugins/datatable/js/jszip.min.js"></script>
+    <script src="/public/assets/plugins/datatable/pdfmake/pdfmake.min.js"></script>
+    <script src="/public/assets/plugins/datatable/pdfmake/vfs_fonts.js"></script>
+    <script src="/public/assets/plugins/datatable/js/buttons.html5.min.js"></script>
+    
+    <script src="/public/assets/plugins/datatable/js/buttons.colVis.min.js"></script>
+    <script src="/public/assets/plugins/datatable/dataTables.responsive.min.js"></script>
+    <script src="/public/assets/plugins/datatable/responsive.bootstrap5.min.js"></script>
+
+    
+    <script src="/public/assets/plugins/jQuery-table-edits/table-edits.min.js"></script>
+    <script src="/public/assets/plugins/jQuery-table-edits/table-edits.js"></script>
+
+    
+    <script src="/public/assets/js/table-editable.js"></script>
+
+    
+    <script src="/public/assets/js/index1.js"></script>
+
+    
+    <script src="/public/assets/js/reply.js"></script>
+
+    
+    
+
+    
+    <script src="/public/assets/js/sticky.js"></script>
+
+    
+    <script src="/public/assets/js/themeColors.js"></script>
+
+    
+    <script src="/public/assets/js/custom.js"></script>
+
+    
+    <script src="/public/assets/plugins/formwizard/jquery.smartWizard.js"></script>
+    <script src="/public/assets/plugins/formwizard/fromwizard.js"></script>
+
+    
+    <script src="/public/assets/plugins/accordion-Wizard-Form/jquery.accordion-wizard.min.js"></script>
+    <script src="/public/assets/js/form-wizard.js"></script>
+
+    
+    <script src="/public/assets/plugins/jquery-steps/jquery.steps.min.js"></script>
+    <script src="/public/assets/plugins/parsleyjs/parsley.min.js"></script>
+
+    
+    <script src="/public/assets/plugins/p-scroll/perfect-scrollbar.js"></script>
+    <script src="/public/assets/plugins/p-scroll/pscroll.js"></script>
+    <script src="/public/assets/plugins/p-scroll/pscroll-2.js"></script>
+
+    <!-- INTERNAL SELECT2 JS -->
+    <script src="/public/assets/plugins/select2/select2.full.min.js"></script>
+    <script src="/public/assets/js/project-list.js"></script>
+
+    
+    <script src="/public/assets/js/ajax-form-submit.js"></script>
+    <script src="/public/plugins/sweetalert2/sweetalert2.min.js"></script>
+    
+    <script src="/public/assets/js/folder-picker.js"></script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js');
+        }
+
+        // Show install btn for PWA if available
+        let deferredPrompt;
+        const installBtn = document.getElementById('install-app-btn');
+        const pageNavigationBtn = document.querySelector('.page-navigation-btn');
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            // Prevent the mini-info bar from appearing on mobile
+            e.preventDefault();
+            // Stash the event so it can be triggered later.
+            deferredPrompt = e;
+            // Update UI notify the user they can install the PWA
+            installBtn.classList.remove('d-none');
+
+            installBtn.addEventListener('click', (e) => {
+                // Hide the app provided install promotion
+                installBtn.classList.add('d-none');
+                // Show the install prompt
+                deferredPrompt.prompt();
+                // Wait for the user to respond to the prompt
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    deferredPrompt = null;
+                });
+            });
+        });
+
+        // After app is installed, show page navigation btn
+        function isPWAInstalled() {
+            return window.matchMedia('(display-mode: standalone)').matches
+                || window.navigator.standalone === true; // iOS support
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (isPWAInstalled()) {
+                pageNavigationBtn.classList.remove('d-none');
+
+                if (window.history.length > 1) {
+                    document.querySelector('.backward-btn')?.setAttribute('disabled', 'false');
+                } else {
+                    document.querySelector('.backward-btn')?.setAttribute('disabled', 'true');
+                }
+            }
+        });
+    </script>
+    
+    <script>
+        $(function() {
+            $('.side-menu').find('a[href="/dashboard/all-access"]').addClass('active');
+
+            // Display a "Coming Soon" message for any unimplemented features
+            $('a[data-toggle="coming"]').on('click', function(e) {
+                e.preventDefault();
+                Swal.fire({
+                    icon: 'info',
+                    title: 'Coming Soon',
+                    text: 'This feature is under development. Stay tuned!',
+                    confirmButtonText: 'OK'
+                });
+            });
+        });
+    </script>
+    <script>
+            // Fallback lazy loader for background images and data-src images
+            (function() {
+                // Always enable the observer — we still want to process data-src and data-bg
+                var io = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (!entry.isIntersecting) return;
+                        var el = entry.target;
+                        if (el.dataset && el.dataset.src) {
+                            el.src = el.dataset.src;
+                            // ensure browser treats it as lazy where supported
+                            try { el.loading = 'lazy'; } catch (e) {}
+                            el.removeAttribute('data-src');
+                        }
+                        if (el.dataset && el.dataset.bg) {
+                            el.style.backgroundImage = 'url(' + el.dataset.bg + ')';
+                            el.removeAttribute('data-bg');
+                        }
+                        io.unobserve(el);
+                    });
+                }, {
+                    rootMargin: '200px'
+                });
+
+                function observeAll() {
+                    document.querySelectorAll('img[data-src]').forEach(function(img) {
+                        // If element is already in viewport, load immediately
+                        var rect = img.getBoundingClientRect();
+                        if (rect.top < (window.innerHeight || document.documentElement.clientHeight) + 200 && rect.bottom > -200) {
+                            img.src = img.dataset.src;
+                            try { img.loading = 'lazy'; } catch (e) {}
+                            img.removeAttribute('data-src');
+                        } else {
+                            io.observe(img);
+                        }
+                    });
+                    document.querySelectorAll('[data-bg]').forEach(function(el) {
+                        var rect = el.getBoundingClientRect();
+                        if (rect.top < (window.innerHeight || document.documentElement.clientHeight) + 200 && rect.bottom > -200) {
+                            el.style.backgroundImage = 'url(' + el.dataset.bg + ')';
+                            el.removeAttribute('data-bg');
+                        } else {
+                            io.observe(el);
+                        }
+                    });
+                }
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', observeAll);
+                } else {
+                    observeAll();
+                }
+            })();
+        </script>
+            <style>
+    .pw-eye-toggle {
+        position: absolute; top: 50%; right: 12px; transform: translateY(-50%);
+        width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;
+        cursor: pointer; color: #94a3b8; z-index: 6; transition: color .15s; background: transparent; border: 0; padding: 0;
+    }
+    .pw-eye-toggle:hover { color: #e23751; }
+    .pw-eye-toggle.on { color: #e23751; }
+    .pw-eye-toggle svg { width: 20px; height: 20px; pointer-events: none; display: block; }
+</style>
+<script>
+    (function () {
+        var EYE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+        var EYE_OFF = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+        function attach(root) {
+            (root || document).querySelectorAll('input[type="password"]').forEach(function (inp) {
+                if (inp.dataset.pwEye) return;
+                inp.dataset.pwEye = '1';
+                var parent = inp.parentElement;
+                if (!parent) return;
+                if (window.getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+
+                // This theme places a decorative icon (.symbol-input100) on the RIGHT of input100
+                // fields — replace it with the eye on password fields so they don't overlap.
+                var symbol = parent.querySelector('.symbol-input100');
+                if (symbol) {
+                    symbol.style.display = 'none';
+                } else {
+                    inp.style.paddingRight = '42px';
+                }
+
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'pw-eye-toggle';
+                btn.setAttribute('tabindex', '-1');
+                btn.setAttribute('aria-label', 'Show or hide password');
+                btn.setAttribute('title', 'Show / hide password');
+                btn.innerHTML = EYE;
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var hidden = inp.getAttribute('type') === 'password';
+                    inp.setAttribute('type', hidden ? 'text' : 'password');
+                    btn.innerHTML = hidden ? EYE_OFF : EYE;
+                    btn.classList.toggle('on', hidden);
+                });
+                parent.appendChild(btn);
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function () { attach(); });
+        } else {
+            attach();
+        }
+        // Re-scan after a tick in case fields are injected late (modals etc.)
+        setTimeout(function () { attach(); }, 800);
+    })();
+</script>
+<script src="/public/mock-api.js?v=5"></script>
+<script>
+(function(){ if(!window.PhotonAuth||!window.PhotonAuth.session()){location.replace('/login');return;}
+document.addEventListener('submit',function(e){e.preventDefault();e.stopPropagation();var t=document.getElementById('snapNote');if(t){t.style.display='block';setTimeout(function(){t.style.display='none'},3500);}},true);
+})();
+</script>
+<div id="snapNote" style="display:none;position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:99999;background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font:600 12px/1.4 -apple-system,sans-serif;box-shadow:0 10px 30px rgba(15,23,42,.25)">Demo snapshot: form submit live backend ke bina disabled hai.</div>
+</body>
+
+</html>
