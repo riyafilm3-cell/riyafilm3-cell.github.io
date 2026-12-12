@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+  <head>
+
+    <meta charset="UTF-8">
+    <meta name='viewport' content='width=device-width, initial-scale=1.0, user-scalable=0'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Photonweddifly">
+    <meta name="author" content="Givni Pvt. Ltd.">
+    <meta name="keywords" content="">
+    <link rel="shortcut icon" type="image/x-icon" href="/public/assets/images/brand/favicon.png" />
+    <title>Photo Selection</title>
+    <link id="style" href="/public/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="/public/assets/css/style.css" rel="stylesheet" />
+    <link href="/public/assets/css/skin-modes.css" rel="stylesheet" />
+    <link href="/public/assets/css/icons.css" rel="stylesheet" />
+    <link href="/public/plugins/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+          <script>
+        document.addEventListener('contextmenu', function(e) {
+          e.preventDefault();
+        });
+      </script>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root { --g-pink: #e23751; --g-pink2: #c22942; }
+      body { font-family: 'Poppins', -apple-system, sans-serif; background: #f6f7f9; }
+      /* ===== Photo grid — fills LEFT-to-RIGHT in upload order (1,2,3,4 → next row), shows FULL photo (no crop) ===== */
+      /* Mobile (< 1200px) → single big image per row; desktop → row-based grid */
+      .photo-grid { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: start; }
+      /* Desktop masonry: JS makes every photo span as many 8px rows as its own height, so the
+         short photos next to a portrait one no longer leave a gap underneath. Photos keep their
+         upload order (left-to-right) and are never cropped. */
+      @media (min-width: 1200px) { .photo-grid { grid-template-columns: repeat(4, 1fr); } .photo-grid.masonry { grid-auto-rows: 8px; row-gap: 0; } .photo-grid.masonry .image_box { margin-bottom: 10px !important; } }
+      @media (min-width: 1600px) { .photo-grid { grid-template-columns: repeat(5, 1fr); } }
+      @media (min-width: 2000px) { .photo-grid { grid-template-columns: repeat(6, 1fr); } }
+      .image_box {
+        position: relative; margin: 0 !important; width: 100% !important; padding: 0 !important;
+        border-radius: 10px; overflow: hidden; background: #eceef1; cursor: pointer;
+        box-shadow: 0 1px 3px rgba(16,24,40,.06);
+        display: block;
+      }
+      /* Full photo, never cropped — keep the image's own aspect ratio */
+      .image_box .image {
+        width: 100% !important; height: auto !important; object-fit: contain; display: block;
+        border-radius: 10px !important; transition: transform .4s cubic-bezier(.2,.8,.2,1);
+      }
+      .image_box:hover .image { transform: scale(1.06); }
+      .image_box::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.28), transparent 38%); opacity: 0; transition: opacity .2s; pointer-events: none; border-radius: 10px; z-index: 1; }
+      .image_box:hover::before { opacity: 1; }
+      /* selected / favorited ring */
+      .image_box.selected { box-shadow: 0 0 0 3px #13bfa6, 0 6px 16px -4px rgba(19,191,166,.5); }
+      .image_box.favorited:not(.selected) { box-shadow: 0 0 0 3px #f59e0b, 0 6px 16px -4px rgba(245,158,11,.45); }
+      /* ===== Overlay action buttons (keep classes/forms — restyle) ===== */
+      .image_box .is_selected_label, .image_box .is_favorite_label, .image_box .downloadable_link {
+        position: absolute !important; z-index: 2;
+        height: 34px !important; width: 34px !important; min-width: 34px !important; max-width: 34px !important;
+        aspect-ratio: 1 / 1 !important; flex: 0 0 34px !important; line-height: 1 !important;
+        border-radius: 50% !important; padding: 0 !important; margin: 0 !important; overflow: hidden !important;
+        display: inline-flex !important; align-items: center !important; justify-content: center !important;
+        background: rgba(255,255,255,.92) !important; border: 0 !important; box-shadow: 0 2px 6px rgba(0,0,0,.2);
+        transition: transform .15s, background .15s; font-size: 14px; bottom: 8px !important; top: auto !important;
+      }
+      .image_box .is_selected_label i, .image_box .is_favorite_label i, .image_box .downloadable_link i { line-height: 1 !important; margin: 0 !important; }
+      .image_box .is_selected_label { right: 8px !important; color: #13bfa6 !important; }
+      .image_box .is_favorite_label { right: 48px !important; color: #f59e0b !important; }
+      .image_box .downloadable_link { right: 88px !important; left: auto !important; bottom: 8px !important; top: auto !important; color: var(--g-pink) !important; }
+      /* client note on a photo — bottom-left, filled once a note is saved */
+      .image_box .note_btn { left: 8px !important; right: auto !important; bottom: 8px !important; top: auto !important; width: 34px; height: 34px; padding: 0 !important; border-radius: 50% !important; display: grid; place-items: center; background: #fff !important; color: #6366f1 !important; border: 0 !important; box-shadow: 0 2px 8px rgba(0,0,0,.22) !important; font-size: 14px; z-index: 3; transition: transform .15s; }
+      .image_box .note_btn:hover { transform: scale(1.15); }
+      .image_box .note_btn.has-note { background: #6366f1 !important; color: #fff !important; }
+      .image_box .is_selected_label:hover, .image_box .is_favorite_label:hover, .image_box .downloadable_link:hover { transform: scale(1.15); box-shadow: 0 4px 12px rgba(0,0,0,.28) !important; }
+      .image_box .is_selected_label:active, .image_box .is_favorite_label:active, .image_box .downloadable_link:active { transform: scale(.9); }
+      /* active (selected) — green fill + pop + glow */
+      .image_box.selected .is_selected_label {
+        background: #13bfa6 !important; color: #fff !important;
+        box-shadow: 0 0 0 3px rgba(19,191,166,.28), 0 4px 12px rgba(19,191,166,.45) !important;
+        animation: btnPop .35s cubic-bezier(.34,1.56,.64,1);
+      }
+      /* active (favorite) — amber fill + heart-beat pop */
+      .image_box.favorited .is_favorite_label {
+        background: #f59e0b !important; color: #fff !important;
+        box-shadow: 0 0 0 3px rgba(245,158,11,.26), 0 4px 12px rgba(245,158,11,.45) !important;
+        animation: heartBeat .45s ease;
+      }
+      .image_box.favorited .is_favorite_label i { animation: heartPulse 1.6s ease-in-out infinite; }
+      @keyframes btnPop {
+        0% { transform: scale(.4); opacity: .4; }
+        60% { transform: scale(1.2); opacity: 1; }
+        100% { transform: scale(1); }
+      }
+      @keyframes heartBeat {
+        0% { transform: scale(.5); }
+        35% { transform: scale(1.3); }
+        55% { transform: scale(.92); }
+        75% { transform: scale(1.12); }
+        100% { transform: scale(1); }
+      }
+      @keyframes heartPulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.18); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .image_box.selected .is_selected_label,
+        .image_box.favorited .is_favorite_label,
+        .image_box.favorited .is_favorite_label i { animation: none !important; }
+      }
+      /* ===== Sticky stats bar ===== */
+      .sticky-top .card { border-radius: 0 0 16px 16px !important; border: 0; }
+      /* ===== Folder name header ===== */
+      .card.radius-1 .card-header h2 { color: var(--g-pink) !important; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 19px; }
+      .card.radius-1 { background: transparent; border: 0; box-shadow: none; }
+      /* ===== Social / studio footer (matches hero) ===== */
+      .g-foot { background: linear-gradient(135deg, #e23751, #c22942); border-radius: 16px; padding: 20px 16px; box-shadow: 0 10px 28px -12px rgba(226,55,81,.5); }
+      .g-foot-social { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+      .g-foot-social a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 17px; background: rgba(255,255,255,.18); transition: transform .15s, background .15s; text-decoration: none; }
+      .g-foot-social a:hover { transform: translateY(-3px); background: rgba(255,255,255,.34); color: #fff; }
+      .social-links .btn { border-radius: 999px !important; font-weight: 500; }
+      .text-primary { color: var(--g-pink) !important; }
+      .btn-primary { background: linear-gradient(135deg, var(--g-pink), var(--g-pink2)) !important; border: 0 !important; }
+      /* ===== Premium polish (match gallery landing) ===== */
+      body { background: #f3f4f6; }
+      .main-container { max-width: 1180px; }
+      /* Desktop → use the FULL width (no empty side gutters) */
+      @media (min-width: 1200px) { .main-container { max-width: 100% !important; padding-left: 18px; padding-right: 18px; } }
+      .sticky-top .card { background: #fff !important; box-shadow: 0 8px 24px -14px rgba(16,24,40,.3) !important; }
+      .sticky-top .card-header { padding: 14px 8px !important; border: 0 !important; }
+      .sticky-top .card-header b { font-size: 18px; color: #1a1d23; font-weight: 600; }
+      .card.radius-1 .card-header { border-bottom: 1px solid #eef0f4 !important; padding: 16px 4px !important; }
+      .card.radius-1 .card-header h2 { font-family: 'Cormorant Garamond', serif !important; font-weight: 600 !important; font-size: 26px !important; }
+      .card.radius-1 .card-header h2 i { font-size: 22px !important; }
+      .btn-pill { border-radius: 999px !important; }
+      /* tighter, premium grid */
+      .photo-grid { gap: 10px; }
+      @media (min-width: 1200px) { .photo-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; } }
+      @media (min-width: 1600px) { .photo-grid { grid-template-columns: repeat(5, 1fr); } }
+      @media (min-width: 2000px) { .photo-grid { grid-template-columns: repeat(6, 1fr); } }
+      .image_box { border-radius: 12px; margin-bottom: 0 !important; }
+      .image_box .image { border-radius: 12px !important; height: auto !important; }
+      /* premium footer */
+      .g-foot { background: linear-gradient(135deg, #2a2d35, #14151a) !important; border-radius: 18px; }
+      .g-foot h2 { font-family: 'Cormorant Garamond', serif !important; font-size: 26px !important; }
+    </style>
+    
+      </head>
+
+  <body class="">
+        <main>
+      <div class="main-content">
+        <div class="side-app">
+          <div class="main-container container-fluid">
+            <div class="sticky-top top-0">
+              <div class="card shadow" style="border-radius: 0 0 25px 25px;">
+                <div class="card-header d-flex justify-content-around">
+                  <div class="text-center d-lg-flex" role="button" id="total_photos">
+                    <div class="text-warning"><i class="fe fe-image me-lg-2 me-0 align-self-center"></i>
+                    </div>
+                    <div class="me-lg-2 me-0"><b>6</b></div>
+                    <div class="d-none d-md-block">Photos</div>
+                  </div>
+                                    <div class="text-center d-lg-flex" role="button" id="total_favorite_image">
+                    <div class="text-warning"><i class="fe fe-heart me-lg-2 me-0 align-self-center"></i>
+                    </div>
+                    <div class="me-lg-2 me-0"><b id="total_favorite_image_count">0</b></div>
+                    <div class="d-none d-md-block">Favorites</div>
+                  </div>
+                                    <div class="text-center d-lg-flex" role="button" id="total_selected_image">
+                    <div class="text-success"><i class="fe fe-check-circle me-lg-2 me-0 align-self-center"></i>
+                    </div>
+                    <div class="me-lg-2 me-0">
+                      <b id="total_selected_image_count">0</b>
+                                                <span>/ 200</span>
+                                          </div>
+                    <div class="d-none d-md-block">Selected Photos</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+                        <div class="">
+              <div class="card radius-1">
+                <div class="card-header d-flex justify-content-between align-items-center flex-wrap" style="border-bottom: 1px solid #80808045; gap: 10px;">
+                  <h2 class="me-lg-2 me-0 text-primary mb-0"><b> <i class="fe fe-folder me-2 align-self-center" style="font-size: 27px;"></i>New Folder 142329</b></h2>
+                                  </div>
+
+              </div>
+              <div class="">
+                <div class="photo-grid">
+                                                                            <div class="image_box  ">
+                                                                        <img loading="lazy" class="img-responsive br-5 wp-100 position-relative image h-100" id="image-44354404" src="/media/spaces/atqgjxRHBa4ANOwBUTxgh6luyQyNdd4CdJOJUBqw.webp" data-src="/media/spaces/atqgjxRHBa4ANOwBUTxgh6luyQyNdd4CdJOJUBqw.webp" data-name="wedding-photo.jpg" alt="wedding-photo.jpg">
+                                                                                                    <form class="ajax-submit" data-return="success" data-callback="onFavoriteImage" data-reload="function" action="javascript:void(0)" data-real="/selection/photo-selection/44354404/favorite" method="POST" data-error="false">
+                            <label class="position-absolute btn btn-pill p-2 is_favorite_label" role="button" title="Favorite" onclick="this.closest('form').querySelector('button[name=submit]').click()"><i class="fe fe-heart fw-bold"></i></label>
+                            <input type="hidden" name="is_favorite" class="is_favorite_input" value="1">
+                            <button class="d-none" name="submit"></button>
+                          </form>
+                                                    <form class="ajax-submit" data-return="success" data-callback="onSelectImage" data-reload="function" action="javascript:void(0)" data-real="/selection/photo-selection/44354404" method="POST" data-error="false">
+                            <label class="position-absolute btn btn-pill p-2 is_selected_label" role="button" title="Select" onclick="this.closest('form').querySelector('button[name=submit]').click()"><i class="fe fe-check fw-bold"></i></label>
+                            <input type="hidden" name="is_selected" class="is_selected_input" value="1">
+                            <button class="d-none" name="submit"></button>
+                          </form>
+                                                                                                                  </div>
+                                                          <div class="image_box  ">
+                                                                        <img loading="lazy" class="img-responsive br-5 wp-100 position-relative image h-100" id="image-44354405" src="/media/spaces/JrvDqIsivuDxtxMqwr15kYNnoz492DHdE9VCdHBl.jpg" data-src="/media/spaces/JrvDqIsivuDxtxMqwr15kYNnoz492DHdE9VCdHBl.jpg" data-name="wedding-photo.jpg" alt="wedding-photo.jpg">
+                                                                                                    <form class="ajax-submit" data-return="success" data-callback="onFavoriteImage" data-reload="function" action="javascript:void(0)" data-real="/selection/photo-selection/44354405/favorite" method="POST" data-error="false">
+                            <label class="position-absolute btn btn-pill p-2 is_favorite_label" role="button" title="Favorite" onclick="this.closest('form').querySelector('button[name=submit]').click()"><i class="fe fe-heart fw-bold"></i></label>
+                            <input type="hidden" name="is_favorite" class="is_favorite_input" value="1">
+                            <button class="d-none" name="submit"></button>
+                          </form>
+                                                    <form class="ajax-submit" data-return="success" data-callback="onSelectImage" data-reload="function" action="javascript:void(0)" data-real="/selection/photo-selection/44354405" method="POST" data-error="false">
+                            <label class="position-absolute btn btn-pill p-2 is_selected_label" role="button" title="Select" onclick="this.closest('form').querySelector('button[name=submit]').click()"><i class="fe fe-check fw-bold"></i></label>
+                            <input type="hidden" name="is_selected" class="is_selected_input" value="1">
+                            <button class="d-none" name="submit"></button>
+                          </form>
+                                                                                                                  </div>
+                                                          <div class="image_box  ">
+                                                                        <img loading="lazy" class="img-responsive br-5 wp-100 position-relative image h-100" id="image-44354406" src="/media/spaces/LA5Sv9N7jZdfiYciT6otMMSkO4fX6nPwLeUAeq9a.webp" data-src="/media/spaces/LA5Sv9N7jZdfiYciT6otMMSkO4fX6nPwLeUAeq9a.webp" data-name="wedding-photo.jpg" alt="wedding-photo.jpg">
+                                                                                                    <form class="ajax-submit" data-return="success" data-callback="onFavoriteImage" data-reload="function" action="javascript:void(0)" data-real="/selection/photo-selection/44354406/favorite" method="POST" data-error="false">
+                            <label class="position-absolute btn btn-pill p-2 is_favorite_label" role="button" title="Favorite" onclick="this.closest('form').querySelector('button[name=submit]').click()"><i class="fe fe-heart fw-bold"></i></label>
+                            <input type="hidden" name="is_favorite" class="is_favorite_input" value="1">
+                            <button class="d-none" name="submit"></button>
+                          </form>
+                                                    <form class="ajax-submit" data-return="success" data-callback="onSelectImage" data-reload="function" action="javascript:void(0)" data-real="/selection/photo-selection/44354406" method="POST" data-error="false">
+                            <label class="position-absolute btn btn-pill p-2 is_selected_label" role="button" title="Select" onclick="this.closest('form').querySelector('button[name=submit]').click()"><i class="fe fe-check fw-bold"></i></label>
+                            <input type="hidden" name="is_selected" class="is_selected_input" value="1">
+                            <button class="d-none" name="submit"></button>
+                          </form>
+                                                                                                                  </div>
+                                                          <div class="image_box  ">
+                                                                        <img loading="lazy" class="img-responsive br-5 wp-100 position-relative image h-100" id="image-44354407" src="/media/spaces/ns41S2ML0qMNmP3EBDeYZy9mszREo8lCiDu0FkW6.jpg" data-src="/media/spaces/ns41S2ML0qMNmP3EBDeYZy9mszREo8lCiDu0FkW6.jpg" data-name="wedding-photo.jpg" alt="wedding-photo.jpg">
+                                                                                                    <form class="ajax-submit" data-return="success" data-callback="onFavoriteImage" data-reload="function" action="javascript:void(0)" data-real="/selection/photo-selection/44354407/favorite" method="POST" data-error="false">
+                            <label class="position-absolute btn btn-pill p-2 is_favorite_label" role="button" title="Favorite" onclick="this.closest('form').querySelector('button[name=submit]').click()"><i class="fe fe-heart fw-bold"></i></label>
+                            <input type="hidden" name="is_favorite" class="is_favorite_input" value="1">
+                            <button class="d-none" name="submit"></button>
+                          </form>
+                                                    <form class="ajax-submit" data-return="success" data-callback="onSelectImage" data-reload="function" action="javascript:void(0)" data-real="/selection/photo-selection/44354407" method="POST" data-error="false">
+                            <label class="position-absolute btn btn-pill p-2 is_selected_label" role="button" title="Select" onclick="this.closest('form').querySelector('button[name=submit]').click()"><i class="fe fe-check fw-bold"></i></label>
+                            <input type="hidden" name="is_selected" class="is_selected_input" value="1">
+                            <button class="d-none" name="submit"></button>
+                          </form>
+                                                                                                                  </div>
+                                                          <div class="image_box  ">
+                                                                        <img loading="lazy" class="img-responsive br-5 wp-100 position-relative image h-100" id="image-44354408" src="/media/spaces/kaoNisjazyNSLlO1vqXJaiHhTJA9YUhpheVGVLxj.jpg" data-src="/media/spaces/kaoNisjazyNSLlO1vqXJaiHhTJA9YUhpheVGVLxj.jpg" data-name="wedding-photo.jpg" alt="wedding-photo.jpg">
+                                                                                                    <form class="ajax-submit" data-return="success" data-callback="onFavoriteImage" data-reload="function" action="javascript:void(0)" data-real="/selection/photo-selection/44354408/favorite" method="POST" data-error="false">
+                            <label class="position-absolute btn btn-pill p-2 is_favorite_label" role="button" title="Favorite" onclick="this.closest('form').querySelector('button[name=submit]').click()"><i class="fe fe-heart fw-bold"></i></label>
+                            <input type="hidden" name="is_favorite" class="is_favorite_input" value="1">
+                            <button class="d-none" name="submit"></button>
+                          </form>
+                                                    <form class="ajax-submit" data-return="success" data-callback="onSelectImage" data-reload="function" action="javascript:void(0)" data-real="/selection/photo-selection/44354408" method="POST" data-error="false">
+                            <label class="position-absolute btn btn-pill p-2 is_selected_label" role="button" title="Select" onclick="this.closest('form').querySelector('button[name=submit]').click()"><i class="fe fe-check fw-bold"></i></label>
+                            <input type="hidden" name="is_selected" class="is_selected_input" value="1">
+                            <button class="d-none" name="submit"></button>
+                          </form>
+                                                                                                                  </div>
+                                                          <div class="image_box  ">
+                                                                        <img loading="lazy" class="img-responsive br-5 wp-100 position-relative image h-100" id="image-44354409" src="/media/spaces/52Jd5XEKjZXtrYodtWcJo9G4ssBCKuaX7PCvp2Jm.jpg" data-src="/media/spaces/52Jd5XEKjZXtrYodtWcJo9G4ssBCKuaX7PCvp2Jm.jpg" data-name="wedding-photo.jpg" alt="wedding-photo.jpg">
+                                                                                                    <form class="ajax-submit" data-return="success" data-callback="onFavoriteImage" data-reload="function" action="javascript:void(0)" data-real="/selection/photo-selection/44354409/favorite" method="POST" data-error="false">
+                            <label class="position-absolute btn btn-pill p-2 is_favorite_label" role="button" title="Favorite" onclick="this.closest('form').querySelector('button[name=submit]').click()"><i class="fe fe-heart fw-bold"></i></label>
+                            <input type="hidden" name="is_favorite" class="is_favorite_input" value="1">
+                            <button class="d-none" name="submit"></button>
+                          </form>
+                                                    <form class="ajax-submit" data-return="success" data-callback="onSelectImage" data-reload="function" action="javascript:void(0)" data-real="/selection/photo-selection/44354409" method="POST" data-error="false">
+                            <label class="position-absolute btn btn-pill p-2 is_selected_label" role="button" title="Select" onclick="this.closest('form').querySelector('button[name=submit]').click()"><i class="fe fe-check fw-bold"></i></label>
+                            <input type="hidden" name="is_selected" class="is_selected_input" value="1">
+                            <button class="d-none" name="submit"></button>
+                          </form>
+                                                                                                                  </div>
+                                  </div>
+                
+              </div>
+            </div>
+            <div class="pb-1">
+                            
+              <div class="g-foot text-center my-3">
+                  <h2 class="mb-0 text-white" style="font-family:'Poppins',sans-serif;font-weight:600;font-size:21px;">Demo Studio</h2>
+                                        <div class="text-white" style="opacity:.92;font-size:14px;margin-top:2px;"><i class="fa fa-phone me-1"></i>+919931411204</div>
+                                    <div class="g-foot-social mt-3">
+                                                                                                                                                                                                                                                                                                                                                                                                                                        </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal Body -->
+    <div class="modal fade" id="modalId" tabindex="-1" role="dialog" aria-labelledby="modalTitleId" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-fullscreen">
+        <div class="modal-content ">
+          <div class="modal-header">
+            <h5 class="modal-title text-truncate" id="modalTitleId">Image Preview</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fe fe-x"></i></button>
+          </div>
+          <div class="modal-body p-0">
+            <div id="image-container" class="h-100 w-100 overflow-hidden"></div>
+          </div>
+          <div class="modal-footer p-2">
+            <div class="w-100 d-flex justify-content-between align-items-center">
+              <button class="btn text-secondary rotate-left"><i class="fe fe-rotate-ccw"></i></button>
+              <button class="btn text-secondary modal_downloadable_link"><i class="fe fe-download"></i></button>
+              <button class="btn text-secondary rotate-right"><i class="fe fe-rotate-cw"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JQUERY JS -->
+    <script src="/public/assets/js/jquery.min.js"></script>
+
+    <script type="module" src="/public/plugins/zoomage/zoomage.js?v2"></script>
+    <script type="module">
+      import Zoomage from '/public/plugins/zoomage/zoomage.js?v2';
+      // Initialize "Zoomage" with a canvas and an image.
+      var zoomage;
+
+      function callZoomage(image, imageAlt) {
+        let div = document.getElementById('image-container');
+        // div.innerHTML = '';
+        div.style.backgroundImage = `url(https://loading.io/assets/mod/spinner/spinner/sample.gif)`;
+        div.style.backgroundRepeat = 'no-repeat';
+        div.style.backgroundPosition = 'center center';
+        div.style.backgroundSize = '5rem 5rem';
+        zoomage = new Zoomage({
+          // [container: DOM] The container DOM for canvas deployment. You must specify a DOM element as a canvas container which will be auto-generate a canvas element in it.
+          container: document.getElementById('image-container'),
+
+          // Advanced Settings:
+          // [enableDesktop: Boolean] Support the desktop manipulation, you can control the image with mouse and keyboard, "+ / -" will zoom in / out the image, double click on the image will auto-zoom, also you can move the image with your mouse click down then drug.
+          enableDesktop: true,
+
+          // [enableGestureRotate: Boolean] Support rotating the image with finger gesture. You can rotate the image with two fingers twisting on the screen.
+          enableGestureRotate: true,
+
+          // [dbclickZoomThreshold: Number] Set auto zoom threshold when double click on the image (value 0.1 means the zoom step length is 10% of image's current scale).
+          dbclickZoomThreshold: 0.2,
+
+          // [maxZoom: Number] The upper limit of zooming scale.
+          maxZoom: 3,
+
+          // [maxZoom: Number] The lower limit of zooming scale.
+          minZoom: 0.1,
+        });
+
+        // Drive photos: if Google's first address does not load, try its second one once
+        // (without this the viewer showed its spinner for ever).
+        if (imageAlt && window.frgViewerStat) {
+          var triedAlt = false, settled = false;
+          zoomage.imgTexture.addEventListener('load', function () {
+            if (settled) return;
+            settled = true;
+            frgViewerStat(triedAlt ? 'viewer_rescued' : 'viewer_ok_first');
+          });
+          zoomage.imgTexture.addEventListener('error', function () {
+            if (settled) return;
+            if (!triedAlt) {
+              triedAlt = true;
+              frgViewerStat('viewer_failed_first');
+              zoomage.load(imageAlt);
+            } else {
+              settled = true;
+              frgViewerStat('viewer_failed_both');
+            }
+          });
+        }
+
+        zoomage.load(image);
+      }
+
+      var image;
+      var imageAlt;
+      var download;
+      $('.image_box .image').on('click', function() {
+        // image = $(this).attr('src');
+        image = $(this).data('src');
+        imageAlt = $(this).data('alt-src') || null;
+        download = $(this).closest('.image_box').find('.downloadable_link');
+        console.log(download);
+        let name = $(this).data('name');
+        $('#image-container').html('');
+        $('#modalTitleId').html(name);
+        $('#modal_image').attr('href', image);
+        $('#modalId').modal('show');
+      });
+
+      $('.modal_downloadable_link').on('click', function() {
+        if (download.length) {
+          download[0].click();
+        }
+      });
+
+      $('.rotate-left').on('click', function() {
+        zoomage.rotate = {
+          center: {},
+          angle: zoomage.rotate.angle - 90
+        };
+      });
+      $('.rotate-right').on('click', function() {
+        zoomage.rotate = {
+          center: {},
+          angle: zoomage.rotate.angle + 90
+        };
+      });
+
+      $('#modalId').on('shown.bs.modal', function(e) {
+        history.pushState(null, null, location.href);
+        callZoomage(image, imageAlt);
+      });
+
+      $(window).bind('popstate', function() {
+        if ($('.modal').is(':visible')) {
+          $('#modalId').modal('hide');
+          history.pushState(null, null, location.href);
+        } else {
+          history.back();
+        }
+      });
+    </script>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="/public/assets/plugins/bootstrap/js/popper.min.js"></script>
+    <script src="/public/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+
+    <!-- Perfect SCROLLBAR JS-->
+    <script src="/public/assets/plugins/p-scroll/perfect-scrollbar.js"></script>
+
+    <!-- STICKY JS -->
+    <script src="/public/assets/js/sticky.js"></script>
+
+    <!-- COLOR THEME JS -->
+    <script src="/public/assets/js/themeColors.js"></script>
+
+    <!-- CUSTOM JS -->
+    <script src="/public/assets/js/custom.js"></script>
+
+    <!-- AJAX FORM SUBMIT JS -->
+    <script src="/public/assets/js/ajax-form-submit.js"></script>
+    <script src="/public/plugins/sweetalert2/sweetalert2.min.js"></script>
+
+    <script>
+      function onFavoriteImage(_this, response) {
+        if (response == 'success') {
+          let input = $(_this).find('.is_favorite_input');
+          if (input.val() == 1) {
+            input.val(0);
+            $(_this).closest('.image_box').addClass('favorited').focus();
+          } else {
+            input.val(1);
+            $(_this).closest('.image_box').removeClass('favorited').focus();
+          }
+          var totalFavorited = $('.image_box.favorited').length;
+          $('#total_favorite_image_count').text(totalFavorited);
+        } else {
+          let errorMessage =
+              response.responseJSON && response.responseJSON.message
+                  ? response.responseJSON.message
+                  : response.responseText || "An error occurred while processing your request.";
+          __alert("", errorMessage, "error");
+        }
+      }
+
+      // Client note on a photo: open a small editor, save it, mark the button when a note exists.
+      $(document).on('click', '.note_btn', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var btn = $(this), current = btn.attr('data-note') || '';
+        if (btn.data('locked') == 1) {
+          Swal.fire({ title: 'Your note', text: current, confirmButtonColor: '#e23751' });
+          return;
+        }
+        Swal.fire({
+          title: 'Note for the studio', input: 'textarea', inputValue: current,
+          inputPlaceholder: 'e.g. Please lighten the background', inputAttributes: { maxlength: 500 },
+          showCancelButton: true, confirmButtonText: 'Save', confirmButtonColor: '#e23751'
+        }).then(function (r) {
+          if (!r.isConfirmed) return;
+          $.ajax({ url: btn.data('url'), method: 'POST', data: { note: r.value || '' } })
+            .done(function (res) {
+              var note = (res && res.note) || '';
+              btn.attr('data-note', note).toggleClass('has-note', note !== '');
+              Swal.fire({ icon: 'success', title: note ? 'Note saved' : 'Note removed', timer: 1300, showConfirmButton: false });
+            })
+            .fail(function (x) {
+              Swal.fire({ icon: 'error', text: (x.responseJSON && x.responseJSON.message) || 'Could not save the note.' });
+            });
+        });
+      });
+
+      function onSelectImage(_this, response) {
+        if (response == 'success') {
+          let label = $(_this).find('.is_selected_label');
+          let input = $(_this).find('.is_selected_input');
+          if (input.val() == 1) {
+            // label.removeClass('btn-outline-success').addClass('btn-success');
+            input.val(0)
+            $(_this).closest('.image_box').addClass('selected').focus();
+          } else {
+            // label.removeClass('btn-success').addClass('btn-outline-success');
+            input.val(1)
+            $(_this).closest('.image_box').removeClass('selected').focus();
+          }
+          var totalChecked = $('.image_box.selected').length;
+          $('#total_selected_image_count').text(totalChecked);
+        } else {
+          let errorMessage =
+              response.responseJSON && response.responseJSON.message
+                  ? response.responseJSON.message
+                  : response.responseText || "An error occurred while processing your request.";
+          __alert("", errorMessage, "error");
+        }
+      }
+
+      $(function() {
+        $('#total_favorite_image').click(function() {
+          $('.image_box').addClass('d-none');
+          $('.image_box.favorited').removeClass('d-none');
+        });
+
+        $('#total_selected_image').click(function() {
+          $('.image_box:not(.selected)').addClass('d-none');
+        });
+
+        $('#total_photos').click(function() {
+          $('.image_box').removeClass('d-none');
+        });
+
+
+        $('#auth_code').on('input', function() {
+          let _this = $(this);
+          let val = _this.val();
+          console.log(val);
+          $('#selection_auth_submit').attr('disabled', true).addClass('btn-light');
+          if (val.length == 6) {
+            $('#selection_auth_submit').attr('disabled', false).removeClass('btn-light');
+          }
+        })
+      });
+    </script>
+
+    <script>
+      /* Masonry span: each .image_box takes as many 8px grid rows as its real height, so the row
+         height is not locked to the tallest photo and no empty space is left in the grid. */
+      (function () {
+        var grid = document.querySelector('.photo-grid');
+        if (!grid) return;
+        var ROW = 8, GAP = 10;
+
+        function span(item) {
+          var img = item.querySelector('.image');
+          if (!img) return;
+          var h = img.getBoundingClientRect().height;
+          if (!h) return;
+          item.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil((h + GAP) / ROW));
+        }
+
+        function layout() {
+          if (window.innerWidth < 1200) {           // mobile: single column, no masonry needed
+            grid.classList.remove('masonry');
+            grid.querySelectorAll('.image_box').forEach(function (i) { i.style.gridRowEnd = ''; });
+            return;
+          }
+          grid.classList.add('masonry');
+          grid.querySelectorAll('.image_box').forEach(span);
+        }
+
+        // set the span as soon as each image loads (lazy images included)
+        grid.querySelectorAll('.image').forEach(function (img) {
+          if (img.complete) return;
+          img.addEventListener('load', function () { if (grid.classList.contains('masonry')) span(img.closest('.image_box')); });
+          img.addEventListener('error', function () { if (grid.classList.contains('masonry')) span(img.closest('.image_box')); });
+        });
+
+        var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(layout, 120); });
+        if (document.readyState === 'complete') layout(); else window.addEventListener('load', layout);
+        document.addEventListener('DOMContentLoaded', layout);
+      })();
+    </script>
+  
+<script>
+(function(){
+  document.addEventListener('submit',function(e){e.preventDefault();e.stopPropagation();},true);
+  function counts(){
+    var s=document.querySelectorAll('.image_box.selected').length;
+    var f=document.querySelectorAll('.image_box.favorited').length;
+    var a=document.getElementById('total_selected_image_count'); if(a)a.textContent=s;
+    var b=document.getElementById('total_favorite_image_count'); if(b)b.textContent=f;
+    var btn=document.getElementById('demoSubmit'); if(btn) btn.disabled = s<5;
+  }
+  document.addEventListener('click',function(e){
+    var fav=e.target.closest('.is_favorite_label');
+    if(fav){e.preventDefault();e.stopPropagation();fav.closest('.image_box').classList.toggle('favorited');counts();return;}
+    var sel=e.target.closest('.is_selected_label');
+    if(sel){e.preventDefault();e.stopPropagation();sel.closest('.image_box').classList.toggle('selected');counts();return;}
+  },true);
+  var bar=document.createElement('div');
+  bar.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px 14px;box-shadow:0 14px 40px rgba(15,23,42,.14);font:600 13px -apple-system,Segoe UI,sans-serif;color:#0f172a';
+  bar.innerHTML='<span id="demoCount">0 selected</span><button id="demoSubmit" disabled style="border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:13px;color:#fff;background:#e23751;cursor:pointer">Submit Selection</button>';
+  document.body.appendChild(bar);
+  var upd=function(){var s=document.querySelectorAll('.image_box.selected').length;document.getElementById('demoCount').textContent=s+' selected';document.getElementById('demoSubmit').disabled=s<5;};
+  new MutationObserver(upd).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+  document.getElementById('demoSubmit').addEventListener('click',function(){
+    var s=document.querySelectorAll('.image_box.selected').length;
+    if(s<5){return;}
+    bar.innerHTML='<span style="color:#16a34a">✓ Selection submitted ('+s+' photos)</span>';
+    if(window.Swal)Swal.fire({icon:'success',title:'Selection submitted',text:'Demo studio ko aapki '+s+' pasand ki photos chali gayi hain.',confirmButtonColor:'#e23751'});
+  });
+  upd();
+})();
+</script>
+</body>
+
+</html>

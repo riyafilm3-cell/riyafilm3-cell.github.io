@@ -93,6 +93,34 @@
         });
     </script>
     <script src="/public/mock-api.js?v=5"></script>
+
+<script>
+(function(){
+  try{ if(localStorage.getItem('photon_client_v1')) { /* keep on page */ } }catch(e){}
+  var codeInput=document.querySelector('input[name=auth_code]');
+  var form=codeInput?codeInput.form:null;
+  if(!form) return;
+  function go(e){
+    if(e){e.preventDefault();e.stopPropagation();}
+    var inp=form.querySelector('input[name=auth_code]');
+    var code=(inp&&inp.value||'').trim();
+    var btn=form.querySelector('#selection_auth_submit');
+    if(!/^\d{6}$/.test(code)){
+      if(window.Swal)Swal.fire({icon:'error',title:'Invalid code',text:'6-digit access code daalein (demo: 635207).',confirmButtonColor:'#e23751'});
+      return;
+    }
+    try{localStorage.setItem('photon_client_v1',code)}catch(err){}
+    if(btn){btn.disabled=true;btn.textContent='Opening gallery…';}
+    setTimeout(function(){location.href='/selection/gallery/';},250);
+  }
+  var submitBtn=form.querySelector('#selection_auth_submit');
+  if(submitBtn) submitBtn.addEventListener('click',go,true);
+  form.addEventListener('submit',go);
+  if(false){
+    e.preventDefault();
+  }
+})();
+</script>
 </body>
 
 </html>
