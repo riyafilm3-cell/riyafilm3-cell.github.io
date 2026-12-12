@@ -154,18 +154,17 @@
     } catch (e) {}
   }
 
-  if (here === '/' && session()) {
-    var ready = function () {
-      document.querySelectorAll('a[href="/login"]').forEach(function (a) {
-        if (/login/i.test(a.textContent || '')) {
-          a.setAttribute('href', '/logout');
-          a.textContent = 'Logout';
-          if (a.classList.contains('nav-login')) a.classList.add('is-logout');
-        }
-      });
-    };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
-    else ready();
-    setTimeout(ready, 600);
+  function applyNavState() {
+    if (!session()) return;
+    document.querySelectorAll('a.nav-login, #mobileMenu a[href="/login"]').forEach(function (a) {
+      a.setAttribute('href', '/logout');
+      if (a.classList.contains('nav-login')) a.textContent = 'Logout';
+      else a.textContent = 'Logout';
+      a.classList.add('is-logout');
+    });
   }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyNavState);
+  else applyNavState();
+  setTimeout(applyNavState, 700);
+  setTimeout(applyNavState, 1500);
 })();
