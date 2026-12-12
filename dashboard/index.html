@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | Photon by Weddifly</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/public/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--brand:#e23751;--brand-dark:#a51d38;--ink:#0f172a;--text:#475569;--muted:#94a3b8;--line:#e2e8f0;--soft:#f8fafc}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Plus Jakarta Sans',Inter,-apple-system,Segoe UI,sans-serif;background:var(--soft);color:var(--ink)}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+  .brand span{color:var(--brand)}
+  .brand img{height:30px}
+  .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-line{border-color:var(--line);color:var(--ink);background:#fff}
+  main{max-width:1000px;margin:0 auto;padding:38px 20px 60px}
+  .hello{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);font-weight:700;margin:0 0 8px}
+  h1{margin:0 0 8px;font-size:32px;letter-spacing:-.02em}
+  p.lead{margin:0 0 28px;color:var(--text);font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+  .card h3{margin:0;font-size:15px}
+  .card p{margin:0;color:var(--text);font-size:13px;line-height:1.55;flex:1}
+  .card .btn{align-self:flex-start}
+  .acct{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+  .acct-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .acct-row:last-child{border:0}
+  .acct-row b{color:var(--text);font-weight:500}
+  .demo{font-size:12px;color:var(--muted);margin-top:14px}
+  .demo code{background:#eef2f7;padding:2px 6px;border-radius:6px;color:var(--ink)}
+  @media(max-width:560px){h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">Photon<span>.</span></a>
+  <div class="actions">
+    <a class="btn btn-line" href="/plans">Plans</a>
+    <a class="btn btn-line" href="/selection">Client selection</a>
+    <button class="btn btn-primary" id="logoutBtn" type="button">Logout</button>
+  </div>
+</header>
+
+<main>
+  <p class="hello">Studio dashboard</p>
+  <h1>Welcome back, <span id="userName">Photographer</span></h1>
+  <p class="lead">Yeh demo account page hai. Aapka account is browser me save hai.</p>
+
+  <div class="acct">
+    <div class="acct-row"><b>Name</b><span id="acctName">—</span></div>
+    <div class="acct-row"><b>Email</b><span id="acctEmail">—</span></div>
+    <div class="acct-row"><b>Phone</b><span id="acctPhone">—</span></div>
+    <div class="acct-row"><b>Account type</b><span id="acctType">Photographer</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Photo selection</h3>
+      <p>Client access-code screen kholen aur selection flow dekhen.</p>
+      <a class="btn btn-primary" href="/selection">Open selection</a>
+    </div>
+    <div class="card">
+      <h3>Plans &amp; pricing</h3>
+      <p>Photo Selection, Digital Album, AI Face Recognition aur All-Access plans.</p>
+      <a class="btn btn-line" href="/plans">View plans</a>
+    </div>
+    <div class="card">
+      <h3>Website</h3>
+      <p>Wapas marketing site par jayen — features, reviews aur blog.</p>
+      <a class="btn btn-line" href="/">Go to site</a>
+    </div>
+  </div>
+
+  <p class="demo" id="demoNote" style="display:none">Demo login: <code>demo@photon.in</code> / <code>demo123</code></p>
+</main>
+
+<script src="/public/mock-api.js?v=5"></script>
+<script>
+(function () {
+  var u = window.PhotonAuth && window.PhotonAuth.user();
+  if (!u) { location.replace('/login'); return; }
+  document.getElementById('userName').textContent = u.name || 'Photographer';
+  document.getElementById('acctName').textContent = u.name || '—';
+  document.getElementById('acctEmail').textContent = u.email;
+  document.getElementById('acctPhone').textContent = u.phone || '—';
+  document.getElementById('acctType').textContent = (u.profession || 'photographer');
+  if (u.email === 'demo@photon.in') document.getElementById('demoNote').style.display = 'block';
+  document.getElementById('logoutBtn').addEventListener('click', function () {
+    window.PhotonAuth.logout();
+  });
+})();
+</script>
+</body>
+</html>
