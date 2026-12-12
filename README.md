@@ -64,8 +64,12 @@ DOM audit: identical scroll heights, identical section/text/image geometry
 Forms and OTP buttons are wired to local mock endpoints so the interface behaves
 as expected, but no real account or data is created.
 
-Mock auth: `POST /login` always succeeds, sets `clone_auth=1`, and `/login`
-then redirects to `/` (like a logged-in user). Visit `/logout` to reset.
+Demo auth (`public/mock-api.js`, client-side): sign-up stores accounts in
+`localStorage` (SHA-256 password hash) with email uniqueness and password
+confirmation; login validates those credentials and keeps a local session.
+Wrong credentials show an error, the header switches to **Logout** sitewide, and
+`/logout` clears the session. OTP and forgot-password are removed on purpose.
+This is browser-local demo auth — not a real server authentication system.
 `POST /selection/auth` shows a page explaining that access-code verification
 needs the live backend — the photo-selection gallery itself is not part of any
 public mirror.
