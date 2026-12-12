@@ -1,0 +1,63 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>diff</title></head>
+<body>
+<pre id="out">running</pre>
+<script>
+async function load(src) {
+  const img = new Image();
+  img.src = src;
+  await img.decode();
+  return img;
+}
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const a = await load(q.get('a'));
+  const b = await load(q.get('b'));
+  const w = Math.min(a.width, b.width), h = Math.min(a.height, b.height);
+  const ca = new OffscreenCanvas(w, h), cb = new OffscreenCanvas(w, h);
+  const xa = ca.getContext('2d'), xb = cb.getContext('2d');
+  xa.drawImage(a, 0, 0); xb.drawImage(b, 0, 0);
+  const da = xa.getImageData(0, 0, w, h).data;
+  const db = xb.getImageData(0, 0, w, h).data;
+  let diff = 0, maxD = 0;
+  const rows = new Array(h).fill(0);
+  for (let i = 0; i < da.length; i += 4) {
+    const d = Math.abs(da[i] - db[i]) + Math.abs(da[i + 1] - db[i + 1]) + Math.abs(da[i + 2] - db[i + 2]);
+    if (d > 24) { diff++; rows[(i / 4 / w) | 0]++; }
+    if (d > maxD) maxD = d;
+  }
+  const bands = [];
+  let start = -1;
+  for (let y = 0; y < h; y++) {
+    const bad = rows[y] > w * 0.02;
+    if (bad && start < 0) start = y;
+    if (!bad && start >= 0) { bands.push([start, y - 1]); start = -1; }
+  }
+  if (start >= 0) bands.push([start, h - 1]);
+  const merged = [];
+  for (const bd of bands) {
+    const last = merged[merged.length - 1];
+    if (last && bd[0] - last[1] < 30) last[1] = bd[1]; else merged.push([...bd]);
+  }
+  const bandInfo = merged.slice(0, 30).map(([y0, y1]) => {
+    let sa = [0, 0, 0], sb = [0, 0, 0], na = 0, nb = 0, va = 0, vb = 0;
+    for (let y = y0; y <= y1; y += 3) {
+      for (let x = 0; x < w; x += 3) {
+        const i = (y * w + x) * 4;
+        sa[0] += da[i]; sa[1] += da[i + 1]; sa[2] += da[i + 2];
+        sb[0] += db[i]; sb[1] += db[i + 1]; sb[2] += db[i + 2];
+        na++; nb++;
+      }
+    }
+    const ma = sa.map(v => Math.round(v / na)), mb = sb.map(v => Math.round(v / nb));
+    return { band: [y0, y1], meanA: ma, meanB: mb };
+  });
+  document.getElementById('out').textContent = JSON.stringify({
+    sizeA: [a.width, a.height], sizeB: [b.width, b.height],
+    differingPixels: diff, totalPixels: w * h,
+    pct: +(100 * diff / (w * h)).toFixed(3), maxDelta: maxD,
+    differingBands: bandInfo,
+  }, null, 2);
+})();
+</script>
+</body></html>

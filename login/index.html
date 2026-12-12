@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name='viewport' content='width=device-width, initial-scale=1.0, user-scalable=0'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Photonweddifly">
+    <meta name="author" content="Givni Pvt. Ltd.">
+    <meta name="keywords" content="">
+    <link rel="shortcut icon" type="image/x-icon" href="/public/assets/images/brand/favicon.png" />
+    <title>Photonweddifly - Login</title>
+    <link id="style" href="/public/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="/public/assets/css/style.css" rel="stylesheet" />
+    <link href="/public/assets/css/skin-modes.css" rel="stylesheet" />
+    <link href="/public/assets/css/icons.css" rel="stylesheet" />
+    <link href="/public/plugins/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+
+    <style>
+        /* ===== Photon pink login theme + photography background ===== */
+        body.login-img {
+            background: linear-gradient(150deg, #ef6d80 0%, #e23751 40%, #c22942 72%, #a51d38 100%) !important;
+            background-size: 200% 200% !important;
+            animation: lp-bg-shift 20s ease-in-out infinite;
+            min-height: 100vh;
+        }
+        body.login-img::before { display: none !important; }
+        @keyframes lp-bg-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50%      { background-position: 100% 50%; }
+        }
+
+        .lp-bg { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+
+        /* Soft light-pink glow blobs for depth */
+        .lp-bg .lp-blob {
+            position: absolute; border-radius: 50%;
+            filter: blur(80px);
+            animation: lp-float 24s ease-in-out infinite;
+        }
+        .lp-bg .lp-blob-1 { width: 420px; height: 420px; background: #f9a8d4; opacity: .5; top: -130px; left: -100px; }
+        .lp-bg .lp-blob-2 { width: 380px; height: 380px; background: #fbcfe8; opacity: .42; bottom: -140px; right: -90px; animation-delay: -11s; }
+        @keyframes lp-float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50%      { transform: translate(40px, -30px) scale(1.14); }
+        }
+
+        /* Scattered photography SVG icons */
+        .lp-bg .lp-ico {
+            position: absolute;
+            color: #fff;
+            opacity: .13;
+            animation: lp-drift 22s ease-in-out infinite;
+        }
+        .lp-bg .lp-ico svg { width: 100%; height: 100%; display: block; }
+        @keyframes lp-drift {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50%      { transform: translateY(-28px) rotate(14deg); }
+        }
+        .lp-bg .lp-ico:nth-of-type(1)  { width: 78px;  height: 78px;  top: 12%; left: 9%;  animation-duration: 19s; }
+        .lp-bg .lp-ico:nth-of-type(2)  { width: 54px;  height: 54px;  top: 70%; left: 14%; animation-duration: 25s; animation-delay: -4s; }
+        .lp-bg .lp-ico:nth-of-type(3)  { width: 92px;  height: 92px;  top: 78%; left: 38%; animation-duration: 27s; animation-delay: -9s; opacity: .1; }
+        .lp-bg .lp-ico:nth-of-type(4)  { width: 46px;  height: 46px;  top: 20%; left: 44%; animation-duration: 21s; animation-delay: -6s; }
+        .lp-bg .lp-ico:nth-of-type(5)  { width: 84px;  height: 84px;  top: 14%; right: 11%; animation-duration: 24s; animation-delay: -2s; }
+        .lp-bg .lp-ico:nth-of-type(6)  { width: 58px;  height: 58px;  top: 58%; right: 9%;  animation-duration: 23s; animation-delay: -13s; }
+        .lp-bg .lp-ico:nth-of-type(7)  { width: 40px;  height: 40px;  top: 40%; right: 30%; animation-duration: 20s; animation-delay: -7s; opacity: .16; }
+        .lp-bg .lp-ico:nth-of-type(8)  { width: 70px;  height: 70px;  bottom: 8%; right: 22%; animation-duration: 26s; animation-delay: -15s; }
+        .lp-bg .lp-ico:nth-of-type(9)  { width: 44px;  height: 44px;  top: 46%; left: 7%;  animation-duration: 22s; animation-delay: -10s; opacity: .16; }
+        .lp-bg .lp-ico:nth-of-type(10) { width: 52px;  height: 52px;  top: 33%; left: 26%; animation-duration: 28s; animation-delay: -18s; opacity: .1; }
+
+        .page { position: relative; z-index: 1; }
+
+        /* Top-right link as a glass pill */
+        .fixed-top a.btn {
+            display: inline-flex; align-items: center;
+            background: rgba(255, 255, 255, .16);
+            -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, .4);
+            border-radius: 999px;
+            margin: 16px; padding: 10px 20px !important;
+            font-weight: 600;
+            transition: background .2s, transform .2s;
+        }
+        .fixed-top a.btn:hover { background: rgba(255, 255, 255, .3); transform: translateY(-1px); }
+
+        /* Login card */
+        .wrap-login100 {
+            border-radius: 28px !important;
+            border: 1px solid rgba(226, 55, 81, .12);
+            box-shadow: 0 30px 70px rgba(190, 24, 93, .34), 0 10px 30px rgba(226, 55, 81, .24) !important;
+            position: relative; z-index: 2;
+            animation: lp-card-in .85s cubic-bezier(.2, .8, .2, 1) both;
+        }
+        @keyframes lp-card-in {
+            0%   { opacity: 0; transform: translateY(44px) scale(.93); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Staggered reveal of inner content */
+        .wrap-login100 .col-login,
+        .wrap-login100 hr,
+        .wrap-login100 .login100-form-title,
+        .wrap-login100 form > * {
+            animation: lp-rise .6s ease both;
+        }
+        @keyframes lp-rise {
+            0%   { opacity: 0; transform: translateY(16px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .wrap-login100 .col-login            { animation-delay: .18s; }
+        .wrap-login100 hr                    { animation-delay: .26s; }
+        .wrap-login100 .login100-form-title  { animation-delay: .34s; }
+        .wrap-login100 form > *:nth-child(2) { animation-delay: .42s; }
+        .wrap-login100 form > *:nth-child(3) { animation-delay: .50s; }
+        .wrap-login100 form > *:nth-child(4) { animation-delay: .58s; }
+        .wrap-login100 form > *:nth-child(5) { animation-delay: .66s; }
+        .wrap-login100 form > *:nth-child(6) { animation-delay: .72s; }
+
+        /* Logo gentle float */
+        .header-brand-img {
+            animation: lp-logo-float 4.5s ease-in-out infinite 1s;
+        }
+        @keyframes lp-logo-float {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-6px); }
+        }
+
+        /* Title */
+        .login100-form-title {
+            background: linear-gradient(120deg, #e23751, #a51d38);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; color: transparent !important;
+            font-weight: 700;
+        }
+
+        /* Inputs */
+        .wrap-input100 {
+            border-radius: 999px;
+            transition: box-shadow .25s ease, transform .2s ease;
+        }
+        .wrap-input100:focus-within {
+            transform: translateY(-2px);
+            box-shadow: 0 0 0 3px rgba(226, 55, 81, .25), 0 10px 24px rgba(226, 55, 81, .22);
+        }
+        .symbol-input100 { transition: color .25s ease; }
+        .wrap-input100:focus-within .symbol-input100 { color: #e23751; }
+
+        /* Login button — pink gradient + shine */
+        .login100-form-btn,
+        .login100-form-btn.btn-primary {
+            background: linear-gradient(135deg, #ef6d80 0%, #e23751 50%, #c22942 100%) !important;
+            border: 0 !important;
+            border-radius: 999px !important;
+            color: #fff !important;
+            box-shadow: 0 10px 26px rgba(226, 55, 81, .42);
+            position: relative; overflow: hidden;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .login100-form-btn::before {
+            content: ""; position: absolute;
+            top: 0; left: -130%; width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .5), transparent);
+            transform: skewX(-20deg);
+            animation: lp-btn-shine 3.4s ease-in-out infinite;
+        }
+        @keyframes lp-btn-shine {
+            0%, 55% { left: -130%; }
+            100%    { left: 140%; }
+        }
+        .login100-form-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 36px rgba(219, 39, 119, .5);
+        }
+        .login100-form-btn:active { transform: translateY(0); }
+
+        /* Links */
+        .text-primary { color: #e23751 !important; }
+        a.text-primary:hover { color: #a51d38 !important; }
+
+        @media (prefers-reduced-motion: reduce) {
+            body.login-img, .lp-bg .lp-blob, .lp-bg .lp-ico, .wrap-login100, .header-brand-img,
+            .login100-form-btn::before,
+            .wrap-login100 .col-login, .wrap-login100 hr,
+            .wrap-login100 .login100-form-title, .wrap-login100 form > * {
+                animation: none !important;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="ltr login-img">
+    <div class="lp-bg" aria-hidden="true">
+        <span class="lp-blob lp-blob-1"></span>
+        <span class="lp-blob lp-blob-2"></span>
+                            <i class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.2L8 5h8l1.3 2h2.2A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5v-9Z"/><circle cx="12" cy="13" r="3.3"/></svg></i>
+                    <i class="lp-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.5 6.8 6.8 2.5-6.8 2.5L12 21.1l-2.5-6.8L2.7 11.8l6.8-2.5L12 2.5Z"/></svg></i>
+                    <i class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.7"/><path d="M21 15.5l-5-5-8 8"/></svg></i>
+                    <i class="lp-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.4-4.5-9.9-9.1C.8 9.2 1.9 5.6 5 4.6c2.2-.7 4.3.2 5.5 2 .3.4.7.4 1 0 1.2-1.8 3.3-2.7 5.5-2 3.1 1 4.2 4.6 2.9 7.3C19.4 16.5 12 21 12 21Z"/></svg></i>
+                    <i class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.2L8 5h8l1.3 2h2.2A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5v-9Z"/><circle cx="12" cy="13" r="3.3"/></svg></i>
+                    <i class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke-linecap="round"/></svg></i>
+                    <i class="lp-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.5 6.8 6.8 2.5-6.8 2.5L12 21.1l-2.5-6.8L2.7 11.8l6.8-2.5L12 2.5Z"/></svg></i>
+                    <i class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.7"/><path d="M21 15.5l-5-5-8 8"/></svg></i>
+                    <i class="lp-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.4-4.5-9.9-9.1C.8 9.2 1.9 5.6 5 4.6c2.2-.7 4.3.2 5.5 2 .3.4.7.4 1 0 1.2-1.8 3.3-2.7 5.5-2 3.1 1 4.2 4.6 2.9 7.3C19.4 16.5 12 21 12 21Z"/></svg></i>
+                    <i class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke-linecap="round"/></svg></i>
+            </div>
+    
+    <div class="w-100 text-end fixed-top">
+        <a href="/selection/auth" class="btn text-white p-3">Photo Selection</a>
+    </div>
+    <div class="page">
+        <div>
+            <div class="container-login100">
+                <div class="wrap-login100 p-0">
+                    <div class="card-body">
+                        <div class="col col-login mx-auto text-center">
+                            <a href="/" class="text-center">
+                                <img src="/public/assets/images/brand/logo.png" class="header-brand-img"
+                                    alt="">
+                            </a>
+                        </div>
+                        <hr>
+                        <span class="login100-form-title">
+                            Login
+                        </span>
+
+                        <form action="/login" data-return="Login successfully" data-reload="reload" class="ajax-submit" method="POST">
+                            <input type="hidden" name="_token" value="3z32nbKip75JfCzun2X9Bu9NulXgvKyDmu1T23Jf">                            <div class="wrap-input100 validate-input">
+                                <input class="input100" type="email" name="email" placeholder="Email" required>
+                                <span class="focus-input100"></span>
+                                <span class="symbol-input100">
+                                    <i class="zmdi zmdi-email" aria-hidden="true"></i>
+                                </span>
+                            </div>
+                            <div class="wrap-input100 validate-input">
+                                <input class="input100" type="password" name="password" placeholder="Password" required>
+                                <span class="focus-input100"></span>
+                                <span class="symbol-input100">
+                                    <i class="zmdi zmdi-lock" aria-hidden="true"></i>
+                                </span>
+                            </div>
+                            <div class="container-login100-form-btn">
+                                <button type="submit" class="login100-form-btn btn-primary">Login</button>
+                            </div>
+                            <div class="text-center pt-4">
+                                <a href="/forgot-password" class="text-primary ms-1">Forgot password</a></p>
+                            </div>
+                            <div class="text-center pt-3">
+                                <p class="text-dark mb-0">Don't have an Account?<a href="/register"
+                                        class="text-primary ms-1">Click here</a></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- JQUERY JS -->
+    <script src="/public/assets/js/jquery.min.js"></script>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="/public/assets/plugins/bootstrap/js/popper.min.js"></script>
+    <script src="/public/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+
+    <!-- Perfect SCROLLBAR JS-->
+    <script src="/public/assets/plugins/p-scroll/perfect-scrollbar.js"></script>
+
+    <!-- STICKY JS -->
+    <script src="/public/assets/js/sticky.js"></script>
+
+    <!-- COLOR THEME JS -->
+    <script src="/public/assets/js/themeColors.js"></script>
+
+    <!-- CUSTOM JS -->
+    <script src="/public/assets/js/custom.js"></script>
+
+    <!-- AJAX FORM SUBMIT JS -->
+    <script src="/public/assets/js/ajax-form-submit.js"></script>
+    <script src="/public/plugins/sweetalert2/sweetalert2.min.js"></script>
+    <style>
+    .pw-eye-toggle {
+        position: absolute; top: 50%; right: 12px; transform: translateY(-50%);
+        width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;
+        cursor: pointer; color: #94a3b8; z-index: 6; transition: color .15s; background: transparent; border: 0; padding: 0;
+    }
+    .pw-eye-toggle:hover { color: #e23751; }
+    .pw-eye-toggle.on { color: #e23751; }
+    .pw-eye-toggle svg { width: 20px; height: 20px; pointer-events: none; display: block; }
+</style>
+<script>
+    (function () {
+        var EYE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+        var EYE_OFF = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+        function attach(root) {
+            (root || document).querySelectorAll('input[type="password"]').forEach(function (inp) {
+                if (inp.dataset.pwEye) return;
+                inp.dataset.pwEye = '1';
+                var parent = inp.parentElement;
+                if (!parent) return;
+                if (window.getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+
+                // This theme places a decorative icon (.symbol-input100) on the RIGHT of input100
+                // fields — replace it with the eye on password fields so they don't overlap.
+                var symbol = parent.querySelector('.symbol-input100');
+                if (symbol) {
+                    symbol.style.display = 'none';
+                } else {
+                    inp.style.paddingRight = '42px';
+                }
+
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'pw-eye-toggle';
+                btn.setAttribute('tabindex', '-1');
+                btn.setAttribute('aria-label', 'Show or hide password');
+                btn.setAttribute('title', 'Show / hide password');
+                btn.innerHTML = EYE;
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var hidden = inp.getAttribute('type') === 'password';
+                    inp.setAttribute('type', hidden ? 'text' : 'password');
+                    btn.innerHTML = hidden ? EYE_OFF : EYE;
+                    btn.classList.toggle('on', hidden);
+                });
+                parent.appendChild(btn);
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function () { attach(); });
+        } else {
+            attach();
+        }
+        // Re-scan after a tick in case fields are injected late (modals etc.)
+        setTimeout(function () { attach(); }, 800);
+    })();
+</script>
+    <script src="/public/mock-api.js"></script>
+</body>
+
+</html>

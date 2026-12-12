@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name='viewport' content='width=device-width, initial-scale=1.0, user-scalable=0'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Photonweddifly">
+    <meta name="author" content="Givni Pvt. Ltd.">
+    <meta name="keywords" content="">
+    <link rel="shortcut icon" type="image/x-icon" href="https://riyafilm3-cell.github.io/public/assets/images/brand/favicon.png" />
+    <title>Photonweddifly - Login</title>
+    <link id="style" href="https://riyafilm3-cell.github.io/public/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://riyafilm3-cell.github.io/public/assets/css/style.css" rel="stylesheet" />
+    <link href="https://riyafilm3-cell.github.io/public/assets/css/skin-modes.css" rel="stylesheet" />
+    <link href="https://riyafilm3-cell.github.io/public/assets/css/icons.css" rel="stylesheet" />
+    <link href="https://riyafilm3-cell.github.io/public/plugins/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        body.login-img { font-family: 'Poppins', -apple-system, sans-serif; min-height: 100vh; margin: 0; background: linear-gradient(135deg, #2a2d35, #14151a) !important; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .g-auth-card { background: #fff; border-radius: 20px; box-shadow: 0 30px 70px -18px rgba(0, 0, 0, .55); padding: 40px 32px 30px; width: 100%; max-width: 400px; text-align: center; }
+        .g-auth-logo { max-height: 64px; margin-bottom: 18px; }
+        .g-auth-card h1 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 30px; color: #0f172a; margin: 0 0 4px; }
+        .g-auth-card .sub { font-size: 13.5px; color: #64748b; margin: 0 0 24px; }
+        .g-auth-input { width: 100%; border: 1.5px solid #e6e9ef; border-radius: 12px; padding: 16px; font-size: 26px; letter-spacing: 14px; text-align: center; color: #0f172a; outline: none; font-family: 'Poppins', sans-serif; -moz-appearance: textfield; transition: border-color .15s, box-shadow .15s; }
+        .g-auth-input::-webkit-outer-spin-button, .g-auth-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .g-auth-input:focus { border-color: #e23751; box-shadow: 0 0 0 4px rgba(226, 55, 81, .12); }
+        .g-auth-input::placeholder { letter-spacing: 10px; color: #d4d9e0; }
+        .g-auth-btn { width: 100%; border: 0; border-radius: 12px; padding: 14px; margin-top: 16px; background: linear-gradient(135deg, #e23751, #c22942); color: #fff; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 15px; cursor: pointer; box-shadow: 0 10px 24px -8px rgba(226, 55, 81, .6); transition: transform .15s, opacity .15s; }
+        .g-auth-btn:hover:not(:disabled) { transform: translateY(-2px); }
+        .g-auth-btn:disabled { opacity: .5; cursor: not-allowed; }
+        .g-auth-foot { margin-top: 22px; font-size: 11.5px; color: #94a3b8; }
+        .g-login-link { position: fixed; top: 14px; right: 18px; z-index: 5; }
+        .g-login-link a { color: #fff; text-decoration: none; font-size: 13px; opacity: .92; }
+        .g-login-link a:hover { opacity: 1; color: #fff; }
+    </style>
+
+</head>
+
+<body class="ltr login-img">
+    <div class="g-login-link"><a href="https://riyafilm3-cell.github.io/login">Studio Login →</a></div>
+
+    <div class="g-auth-card">
+        <a href="https://riyafilm3-cell.github.io">
+            <img src="https://riyafilm3-cell.github.io/public/assets/images/brand/logo.png" class="g-auth-logo" alt="logo">
+        </a>
+        <h1>Welcome 🎉</h1>
+        <p class="sub">Enter your access code to view &amp; select your photos</p>
+
+        
+        <form action="https://riyafilm3-cell.github.io/selection/auth" method="POST">
+            <input type="hidden" name="_token" value="9TGheLtEZLYMBNfxwl1s0wGmdbQ5VDYVGF6oyAje">            <input class="g-auth-input" type="number" maxlength="6" name="auth_code" id="auth_code"
+                value="" placeholder="••••••" required>
+                        <button type="submit" id="selection_auth_submit" class="g-auth-btn" disabled>Verify &amp; Continue</button>
+        </form>
+
+        <div class="g-auth-foot"><i class="fa fa-lock"></i> Secure access · Powered by Photonweddifly</div>
+    </div>
+    <!-- JQUERY JS -->
+    <script src="https://riyafilm3-cell.github.io/public/assets/js/jquery.min.js"></script>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://riyafilm3-cell.github.io/public/assets/plugins/bootstrap/js/popper.min.js"></script>
+    <script src="https://riyafilm3-cell.github.io/public/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+
+    <!-- Perfect SCROLLBAR JS-->
+    <script src="https://riyafilm3-cell.github.io/public/assets/plugins/p-scroll/perfect-scrollbar.js"></script>
+
+    <!-- STICKY JS -->
+    <script src="https://riyafilm3-cell.github.io/public/assets/js/sticky.js"></script>
+
+    <!-- COLOR THEME JS -->
+    <script src="https://riyafilm3-cell.github.io/public/assets/js/themeColors.js"></script>
+
+    <!-- CUSTOM JS -->
+    <script src="https://riyafilm3-cell.github.io/public/assets/js/custom.js"></script>
+
+    <!-- AJAX FORM SUBMIT JS -->
+    <script src="https://riyafilm3-cell.github.io/public/assets/js/ajax-form-submit.js"></script>
+    <script src="https://riyafilm3-cell.github.io/public/plugins/sweetalert2/sweetalert2.min.js"></script>
+    <script>
+        $(function() {
+            $('#auth_code').on('input', function() {
+                let _this = $(this);
+                let val = _this.val();
+                console.log(val);
+                $('#selection_auth_submit').attr('disabled', true).addClass('btn-light');
+                if (val.length == 6) {
+                    $('#selection_auth_submit').attr('disabled', false).removeClass('btn-light');
+                }
+            })
+        });
+    </script>
+</body>
+
+</html>

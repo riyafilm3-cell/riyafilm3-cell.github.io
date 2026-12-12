@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+
+    <title>Cancellation Policy | Photon Weddifly</title>
+    <meta name="description" content="Cancellation Policy for Photon Weddifly subscriptions." />
+    <meta name="keywords" content="Photon Weddifly, wedding photography software, AI photo platform, photographer software India" />
+    <meta name="author" content="Photon Weddifly" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="/cancellation-policy" />
+
+    
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Photon Weddifly" />
+    <meta property="og:title" content="Cancellation Policy | Photon Weddifly" />
+    <meta property="og:description" content="Cancellation Policy for Photon Weddifly subscriptions." />
+    <meta property="og:url" content="https://riyafilm3-cell.github.io/cancellation-policy" />
+    <meta property="og:image" content="https://riyafilm3-cell.github.io/public/assets/frontend/images/logo/logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cancellation Policy | Photon Weddifly" />
+    <meta name="twitter:description" content="Cancellation Policy for Photon Weddifly subscriptions." />
+    <meta name="twitter:image" content="https://riyafilm3-cell.github.io/public/assets/frontend/images/logo/logo.png" />
+
+    <meta name="theme-color" content="#f00047" />
+    <link href="/public/assets/frontend/images/logo/favicon.ico" rel="icon" />
+    <link rel="apple-touch-icon" href="/public/assets/frontend/images/logo/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="/vendor/fonts.googleapis.com/a4d7b88844.css" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/cdnjs.cloudflare.com/6e535bd9ff.css" />
+    <link href="/vendor/cdnjs.cloudflare.com/7f065adaf7.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand: #f00047;
+            --brand-soft: #fff5f8;
+            --brand-dark: #b3003a;
+            --ink: #0f172a;
+            --text: #475569;
+            --muted: #94a3b8;
+            --line: #e2e8f0;
+            --bg: #ffffff;
+            --bg-soft: #fafbfc;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        /* ============ PRELOADER (Butterfly) ============ */
+        .preloader {
+            position: fixed; inset: 0;
+            background: radial-gradient(800px 500px at 50% 50%, #fff 0%, #fff5f8 100%);
+            z-index: 99999;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            transition: opacity .6s ease, visibility .6s ease;
+        }
+        .preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+        body.preloading { overflow: hidden; }
+        .bf-stage { position: relative; width: 160px; height: 130px; animation: bf-hover 2.6s ease-in-out infinite; }
+        @keyframes bf-hover {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25%      { transform: translateY(-8px) rotate(-3deg); }
+            50%      { transform: translateY(-4px) rotate(0deg); }
+            75%      { transform: translateY(-10px) rotate(3deg); }
+        }
+        .bf-body {
+            position: absolute; top: 12%; left: 50%; transform: translateX(-50%);
+            width: 6px; height: 60%;
+            background: linear-gradient(180deg, #4a2c3a, #1a1320);
+            border-radius: 50% / 30%; z-index: 3;
+        }
+        .bf-body::before, .bf-body::after {
+            content: ""; position: absolute; width: 2px; height: 14px;
+            background: #1a1320; top: -10px; border-radius: 1px;
+        }
+        .bf-body::before { left: -2px; transform: rotate(-25deg); }
+        .bf-body::after  { right: -2px; transform: rotate(25deg); }
+        .bf-antenna { position: absolute; top: 12%; left: 50%; transform: translateX(-50%); z-index:4; }
+        .bf-antenna span {
+            position: absolute; top: -12px;
+            width: 4px; height: 4px; background: #1a1320; border-radius: 50%;
+        }
+        .bf-antenna span:first-child { left: -8px; }
+        .bf-antenna span:last-child  { left: 4px; }
+        .bf-wing {
+            position: absolute; top: 8%;
+            width: 70px; height: 100px;
+            background:
+                radial-gradient(circle at 30% 30%, #ff8fb0 0%, transparent 35%),
+                radial-gradient(circle at 70% 70%, rgba(255,255,255,.5) 0%, transparent 20%),
+                linear-gradient(135deg, var(--brand) 0%, #ff3b7a 50%, #c4003a 100%);
+            box-shadow: inset 0 0 14px rgba(255,255,255,.20), 0 6px 14px rgba(240,0,71,.25);
+        }
+        .bf-wing::before {
+            content: ""; position: absolute; width: 14px; height: 14px;
+            background: rgba(255,255,255,.7); border-radius: 50%;
+        }
+        .bf-wing::after {
+            content: ""; position: absolute; width: 8px; height: 8px;
+            background: #1a1320; border-radius: 50%;
+        }
+        .bf-wing.l-top {
+            left: 8px; border-radius: 90% 30% 60% 50% / 95% 50% 60% 70%;
+            transform-origin: 100% 60%;
+            animation: wing-flap-l 0.45s ease-in-out infinite alternate;
+        }
+        .bf-wing.l-top::before { top: 20%; left: 22%; }
+        .bf-wing.l-top::after  { top: 26%; left: 27%; }
+        .bf-wing.l-bot {
+            left: 16px; top: 50%; width: 50px; height: 70px;
+            border-radius: 80% 30% 80% 30% / 80% 30% 80% 30%;
+            transform-origin: 100% 20%;
+            animation: wing-flap-l 0.45s ease-in-out infinite alternate;
+        }
+        .bf-wing.r-top {
+            right: 8px; border-radius: 30% 90% 50% 60% / 50% 95% 70% 60%;
+            transform-origin: 0% 60%;
+            animation: wing-flap-r 0.45s ease-in-out infinite alternate;
+        }
+        .bf-wing.r-top::before { top: 20%; right: 22%; }
+        .bf-wing.r-top::after  { top: 26%; right: 27%; }
+        .bf-wing.r-bot {
+            right: 16px; top: 50%; width: 50px; height: 70px;
+            border-radius: 30% 80% 30% 80% / 30% 80% 30% 80%;
+            transform-origin: 0% 20%;
+            animation: wing-flap-r 0.45s ease-in-out infinite alternate;
+        }
+        @keyframes wing-flap-l {
+            0%   { transform: rotateY(0deg) rotateZ(-2deg); }
+            100% { transform: rotateY(70deg) rotateZ(-2deg); }
+        }
+        @keyframes wing-flap-r {
+            0%   { transform: rotateY(0deg) rotateZ(2deg); }
+            100% { transform: rotateY(-70deg) rotateZ(2deg); }
+        }
+        .bf-sparkle {
+            position: absolute; bottom: -40px; left: 50%;
+            transform: translateX(-50%); display: flex; gap: 6px;
+        }
+        .bf-sparkle span {
+            width: 4px; height: 4px; background: var(--brand);
+            border-radius: 50%; box-shadow: 0 0 6px var(--brand);
+            animation: sparkle-rise 1.8s ease-in-out infinite;
+        }
+        .bf-sparkle span:nth-child(1) { animation-delay: 0s; }
+        .bf-sparkle span:nth-child(2) { animation-delay: .3s; }
+        .bf-sparkle span:nth-child(3) { animation-delay: .6s; }
+        .bf-sparkle span:nth-child(4) { animation-delay: .9s; }
+        .bf-sparkle span:nth-child(5) { animation-delay: 1.2s; }
+        @keyframes sparkle-rise {
+            0%   { opacity: 0; transform: translateY(0) scale(.6); }
+            50%  { opacity: 1; transform: translateY(-20px) scale(1.2); }
+            100% { opacity: 0; transform: translateY(-40px) scale(.4); }
+        }
+        .bf-brand {
+            margin-top: 60px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700; font-size: 22px; color: var(--ink);
+            letter-spacing: 0.04em; opacity: 0;
+            animation: brand-fade 1.2s ease-out .2s forwards;
+        }
+        .bf-brand .dot { color: var(--brand); }
+        .bf-brand-sub {
+            margin-top: 6px; font-size: 12px; color: var(--muted);
+            letter-spacing: 0.15em; text-transform: uppercase;
+            opacity: 0; animation: brand-fade 1.2s ease-out .5s forwards;
+        }
+        @keyframes brand-fade {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .bf-bar {
+            margin-top: 18px; width: 140px; height: 3px;
+            background: rgba(240,0,71,.12); border-radius: 999px;
+            overflow: hidden; position: relative;
+        }
+        .bf-bar::after {
+            content: ""; position: absolute; top: 0; left: -40%;
+            height: 100%; width: 40%;
+            background: linear-gradient(90deg, transparent, var(--brand), transparent);
+            animation: bar-slide 1.4s linear infinite;
+        }
+        @keyframes bar-slide {
+            0%   { left: -40%; }
+            100% { left: 100%; }
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            font-size: 16px;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            margin: 0;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            color: var(--ink);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        a { color: var(--brand); text-decoration: none; }
+        a:hover { color: var(--brand-dark); }
+
+        /* ---------- HEADER (floating pill) ---------- */
+        .header {
+            position: sticky; top: 0;
+            background: transparent;
+            padding: 14px 0;
+            z-index: 100;
+        }
+        .header.scrolled { padding: 10px 0; }
+        .nav-pill {
+            background: rgba(255,255,255,.92);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(240,0,71,.10);
+            border-radius: 999px;
+            padding: 6px 6px 6px 18px;
+            display: flex; align-items: center;
+            gap: 6px;
+            box-shadow: 0 10px 30px rgba(15,23,42,.06), 0 2px 8px rgba(240,0,71,.06);
+            transition: box-shadow .3s ease;
+            max-width: 1080px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-pill::before {
+            content: ""; position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(240,0,71,.4), transparent);
+            opacity: .6;
+        }
+        .header.scrolled .nav-pill {
+            box-shadow: 0 14px 40px rgba(15,23,42,.10), 0 4px 12px rgba(240,0,71,.10);
+        }
+        .nav-pill .nav-logo {
+            display: flex; align-items: center;
+            padding: 2px 8px 2px 0;
+            transition: transform .2s;
+        }
+        .nav-pill .nav-logo:hover { transform: scale(1.04); }
+        .nav-pill .nav-logo img { height: 34px; display: block; }
+        .nav-pill .nav-center {
+            flex: 1;
+            display: flex; justify-content: center; align-items: center;
+            gap: 2px;
+            margin: 0 8px;
+        }
+        .nav-pill .nav-center a {
+            color: var(--text);
+            font-weight: 500;
+            font-size: 13.5px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: color .2s, background .2s;
+        }
+        .nav-pill .nav-center a:hover {
+            color: var(--brand);
+            background: var(--brand-soft);
+        }
+        .nav-pill .nav-actions {
+            display: flex; align-items: center; gap: 4px;
+        }
+        .nav-pill .nav-login {
+            color: var(--text);
+            font-weight: 500;
+            font-size: 13.5px;
+            padding: 9px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: color .2s, background .2s;
+        }
+        .nav-pill .nav-login:hover { color: var(--brand); background: var(--brand-soft); }
+        .nav-pill .nav-cta {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: linear-gradient(135deg, var(--brand), #ff3b7a);
+            color: #fff;
+            font-weight: 600;
+            font-size: 13.5px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            text-decoration: none;
+            box-shadow: 0 6px 16px rgba(240,0,71,.30);
+            position: relative;
+            overflow: hidden;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .nav-pill .nav-cta::before {
+            content: ""; position: absolute;
+            top: 0; left: -100%; height: 100%; width: 60%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+            animation: cta-shine 3s ease-in-out infinite;
+        }
+        @keyframes cta-shine {
+            0%, 60% { left: -100%; }
+            100% { left: 100%; }
+        }
+        .nav-pill .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(240,0,71,.40);
+            color: #fff;
+        }
+        .nav-pill .nav-cta i { font-size: 10px; }
+        @media (max-width: 768px) {
+            .nav-pill .nav-center { display: none; }
+            .nav-pill .nav-login { display: none; }
+        }
+
+        /* ---------- PAGE HERO ---------- */
+        .page-hero {
+            background:
+                radial-gradient(600px 200px at 50% 100%, rgba(240,0,71,.08), transparent 70%),
+                linear-gradient(180deg, #fff 0%, var(--bg-soft) 100%);
+            padding: 60px 0 50px;
+            text-align: center;
+            border-bottom: 1px solid var(--line);
+        }
+        .page-eyebrow {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: var(--brand);
+            font-size: 13px; font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .page-eyebrow i { font-size: 11px; }
+        .page-title {
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 700;
+            line-height: 1.15;
+            margin: 0 0 12px;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+        }
+        .page-meta {
+            color: var(--muted);
+            font-size: 14px;
+            display: inline-flex; gap: 10px; align-items: center;
+        }
+        .page-meta .sep { color: var(--line); }
+
+        .breadcrumb-nav {
+            display: inline-flex; gap: 8px; align-items: center;
+            margin-bottom: 16px;
+            font-size: 13px;
+        }
+        .breadcrumb-nav a { color: var(--text); }
+        .breadcrumb-nav a:hover { color: var(--brand); }
+        .breadcrumb-nav .current { color: var(--ink); font-weight: 500; }
+        .breadcrumb-nav i { color: var(--muted); font-size: 9px; }
+
+        /* ---------- CONTENT ---------- */
+        .legal-wrap {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 50px 24px 80px;
+        }
+        .legal-content {
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            padding: 20px 0;
+            box-shadow: none;
+            font-family: 'Poppins', -apple-system, sans-serif;
+        }
+        .legal-content, .legal-content p, .legal-content li, .legal-content h1, .legal-content h2, .legal-content h3, .legal-content span, .legal-content div {
+            font-family: 'Poppins', -apple-system, sans-serif;
+        }
+        .legal-content h1 { font-size: 30px; margin: 0 0 24px; color: var(--ink); }
+        .legal-content h2 {
+            font-size: 22px; font-weight: 700;
+            margin: 36px 0 14px;
+            color: var(--ink);
+            position: relative;
+            padding-left: 14px;
+        }
+        .legal-content h2::before {
+            content: ""; position: absolute;
+            left: 0; top: 6px; bottom: 6px;
+            width: 4px;
+            background: var(--brand);
+            border-radius: 4px;
+        }
+        .legal-content h3 {
+            font-size: 17px; font-weight: 600;
+            margin: 22px 0 10px;
+            color: var(--ink);
+        }
+        .legal-content p {
+            font-size: 15px;
+            line-height: 1.75;
+            color: var(--text);
+            margin: 0 0 14px;
+        }
+        .legal-content ul, .legal-content ol {
+            padding-left: 22px;
+            margin: 0 0 18px;
+            color: var(--text);
+        }
+        .legal-content ul li, .legal-content ol li {
+            font-size: 15px;
+            line-height: 1.75;
+            margin-bottom: 8px;
+        }
+        .legal-content ul li::marker { color: var(--brand); }
+        .legal-content strong { color: var(--ink); font-weight: 600; }
+        .legal-content a { color: var(--brand); font-weight: 500; }
+        .legal-content a:hover { text-decoration: underline; }
+        .legal-content blockquote {
+            border-left: 4px solid var(--brand);
+            background: var(--brand-soft);
+            padding: 14px 18px;
+            margin: 18px 0;
+            border-radius: 4px;
+            color: var(--ink);
+            font-style: italic;
+        }
+        .legal-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            font-size: 14px;
+        }
+        .legal-content th, .legal-content td {
+            border: 1px solid var(--line);
+            padding: 10px 14px;
+            text-align: left;
+        }
+        .legal-content th {
+            background: var(--bg-soft);
+            font-weight: 600;
+            color: var(--ink);
+        }
+        .legal-content .contact-info,
+        .legal-content .highlight-box {
+            background: var(--brand-soft);
+            border: 1px solid #ffd6e3;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 22px 0;
+        }
+        .legal-content .contact-info p { margin-bottom: 6px; }
+        .legal-content .contact-info p:last-child { margin-bottom: 0; }
+
+        /* Side-quick-links nav */
+        .side-links {
+            position: sticky; top: 90px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px 20px;
+        }
+        .side-links h6 {
+            font-size: 12px; font-weight: 700;
+            color: var(--ink);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin: 0 0 12px;
+        }
+        .side-links a {
+            display: block;
+            color: var(--text);
+            font-size: 14px;
+            padding: 6px 0;
+            border-left: 2px solid transparent;
+            padding-left: 10px;
+            margin-left: -12px;
+            transition: all .15s;
+        }
+        .side-links a:hover, .side-links a.active {
+            color: var(--brand);
+            border-color: var(--brand);
+            background: var(--brand-soft);
+        }
+
+        /* ---------- BIG BRAND WATERMARK ---------- */
+        .big-brand {
+            background: linear-gradient(180deg, #0f172a 0%, #1a0d1f 100%);
+            position: relative; overflow: hidden;
+            padding: 50px 0 0;
+            border-top-left-radius: 32px;
+            border-top-right-radius: 32px;
+            margin-top: 40px;
+        }
+        .big-brand::before {
+            content: ""; position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(240,0,71,.20) 0%, transparent 70%);
+            filter: blur(40px); pointer-events: none;
+        }
+        .big-brand-tag { text-align: center; margin-bottom: 14px; position: relative; z-index: 1; }
+        .big-brand-tag .pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.10);
+            color: rgba(255,255,255,.75);
+            padding: 7px 16px; border-radius: 999px;
+            font-size: 12px; font-weight: 500;
+            letter-spacing: 0.08em; text-transform: uppercase;
+        }
+        .big-brand-tag .pill i { color: var(--brand); animation: heart-beat 1.4s ease-in-out infinite; }
+        @keyframes heart-beat {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scale(1.25); }
+            60% { transform: scale(1); }
+        }
+        .big-brand-text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: clamp(80px, 18vw, 260px);
+            line-height: 0.85;
+            text-align: center;
+            letter-spacing: -0.05em;
+            margin: 0; padding: 0 20px 0;
+            background: linear-gradient(180deg,
+                rgba(255,255,255,.18) 0%,
+                rgba(255,255,255,.10) 50%,
+                rgba(255,255,255,.02) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            transform: translateY(20%);
+            user-select: none;
+            position: relative;
+        }
+        .big-brand-text .dot { color: var(--brand); -webkit-text-fill-color: var(--brand); }
+        .big-brand-shine {
+            position: absolute; inset: 0;
+            background: linear-gradient(110deg,
+                transparent 30%,
+                rgba(240,0,71,.18) 45%,
+                rgba(255,255,255,.10) 50%,
+                rgba(240,0,71,.18) 55%,
+                transparent 70%);
+            mix-blend-mode: screen;
+            opacity: 0;
+            animation: shine-sweep 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes shine-sweep {
+            0%, 40%, 100% { opacity: 0; transform: translateX(-30%); }
+            50%, 70%      { opacity: 1; transform: translateX(0); }
+            80%           { opacity: 0; transform: translateX(30%); }
+        }
+        .big-brand-stars { position: absolute; inset: 0; pointer-events: none; }
+        .big-brand-stars span {
+            position: absolute; width: 3px; height: 3px;
+            background: var(--brand); border-radius: 50%;
+            box-shadow: 0 0 6px var(--brand);
+            animation: twinkle 2.5s ease-in-out infinite;
+        }
+        .big-brand-stars span:nth-child(1) { top: 20%; left: 12%; }
+        .big-brand-stars span:nth-child(2) { top: 35%; right: 15%; animation-delay: .4s; }
+        .big-brand-stars span:nth-child(3) { top: 55%; left: 25%; animation-delay: .8s; }
+        .big-brand-stars span:nth-child(4) { top: 25%; right: 30%; animation-delay: 1.2s; }
+        .big-brand-stars span:nth-child(5) { top: 60%; right: 8%; animation-delay: 1.6s; width:4px;height:4px; }
+        .big-brand-stars span:nth-child(6) { top: 18%; left: 45%; animation-delay: 2s; width:4px;height:4px; }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(.5); }
+            50%      { opacity: 1; transform: scale(1.2); }
+        }
+
+        @media (max-width: 768px) {
+            .big-brand { padding: 36px 0 0; margin-top: 24px; }
+            .big-brand-text { font-size: clamp(56px, 22vw, 120px); transform: translateY(25%); }
+            .big-brand-tag .pill { font-size: 10.5px; padding: 6px 12px; }
+        }
+
+        /* ---------- FOOTER ---------- */
+        .ft {
+            background: #fff;
+            border-top: 1px solid var(--line);
+            padding: 40px 0 20px;
+            color: var(--text);
+            font-size: 14px;
+        }
+        .ft h6 {
+            font-size: 12.5px; font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 14px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .ft a { color: var(--text); }
+        .ft a:hover { color: var(--brand); }
+        .ft-bottom {
+            border-top: 1px solid var(--line);
+            padding-top: 20px;
+            margin-top: 32px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .wa-fab {
+            position: fixed; width: 52px; height: 52px;
+            bottom: 20px; right: 20px;
+            background: #25d366; border-radius: 50%;
+            display: grid; place-items: center;
+            box-shadow: 0 6px 16px rgba(37,211,102,.35);
+            z-index: 999;
+        }
+        .wa-fab img { width: 26px; height: 26px; filter: invert(100%); }
+
+        @media (max-width: 768px) {
+            .legal-content { padding: 28px 22px; }
+            .legal-wrap { padding: 30px 16px 50px; }
+            .page-hero { padding: 40px 0 36px; }
+        }
+    </style>
+</head>
+<body class="preloading">
+
+    
+    <div class="preloader" id="preloader">
+        <div class="bf-stage">
+            <div class="bf-wing l-top"></div>
+            <div class="bf-wing l-bot"></div>
+            <div class="bf-wing r-top"></div>
+            <div class="bf-wing r-bot"></div>
+            <div class="bf-body"></div>
+            <div class="bf-antenna"><span></span><span></span></div>
+            <div class="bf-sparkle">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="bf-brand">Photon<span class="dot">.</span></div>
+        <div class="bf-brand-sub">Loading magic</div>
+        <div class="bf-bar"></div>
+    </div>
+
+    <script>
+        (function() {
+            const p = document.getElementById('preloader');
+            if (!p) return;
+            const hide = () => {
+                p.classList.add('hide');
+                document.body.classList.remove('preloading');
+                setTimeout(() => p.remove(), 700);
+            };
+            if (document.readyState === 'complete') setTimeout(hide, 800);
+            else window.addEventListener('load', () => setTimeout(hide, 800));
+            setTimeout(hide, 5000); // failsafe
+        })();
+    </script>
+
+    
+    <header class="header" id="siteHeader">
+        <div class="container">
+            <nav class="nav-pill">
+                <a class="nav-logo" href="/">
+                    <img src="/public/assets/frontend/images/logo/logo.png" alt="Photon Weddifly">
+                </a>
+                <div class="nav-center">
+                    <a href="/">Home</a>
+                    <a href="/about">About</a>
+                    <a href="/blog">Blog</a>
+                </div>
+                <div class="nav-actions">
+                    <a class="nav-login" href="/login">Login</a>
+                    <a class="nav-cta" href="/register">
+                        Start Free <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <script>
+        (function(){
+            const h = document.getElementById('siteHeader');
+            if (!h) return;
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 30) h.classList.add('scrolled'); else h.classList.remove('scrolled');
+            }, { passive: true });
+        })();
+    </script>
+
+    
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb-nav">
+                <a href="/">Home</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <span class="current">Cancellation Policy</span>
+            </div>
+            <span class="page-eyebrow"><i class="fa-solid fa-scale-balanced"></i> Cancellations</span>
+            <h1 class="page-title">Cancellation Policy</h1>
+            <p class="page-meta">
+                <span><i class="fa-solid fa-calendar" style="color:var(--brand);margin-right:5px;"></i> Effective: 01 January 2024</span>
+                <span class="sep">·</span>
+                <span><i class="fa-solid fa-clock" style="color:var(--brand);margin-right:5px;"></i> 3 min read</span>
+            </p>
+        </div>
+    </section>
+
+    
+    <main>
+        <div class="legal-wrap">
+            <div class="row g-4">
+                <div class="col-12">
+                    <article class="legal-content">
+                            <h1>Cancellation Policy</h1>
+    <p>This Cancellation Policy outlines the terms for cancelling subscriptions, orders or services with <strong>Photon Weddifly</strong>.</p>
+
+    <h2>Subscription Cancellations</h2>
+    <ul>
+        <li>You can cancel your subscription at any time from your account settings.</li>
+        <li>Cancellation will take effect at the end of the current billing cycle.</li>
+        <li>You will continue to have access to paid features until the cycle ends.</li>
+    </ul>
+
+    <h2>Order Cancellations</h2>
+    <ul>
+        <li>Orders for physical products can be cancelled within <strong>24 hours</strong> of purchase, provided they haven't been dispatched.</li>
+        <li>Once dispatched, the order cannot be cancelled — please refer to our <a href="/return-policy">Return Policy</a>.</li>
+    </ul>
+
+    <h2>Refunds upon Cancellation</h2>
+    <p>Refund eligibility upon cancellation follows our <a href="/refund-policy">Refund Policy</a>. Generally, subscription cancellations do not result in automatic refunds for unused time.</p>
+
+    <h2>How to Cancel</h2>
+    <ol>
+        <li>Log in to your Photon Weddifly account.</li>
+        <li>Navigate to <strong>Settings → Subscription</strong>.</li>
+        <li>Click <strong>Cancel Subscription</strong> and follow the prompts.</li>
+        <li>Or email <strong>info@weddifly.com</strong> with your cancellation request.</li>
+    </ol>
+
+    <h2>Reactivation</h2>
+    <p>Cancelled accounts can be reactivated within 30 days by contacting support. After 30 days, you may need to register a new account.</p>
+
+    <h2>Contact Us</h2>
+    <div class="contact-info">
+        <p><strong>Email:</strong> info@weddifly.com</p>
+        <p><strong>Phone:</strong> +91 92341 78017</p>
+        <p><strong>Address:</strong> Fraser Road, Patna, Bihar, INDIA</p>
+    </div>
+                    </article>
+                </div>
+            </div>
+            
+            <div class="legal-foot-links mt-4 pt-3" style="border-top:1px solid #eef0f4;">
+                <span class="fw-semibold me-2" style="color:#64748b;">Legal Pages:</span>
+                <a href="/about" class="me-3 ">About Us</a>
+                <a href="/privacy-policy" class="me-3 ">Privacy Policy</a>
+                <a href="/terms-and-conditions" class="me-3 ">Terms &amp; Conditions</a>
+                <a href="/refund-policy" class="me-3 ">Refund Policy</a>
+                <a href="/return-policy" class="me-3 ">Return Policy</a>
+                <a href="/cancellation-policy" class="me-3 text-danger fw-semibold">Cancellation Policy</a>
+                <a href="/shipping-policy" class="">Shipping Policy</a>
+            </div>
+        </div>
+    </main>
+
+    
+    <section class="big-brand" aria-hidden="true">
+        <div class="big-brand-stars">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="big-brand-tag">
+            <span class="pill">Made with <i class="fa-solid fa-heart"></i> for photographers · India</span>
+        </div>
+        <h2 class="big-brand-text">Photon<span class="dot">.</span></h2>
+        <div class="big-brand-shine"></div>
+    </section>
+
+    
+    <footer class="ft">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <img src="/public/assets/frontend/images/logo/logo.png" alt="Photon" style="height:40px;">
+                    <p class="mt-3" style="max-width:300px;">AI-powered photo platform built for wedding &amp; event photographers.</p>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6>Product</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/#features">Face Recognition</a></li>
+                        <li class="mb-2"><a href="/#products">Photo Selection</a></li>
+                        <li class="mb-2"><a href="/#products">FlipBook</a></li>
+                        <li class="mb-2"><a href="/#pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6>Company</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/about">About</a></li>
+                        <li class="mb-2"><a href="/blog">Blog</a></li>
+                        <li class="mb-2"><a href="/login">Login</a></li>
+                        <li class="mb-2"><a href="/register">Register</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6>Legal</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/privacy-policy">Privacy</a></li>
+                        <li class="mb-2"><a href="/refund-policy">Refund</a></li>
+                        <li class="mb-2"><a href="/terms-and-conditions">Terms</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6>Contact</h6>
+                    <p class="mb-1">+91 92341 78017</p>
+                    <p class="mb-1">support@photonweddifly.com</p>
+                    <p class="mb-0">Patna, India</p>
+                </div>
+            </div>
+            <div class="ft-bottom d-flex flex-wrap justify-content-between gap-2">
+                <span>&copy; 2021-2026 Bhagat Photo Art</span>
+                <span>Built by <a href="https://givni.in" target="_blank" rel="noopener" style="color:var(--brand);">Givni Pvt. Ltd.</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/919234178017" target="_blank" rel="noopener" class="wa-fab" aria-label="Chat on WhatsApp">
+        <img src="/public/assets/icons/whatsapp.svg" alt="WhatsApp">
+    </a>
+</body>
+</html>

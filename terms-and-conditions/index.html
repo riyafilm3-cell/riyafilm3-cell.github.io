@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+
+    <title>Terms &amp; Conditions | Photon Weddifly</title>
+    <meta name="description" content="Terms and Conditions for using Photon Weddifly — AI photo platform." />
+    <meta name="keywords" content="Photon Weddifly, wedding photography software, AI photo platform, photographer software India" />
+    <meta name="author" content="Photon Weddifly" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="/terms-and-conditions" />
+
+    
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Photon Weddifly" />
+    <meta property="og:title" content="Terms &amp; Conditions | Photon Weddifly" />
+    <meta property="og:description" content="Terms and Conditions for using Photon Weddifly — AI photo platform." />
+    <meta property="og:url" content="https://riyafilm3-cell.github.io/terms-and-conditions" />
+    <meta property="og:image" content="https://riyafilm3-cell.github.io/public/assets/frontend/images/logo/logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Terms &amp; Conditions | Photon Weddifly" />
+    <meta name="twitter:description" content="Terms and Conditions for using Photon Weddifly — AI photo platform." />
+    <meta name="twitter:image" content="https://riyafilm3-cell.github.io/public/assets/frontend/images/logo/logo.png" />
+
+    <meta name="theme-color" content="#f00047" />
+    <link href="/public/assets/frontend/images/logo/favicon.ico" rel="icon" />
+    <link rel="apple-touch-icon" href="/public/assets/frontend/images/logo/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="/vendor/fonts.googleapis.com/a4d7b88844.css" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/cdnjs.cloudflare.com/6e535bd9ff.css" />
+    <link href="/vendor/cdnjs.cloudflare.com/7f065adaf7.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand: #f00047;
+            --brand-soft: #fff5f8;
+            --brand-dark: #b3003a;
+            --ink: #0f172a;
+            --text: #475569;
+            --muted: #94a3b8;
+            --line: #e2e8f0;
+            --bg: #ffffff;
+            --bg-soft: #fafbfc;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        /* ============ PRELOADER (Butterfly) ============ */
+        .preloader {
+            position: fixed; inset: 0;
+            background: radial-gradient(800px 500px at 50% 50%, #fff 0%, #fff5f8 100%);
+            z-index: 99999;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            transition: opacity .6s ease, visibility .6s ease;
+        }
+        .preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+        body.preloading { overflow: hidden; }
+        .bf-stage { position: relative; width: 160px; height: 130px; animation: bf-hover 2.6s ease-in-out infinite; }
+        @keyframes bf-hover {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25%      { transform: translateY(-8px) rotate(-3deg); }
+            50%      { transform: translateY(-4px) rotate(0deg); }
+            75%      { transform: translateY(-10px) rotate(3deg); }
+        }
+        .bf-body {
+            position: absolute; top: 12%; left: 50%; transform: translateX(-50%);
+            width: 6px; height: 60%;
+            background: linear-gradient(180deg, #4a2c3a, #1a1320);
+            border-radius: 50% / 30%; z-index: 3;
+        }
+        .bf-body::before, .bf-body::after {
+            content: ""; position: absolute; width: 2px; height: 14px;
+            background: #1a1320; top: -10px; border-radius: 1px;
+        }
+        .bf-body::before { left: -2px; transform: rotate(-25deg); }
+        .bf-body::after  { right: -2px; transform: rotate(25deg); }
+        .bf-antenna { position: absolute; top: 12%; left: 50%; transform: translateX(-50%); z-index:4; }
+        .bf-antenna span {
+            position: absolute; top: -12px;
+            width: 4px; height: 4px; background: #1a1320; border-radius: 50%;
+        }
+        .bf-antenna span:first-child { left: -8px; }
+        .bf-antenna span:last-child  { left: 4px; }
+        .bf-wing {
+            position: absolute; top: 8%;
+            width: 70px; height: 100px;
+            background:
+                radial-gradient(circle at 30% 30%, #ff8fb0 0%, transparent 35%),
+                radial-gradient(circle at 70% 70%, rgba(255,255,255,.5) 0%, transparent 20%),
+                linear-gradient(135deg, var(--brand) 0%, #ff3b7a 50%, #c4003a 100%);
+            box-shadow: inset 0 0 14px rgba(255,255,255,.20), 0 6px 14px rgba(240,0,71,.25);
+        }
+        .bf-wing::before {
+            content: ""; position: absolute; width: 14px; height: 14px;
+            background: rgba(255,255,255,.7); border-radius: 50%;
+        }
+        .bf-wing::after {
+            content: ""; position: absolute; width: 8px; height: 8px;
+            background: #1a1320; border-radius: 50%;
+        }
+        .bf-wing.l-top {
+            left: 8px; border-radius: 90% 30% 60% 50% / 95% 50% 60% 70%;
+            transform-origin: 100% 60%;
+            animation: wing-flap-l 0.45s ease-in-out infinite alternate;
+        }
+        .bf-wing.l-top::before { top: 20%; left: 22%; }
+        .bf-wing.l-top::after  { top: 26%; left: 27%; }
+        .bf-wing.l-bot {
+            left: 16px; top: 50%; width: 50px; height: 70px;
+            border-radius: 80% 30% 80% 30% / 80% 30% 80% 30%;
+            transform-origin: 100% 20%;
+            animation: wing-flap-l 0.45s ease-in-out infinite alternate;
+        }
+        .bf-wing.r-top {
+            right: 8px; border-radius: 30% 90% 50% 60% / 50% 95% 70% 60%;
+            transform-origin: 0% 60%;
+            animation: wing-flap-r 0.45s ease-in-out infinite alternate;
+        }
+        .bf-wing.r-top::before { top: 20%; right: 22%; }
+        .bf-wing.r-top::after  { top: 26%; right: 27%; }
+        .bf-wing.r-bot {
+            right: 16px; top: 50%; width: 50px; height: 70px;
+            border-radius: 30% 80% 30% 80% / 30% 80% 30% 80%;
+            transform-origin: 0% 20%;
+            animation: wing-flap-r 0.45s ease-in-out infinite alternate;
+        }
+        @keyframes wing-flap-l {
+            0%   { transform: rotateY(0deg) rotateZ(-2deg); }
+            100% { transform: rotateY(70deg) rotateZ(-2deg); }
+        }
+        @keyframes wing-flap-r {
+            0%   { transform: rotateY(0deg) rotateZ(2deg); }
+            100% { transform: rotateY(-70deg) rotateZ(2deg); }
+        }
+        .bf-sparkle {
+            position: absolute; bottom: -40px; left: 50%;
+            transform: translateX(-50%); display: flex; gap: 6px;
+        }
+        .bf-sparkle span {
+            width: 4px; height: 4px; background: var(--brand);
+            border-radius: 50%; box-shadow: 0 0 6px var(--brand);
+            animation: sparkle-rise 1.8s ease-in-out infinite;
+        }
+        .bf-sparkle span:nth-child(1) { animation-delay: 0s; }
+        .bf-sparkle span:nth-child(2) { animation-delay: .3s; }
+        .bf-sparkle span:nth-child(3) { animation-delay: .6s; }
+        .bf-sparkle span:nth-child(4) { animation-delay: .9s; }
+        .bf-sparkle span:nth-child(5) { animation-delay: 1.2s; }
+        @keyframes sparkle-rise {
+            0%   { opacity: 0; transform: translateY(0) scale(.6); }
+            50%  { opacity: 1; transform: translateY(-20px) scale(1.2); }
+            100% { opacity: 0; transform: translateY(-40px) scale(.4); }
+        }
+        .bf-brand {
+            margin-top: 60px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700; font-size: 22px; color: var(--ink);
+            letter-spacing: 0.04em; opacity: 0;
+            animation: brand-fade 1.2s ease-out .2s forwards;
+        }
+        .bf-brand .dot { color: var(--brand); }
+        .bf-brand-sub {
+            margin-top: 6px; font-size: 12px; color: var(--muted);
+            letter-spacing: 0.15em; text-transform: uppercase;
+            opacity: 0; animation: brand-fade 1.2s ease-out .5s forwards;
+        }
+        @keyframes brand-fade {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .bf-bar {
+            margin-top: 18px; width: 140px; height: 3px;
+            background: rgba(240,0,71,.12); border-radius: 999px;
+            overflow: hidden; position: relative;
+        }
+        .bf-bar::after {
+            content: ""; position: absolute; top: 0; left: -40%;
+            height: 100%; width: 40%;
+            background: linear-gradient(90deg, transparent, var(--brand), transparent);
+            animation: bar-slide 1.4s linear infinite;
+        }
+        @keyframes bar-slide {
+            0%   { left: -40%; }
+            100% { left: 100%; }
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            font-size: 16px;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            margin: 0;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            color: var(--ink);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        a { color: var(--brand); text-decoration: none; }
+        a:hover { color: var(--brand-dark); }
+
+        /* ---------- HEADER (floating pill) ---------- */
+        .header {
+            position: sticky; top: 0;
+            background: transparent;
+            padding: 14px 0;
+            z-index: 100;
+        }
+        .header.scrolled { padding: 10px 0; }
+        .nav-pill {
+            background: rgba(255,255,255,.92);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(240,0,71,.10);
+            border-radius: 999px;
+            padding: 6px 6px 6px 18px;
+            display: flex; align-items: center;
+            gap: 6px;
+            box-shadow: 0 10px 30px rgba(15,23,42,.06), 0 2px 8px rgba(240,0,71,.06);
+            transition: box-shadow .3s ease;
+            max-width: 1080px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-pill::before {
+            content: ""; position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(240,0,71,.4), transparent);
+            opacity: .6;
+        }
+        .header.scrolled .nav-pill {
+            box-shadow: 0 14px 40px rgba(15,23,42,.10), 0 4px 12px rgba(240,0,71,.10);
+        }
+        .nav-pill .nav-logo {
+            display: flex; align-items: center;
+            padding: 2px 8px 2px 0;
+            transition: transform .2s;
+        }
+        .nav-pill .nav-logo:hover { transform: scale(1.04); }
+        .nav-pill .nav-logo img { height: 34px; display: block; }
+        .nav-pill .nav-center {
+            flex: 1;
+            display: flex; justify-content: center; align-items: center;
+            gap: 2px;
+            margin: 0 8px;
+        }
+        .nav-pill .nav-center a {
+            color: var(--text);
+            font-weight: 500;
+            font-size: 13.5px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: color .2s, background .2s;
+        }
+        .nav-pill .nav-center a:hover {
+            color: var(--brand);
+            background: var(--brand-soft);
+        }
+        .nav-pill .nav-actions {
+            display: flex; align-items: center; gap: 4px;
+        }
+        .nav-pill .nav-login {
+            color: var(--text);
+            font-weight: 500;
+            font-size: 13.5px;
+            padding: 9px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: color .2s, background .2s;
+        }
+        .nav-pill .nav-login:hover { color: var(--brand); background: var(--brand-soft); }
+        .nav-pill .nav-cta {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: linear-gradient(135deg, var(--brand), #ff3b7a);
+            color: #fff;
+            font-weight: 600;
+            font-size: 13.5px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            text-decoration: none;
+            box-shadow: 0 6px 16px rgba(240,0,71,.30);
+            position: relative;
+            overflow: hidden;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .nav-pill .nav-cta::before {
+            content: ""; position: absolute;
+            top: 0; left: -100%; height: 100%; width: 60%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+            animation: cta-shine 3s ease-in-out infinite;
+        }
+        @keyframes cta-shine {
+            0%, 60% { left: -100%; }
+            100% { left: 100%; }
+        }
+        .nav-pill .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(240,0,71,.40);
+            color: #fff;
+        }
+        .nav-pill .nav-cta i { font-size: 10px; }
+        @media (max-width: 768px) {
+            .nav-pill .nav-center { display: none; }
+            .nav-pill .nav-login { display: none; }
+        }
+
+        /* ---------- PAGE HERO ---------- */
+        .page-hero {
+            background:
+                radial-gradient(600px 200px at 50% 100%, rgba(240,0,71,.08), transparent 70%),
+                linear-gradient(180deg, #fff 0%, var(--bg-soft) 100%);
+            padding: 60px 0 50px;
+            text-align: center;
+            border-bottom: 1px solid var(--line);
+        }
+        .page-eyebrow {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: var(--brand);
+            font-size: 13px; font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .page-eyebrow i { font-size: 11px; }
+        .page-title {
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 700;
+            line-height: 1.15;
+            margin: 0 0 12px;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+        }
+        .page-meta {
+            color: var(--muted);
+            font-size: 14px;
+            display: inline-flex; gap: 10px; align-items: center;
+        }
+        .page-meta .sep { color: var(--line); }
+
+        .breadcrumb-nav {
+            display: inline-flex; gap: 8px; align-items: center;
+            margin-bottom: 16px;
+            font-size: 13px;
+        }
+        .breadcrumb-nav a { color: var(--text); }
+        .breadcrumb-nav a:hover { color: var(--brand); }
+        .breadcrumb-nav .current { color: var(--ink); font-weight: 500; }
+        .breadcrumb-nav i { color: var(--muted); font-size: 9px; }
+
+        /* ---------- CONTENT ---------- */
+        .legal-wrap {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 50px 24px 80px;
+        }
+        .legal-content {
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            padding: 20px 0;
+            box-shadow: none;
+            font-family: 'Poppins', -apple-system, sans-serif;
+        }
+        .legal-content, .legal-content p, .legal-content li, .legal-content h1, .legal-content h2, .legal-content h3, .legal-content span, .legal-content div {
+            font-family: 'Poppins', -apple-system, sans-serif;
+        }
+        .legal-content h1 { font-size: 30px; margin: 0 0 24px; color: var(--ink); }
+        .legal-content h2 {
+            font-size: 22px; font-weight: 700;
+            margin: 36px 0 14px;
+            color: var(--ink);
+            position: relative;
+            padding-left: 14px;
+        }
+        .legal-content h2::before {
+            content: ""; position: absolute;
+            left: 0; top: 6px; bottom: 6px;
+            width: 4px;
+            background: var(--brand);
+            border-radius: 4px;
+        }
+        .legal-content h3 {
+            font-size: 17px; font-weight: 600;
+            margin: 22px 0 10px;
+            color: var(--ink);
+        }
+        .legal-content p {
+            font-size: 15px;
+            line-height: 1.75;
+            color: var(--text);
+            margin: 0 0 14px;
+        }
+        .legal-content ul, .legal-content ol {
+            padding-left: 22px;
+            margin: 0 0 18px;
+            color: var(--text);
+        }
+        .legal-content ul li, .legal-content ol li {
+            font-size: 15px;
+            line-height: 1.75;
+            margin-bottom: 8px;
+        }
+        .legal-content ul li::marker { color: var(--brand); }
+        .legal-content strong { color: var(--ink); font-weight: 600; }
+        .legal-content a { color: var(--brand); font-weight: 500; }
+        .legal-content a:hover { text-decoration: underline; }
+        .legal-content blockquote {
+            border-left: 4px solid var(--brand);
+            background: var(--brand-soft);
+            padding: 14px 18px;
+            margin: 18px 0;
+            border-radius: 4px;
+            color: var(--ink);
+            font-style: italic;
+        }
+        .legal-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            font-size: 14px;
+        }
+        .legal-content th, .legal-content td {
+            border: 1px solid var(--line);
+            padding: 10px 14px;
+            text-align: left;
+        }
+        .legal-content th {
+            background: var(--bg-soft);
+            font-weight: 600;
+            color: var(--ink);
+        }
+        .legal-content .contact-info,
+        .legal-content .highlight-box {
+            background: var(--brand-soft);
+            border: 1px solid #ffd6e3;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 22px 0;
+        }
+        .legal-content .contact-info p { margin-bottom: 6px; }
+        .legal-content .contact-info p:last-child { margin-bottom: 0; }
+
+        /* Side-quick-links nav */
+        .side-links {
+            position: sticky; top: 90px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px 20px;
+        }
+        .side-links h6 {
+            font-size: 12px; font-weight: 700;
+            color: var(--ink);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin: 0 0 12px;
+        }
+        .side-links a {
+            display: block;
+            color: var(--text);
+            font-size: 14px;
+            padding: 6px 0;
+            border-left: 2px solid transparent;
+            padding-left: 10px;
+            margin-left: -12px;
+            transition: all .15s;
+        }
+        .side-links a:hover, .side-links a.active {
+            color: var(--brand);
+            border-color: var(--brand);
+            background: var(--brand-soft);
+        }
+
+        /* ---------- BIG BRAND WATERMARK ---------- */
+        .big-brand {
+            background: linear-gradient(180deg, #0f172a 0%, #1a0d1f 100%);
+            position: relative; overflow: hidden;
+            padding: 50px 0 0;
+            border-top-left-radius: 32px;
+            border-top-right-radius: 32px;
+            margin-top: 40px;
+        }
+        .big-brand::before {
+            content: ""; position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(240,0,71,.20) 0%, transparent 70%);
+            filter: blur(40px); pointer-events: none;
+        }
+        .big-brand-tag { text-align: center; margin-bottom: 14px; position: relative; z-index: 1; }
+        .big-brand-tag .pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.10);
+            color: rgba(255,255,255,.75);
+            padding: 7px 16px; border-radius: 999px;
+            font-size: 12px; font-weight: 500;
+            letter-spacing: 0.08em; text-transform: uppercase;
+        }
+        .big-brand-tag .pill i { color: var(--brand); animation: heart-beat 1.4s ease-in-out infinite; }
+        @keyframes heart-beat {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scale(1.25); }
+            60% { transform: scale(1); }
+        }
+        .big-brand-text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: clamp(80px, 18vw, 260px);
+            line-height: 0.85;
+            text-align: center;
+            letter-spacing: -0.05em;
+            margin: 0; padding: 0 20px 0;
+            background: linear-gradient(180deg,
+                rgba(255,255,255,.18) 0%,
+                rgba(255,255,255,.10) 50%,
+                rgba(255,255,255,.02) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            transform: translateY(20%);
+            user-select: none;
+            position: relative;
+        }
+        .big-brand-text .dot { color: var(--brand); -webkit-text-fill-color: var(--brand); }
+        .big-brand-shine {
+            position: absolute; inset: 0;
+            background: linear-gradient(110deg,
+                transparent 30%,
+                rgba(240,0,71,.18) 45%,
+                rgba(255,255,255,.10) 50%,
+                rgba(240,0,71,.18) 55%,
+                transparent 70%);
+            mix-blend-mode: screen;
+            opacity: 0;
+            animation: shine-sweep 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes shine-sweep {
+            0%, 40%, 100% { opacity: 0; transform: translateX(-30%); }
+            50%, 70%      { opacity: 1; transform: translateX(0); }
+            80%           { opacity: 0; transform: translateX(30%); }
+        }
+        .big-brand-stars { position: absolute; inset: 0; pointer-events: none; }
+        .big-brand-stars span {
+            position: absolute; width: 3px; height: 3px;
+            background: var(--brand); border-radius: 50%;
+            box-shadow: 0 0 6px var(--brand);
+            animation: twinkle 2.5s ease-in-out infinite;
+        }
+        .big-brand-stars span:nth-child(1) { top: 20%; left: 12%; }
+        .big-brand-stars span:nth-child(2) { top: 35%; right: 15%; animation-delay: .4s; }
+        .big-brand-stars span:nth-child(3) { top: 55%; left: 25%; animation-delay: .8s; }
+        .big-brand-stars span:nth-child(4) { top: 25%; right: 30%; animation-delay: 1.2s; }
+        .big-brand-stars span:nth-child(5) { top: 60%; right: 8%; animation-delay: 1.6s; width:4px;height:4px; }
+        .big-brand-stars span:nth-child(6) { top: 18%; left: 45%; animation-delay: 2s; width:4px;height:4px; }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(.5); }
+            50%      { opacity: 1; transform: scale(1.2); }
+        }
+
+        @media (max-width: 768px) {
+            .big-brand { padding: 36px 0 0; margin-top: 24px; }
+            .big-brand-text { font-size: clamp(56px, 22vw, 120px); transform: translateY(25%); }
+            .big-brand-tag .pill { font-size: 10.5px; padding: 6px 12px; }
+        }
+
+        /* ---------- FOOTER ---------- */
+        .ft {
+            background: #fff;
+            border-top: 1px solid var(--line);
+            padding: 40px 0 20px;
+            color: var(--text);
+            font-size: 14px;
+        }
+        .ft h6 {
+            font-size: 12.5px; font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 14px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .ft a { color: var(--text); }
+        .ft a:hover { color: var(--brand); }
+        .ft-bottom {
+            border-top: 1px solid var(--line);
+            padding-top: 20px;
+            margin-top: 32px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .wa-fab {
+            position: fixed; width: 52px; height: 52px;
+            bottom: 20px; right: 20px;
+            background: #25d366; border-radius: 50%;
+            display: grid; place-items: center;
+            box-shadow: 0 6px 16px rgba(37,211,102,.35);
+            z-index: 999;
+        }
+        .wa-fab img { width: 26px; height: 26px; filter: invert(100%); }
+
+        @media (max-width: 768px) {
+            .legal-content { padding: 28px 22px; }
+            .legal-wrap { padding: 30px 16px 50px; }
+            .page-hero { padding: 40px 0 36px; }
+        }
+    </style>
+</head>
+<body class="preloading">
+
+    
+    <div class="preloader" id="preloader">
+        <div class="bf-stage">
+            <div class="bf-wing l-top"></div>
+            <div class="bf-wing l-bot"></div>
+            <div class="bf-wing r-top"></div>
+            <div class="bf-wing r-bot"></div>
+            <div class="bf-body"></div>
+            <div class="bf-antenna"><span></span><span></span></div>
+            <div class="bf-sparkle">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="bf-brand">Photon<span class="dot">.</span></div>
+        <div class="bf-brand-sub">Loading magic</div>
+        <div class="bf-bar"></div>
+    </div>
+
+    <script>
+        (function() {
+            const p = document.getElementById('preloader');
+            if (!p) return;
+            const hide = () => {
+                p.classList.add('hide');
+                document.body.classList.remove('preloading');
+                setTimeout(() => p.remove(), 700);
+            };
+            if (document.readyState === 'complete') setTimeout(hide, 800);
+            else window.addEventListener('load', () => setTimeout(hide, 800));
+            setTimeout(hide, 5000); // failsafe
+        })();
+    </script>
+
+    
+    <header class="header" id="siteHeader">
+        <div class="container">
+            <nav class="nav-pill">
+                <a class="nav-logo" href="/">
+                    <img src="/public/assets/frontend/images/logo/logo.png" alt="Photon Weddifly">
+                </a>
+                <div class="nav-center">
+                    <a href="/">Home</a>
+                    <a href="/about">About</a>
+                    <a href="/blog">Blog</a>
+                </div>
+                <div class="nav-actions">
+                    <a class="nav-login" href="/login">Login</a>
+                    <a class="nav-cta" href="/register">
+                        Start Free <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <script>
+        (function(){
+            const h = document.getElementById('siteHeader');
+            if (!h) return;
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 30) h.classList.add('scrolled'); else h.classList.remove('scrolled');
+            }, { passive: true });
+        })();
+    </script>
+
+    
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb-nav">
+                <a href="/">Home</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <span class="current">Terms &amp; Conditions</span>
+            </div>
+            <span class="page-eyebrow"><i class="fa-solid fa-scale-balanced"></i> User Agreement</span>
+            <h1 class="page-title">Terms &amp; Conditions</h1>
+            <p class="page-meta">
+                <span><i class="fa-solid fa-calendar" style="color:var(--brand);margin-right:5px;"></i> Effective: 01 January 2024</span>
+                <span class="sep">·</span>
+                <span><i class="fa-solid fa-clock" style="color:var(--brand);margin-right:5px;"></i> 7 min read</span>
+            </p>
+        </div>
+    </section>
+
+    
+    <main>
+        <div class="legal-wrap">
+            <div class="row g-4">
+                <div class="col-12">
+                    <article class="legal-content">
+                                        <!-- ==========================================================
+  PHOTON WEDDIFLY - TERMS & CONDITIONS
+  Clean HTML (DB-ready) | Last Updated: 13 July 2026
+========================================================== -->
+
+
+
+<div class="pw-terms">
+<div class="pw-container">
+
+  <!-- ============ HEADER ============ -->
+  <div class="pw-header">
+    <h1>Photon Weddifly Terms &amp; Conditions</h1>
+    <p>These Terms &amp; Conditions govern your access to and use of all Photon Weddifly services, including our Website, Mobile Application, Cloud Platform, AI Face Recognition, QR Gallery, Digital Album, Photo Selection Software, Storage Services and all Premium Features.</p>
+    <div class="pw-last-update">Last Updated : 13 July 2026</div>
+    <div class="pw-search">
+      <input type="text" id="pwSearch" placeholder="Search Terms &amp; Conditions...">
+    </div>
+  </div>
+
+  <!-- ============ LAYOUT ============ -->
+  <div class="pw-layout">
+
+    <!-- ============ SIDEBAR ============ -->
+    <div class="pw-sidebar">
+      <h3>On this page</h3>
+      <ul>
+        <li><a href="#intro">1. Introduction</a></li>
+        <li><a href="#definitions">2. Definitions</a></li>
+        <li><a href="#account">3. Account Registration</a></li>
+        <li><a href="#eligibility">4. User Eligibility</a></li>
+        <li><a href="#subscription">5. Subscription Policy</a></li>
+        <li><a href="#payment">6. Payment Policy</a></li>
+        <li><a href="#active-rules">7. Active Subscription Features</a></li>
+        <li><a href="#expiry">8. Subscription Expiry</a></li>
+        <li><a href="#storage">9. Cloud Storage</a></li>
+        <li><a href="#retention">10. Data Retention</a></li>
+        <li><a href="#delete90">11. 90 Days Data Deletion</a></li>
+        <li><a href="#suspension">12. Account Suspension</a></li>
+        <li><a href="#responsibility">13. User Responsibilities</a></li>
+        <li><a href="#prohibited">14. Prohibited Activities</a></li>
+        <li><a href="#ai">15. AI Face Recognition</a></li>
+        <li><a href="#qr">16. QR Gallery Policy</a></li>
+        <li><a href="#ip">17. Intellectual Property</a></li>
+        <li><a href="#privacy">18. Privacy &amp; Data Protection</a></li>
+        <li><a href="#refund">19. Refund Policy</a></li>
+        <li><a href="#cancel">20. Cancellation Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- ============ MAIN ============ -->
+    <div class="pw-main">
+
+      <!-- SECTION 1 -->
+      <div class="pw-card" id="intro">
+        <h2>1. Introduction</h2>
+        <h3>🇺🇸 English</h3>
+        <p>Welcome to <strong>Photon Weddifly</strong>. By accessing or using our Website, Mobile Application, Cloud Platform or any related services, you acknowledge that you have carefully read, understood and agreed to be legally bound by these Terms &amp; Conditions.</p>
+        <p>These Terms apply to every service provided by Photon Weddifly including Photo Selection Software, AI Face Recognition, QR Gallery, Cloud Storage, Digital Album, Online Client Gallery, File Management, Album Sharing, Subscription Services and all future products introduced by the Company.</p>
+        <p>If you do not agree with any part of these Terms, you must discontinue using our services immediately.</p>
+        <div class="pw-highlight">
+          <strong>Important Notice</strong>
+          <ul>
+            <li>Using our services means you legally accept these Terms.</li>
+            <li>Your subscription is governed by these policies.</li>
+            <li>You are responsible for maintaining your account security.</li>
+            <li>Company policies may change without prior notice.</li>
+            <li>Continued use means acceptance of updated Terms.</li>
+          </ul>
+        </div>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <p>Photon Weddifly में आपका स्वागत है। हमारी वेबसाइट, मोबाइल एप्लिकेशन, क्लाउड प्लेटफ़ॉर्म अथवा किसी भी सेवा का उपयोग करके आप यह स्वीकार करते हैं कि आपने इन सभी नियमों एवं शर्तों को पढ़ लिया है, समझ लिया है तथा इन्हें पूर्ण रूप से स्वीकार किया है।</p>
+        <p>ये नियम Photon Weddifly द्वारा प्रदान की जाने वाली सभी सेवाओं जैसे Photo Selection Software, AI Face Recognition, QR Gallery, Digital Album, Cloud Storage, Album Sharing, Online Gallery तथा भविष्य में जोड़ी जाने वाली सभी सेवाओं पर समान रूप से लागू होंगे।</p>
+        <p>यदि आप इन नियमों से सहमत नहीं हैं, तो कृपया हमारी सेवाओं का उपयोग न करें।</p>
+      </div>
+
+      <!-- SECTION 2 -->
+      <div class="pw-card" id="definitions">
+        <h2>2. Definitions</h2>
+        <h3>🇺🇸 English</h3>
+        <p>For the purpose of these Terms &amp; Conditions, the following definitions shall apply throughout this Agreement.</p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Term</th><th>Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Company</strong></td><td>Photon Weddifly and all of its services, products and applications.</td></tr>
+              <tr><td><strong>User</strong></td><td>Any individual, photographer, studio or organization using our platform.</td></tr>
+              <tr><td><strong>Account</strong></td><td>Registered profile created for accessing Photon Weddifly services.</td></tr>
+              <tr><td><strong>Subscription</strong></td><td>Monthly or Yearly paid membership that enables premium services.</td></tr>
+              <tr><td><strong>Cloud Storage</strong></td><td>Online storage allocated according to the purchased plan.</td></tr>
+              <tr><td><strong>Content</strong></td><td>Photos, Albums, QR Galleries, AI Records, Client Selections and other uploaded files.</td></tr>
+              <tr><td><strong>Premium Features</strong></td><td>Features available only under an active subscription plan.</td></tr>
+              <tr><td><strong>Platform</strong></td><td>Website, Mobile App, Desktop Panel and Cloud Services operated by Photon Weddifly.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <p>इन नियमों एवं शर्तों में प्रयुक्त निम्नलिखित शब्दों का अर्थ नीचे दिए अनुसार होगा।</p>
+        <ul>
+          <li><strong>Company</strong> – Photon Weddifly एवं इसकी सभी सेवाएँ।</li>
+          <li><strong>User</strong> – कोई भी Photographer, Studio, Company अथवा Individual।</li>
+          <li><strong>Account</strong> – उपयोगकर्ता द्वारा बनाया गया पंजीकृत खाता।</li>
+          <li><strong>Subscription</strong> – मासिक या वार्षिक Premium योजना।</li>
+          <li><strong>Cloud Storage</strong> – आपके प्लान के अनुसार उपलब्ध ऑनलाइन स्टोरेज।</li>
+          <li><strong>Content</strong> – Photos, Albums, QR Gallery, AI Data, Client Selection आदि।</li>
+          <li><strong>Premium Features</strong> – केवल Active Subscription पर उपलब्ध सुविधाएँ।</li>
+          <li><strong>Platform</strong> – Website, Mobile Application एवं Cloud Services।</li>
+        </ul>
+      </div>
+
+      <!-- SECTION 3 -->
+      <div class="pw-card" id="account">
+        <h2>3. Account Registration</h2>
+        <h3>🇺🇸 English</h3>
+        <p>To use Photon Weddifly services, users must create an account using accurate and complete information.</p>
+        <p>By registering, you agree that all information provided by you is true, current and complete.</p>
+        <div class="pw-highlight">
+          <strong>Account Rules</strong>
+          <ul>
+            <li>Only genuine personal or business information may be used.</li>
+            <li>Providing false information may result in account suspension.</li>
+            <li>You are responsible for maintaining password confidentiality.</li>
+            <li>You must immediately notify us of any unauthorized login.</li>
+            <li>One account should represent one individual or one business unless approved.</li>
+            <li>The Company may request identity verification whenever required.</li>
+            <li>Email address and Mobile Number should always remain active.</li>
+            <li>OTP verification may be required for security purposes.</li>
+          </ul>
+        </div>
+        <p>Photon Weddifly reserves the right to reject, suspend or permanently terminate any account that violates these Terms or appears fraudulent.</p>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <p>Photon Weddifly की सेवाओं का उपयोग करने के लिए सही एवं पूर्ण जानकारी के साथ Account बनाना आवश्यक है।</p>
+        <p>Account बनाते समय आप यह सुनिश्चित करते हैं कि आपके द्वारा दी गई सभी जानकारी सत्य, अद्यतन एवं सही है।</p>
+        <div class="pw-highlight">
+          <strong>महत्वपूर्ण नियम</strong>
+          <ul>
+            <li>गलत जानकारी देने पर Account Suspend किया जा सकता है।</li>
+            <li>Password सुरक्षित रखना आपकी जिम्मेदारी है।</li>
+            <li>अनधिकृत Login होने पर तुरंत हमें सूचित करें।</li>
+            <li>एक व्यक्ति या एक व्यवसाय के लिए एक ही मुख्य Account बनाया जाए।</li>
+            <li>Company आवश्यकता पड़ने पर Identity Verification मांग सकती है।</li>
+            <li>Email एवं Mobile Number हमेशा सक्रिय रखें।</li>
+            <li>सुरक्षा हेतु OTP Verification आवश्यक हो सकता है।</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SECTION 4 -->
+      <div class="pw-card" id="eligibility">
+        <h2>4. User Eligibility</h2>
+        <h3>🇺🇸 English</h3>
+        <p>Photon Weddifly services are intended for photographers, studios, businesses and legally eligible individuals.</p>
+        <div class="pw-highlight">
+          <strong>Eligibility Requirements</strong>
+          <ul>
+            <li>User should be at least 18 years old or legally authorized.</li>
+            <li>You must have legal authority to enter into this Agreement.</li>
+            <li>Business accounts must be operated by authorized representatives.</li>
+            <li>You must comply with all applicable laws and regulations.</li>
+            <li>Access may be denied if eligibility requirements are not satisfied.</li>
+            <li>The Company may request additional documents for verification.</li>
+            <li>Accounts involved in illegal activities are strictly prohibited.</li>
+          </ul>
+        </div>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <p>Photon Weddifly का उपयोग केवल ऐसे व्यक्ति, स्टूडियो अथवा व्यवसाय कर सकते हैं जो कानूनी रूप से पात्र हों।</p>
+        <ul>
+          <li>उपयोगकर्ता की आयु 18 वर्ष या उससे अधिक होनी चाहिए अथवा वैधानिक अनुमति होनी चाहिए।</li>
+          <li>Agreement स्वीकार करने का कानूनी अधिकार होना आवश्यक है।</li>
+          <li>Business Account केवल अधिकृत व्यक्ति द्वारा संचालित होना चाहिए।</li>
+          <li>सभी स्थानीय एवं राष्ट्रीय कानूनों का पालन करना अनिवार्य है।</li>
+          <li>आवश्यकता पड़ने पर Company अतिरिक्त दस्तावेज़ मांग सकती है।</li>
+          <li>अवैध गतिविधियों में शामिल Accounts तुरंत Suspend या Block किए जा सकते हैं।</li>
+        </ul>
+        <div class="pw-highlight">
+          <strong>📌 Important</strong>
+          <p style="margin-bottom:0;">Photon Weddifly सभी उपयोगकर्ताओं के लिए सुरक्षित, विश्वसनीय एवं Professional Platform बनाए रखने हेतु आवश्यकतानुसार किसी भी Account की समीक्षा, सत्यापन, सीमित, Suspend अथवा Terminate करने का अधिकार सुरक्षित रखता है।</p>
+        </div>
+      </div>
+
+      <!-- SECTION 5 -->
+      <div class="pw-card" id="subscription">
+        <h2>5. Subscription Policy</h2>
+        <h3>🇺🇸 English</h3>
+        <p>Photon Weddifly offers flexible subscription plans designed for photographers, studios and professional businesses. Every subscription activates Premium Services according to the selected plan.</p>
+        <p>Subscription becomes active only after successful payment confirmation. Features available under your account depend upon the purchased subscription.</p>
+        <div class="pw-highlight">
+          <strong>Subscription Rules</strong>
+          <ul>
+            <li>Monthly and Yearly subscription plans are available.</li>
+            <li>Subscription starts only after successful payment.</li>
+            <li>Premium services remain active until subscription expiry.</li>
+            <li>Plans are non-transferable.</li>
+            <li>One subscription can only be used for one registered account unless specifically approved.</li>
+            <li>Feature availability depends upon the purchased plan.</li>
+            <li>Storage limits are determined by your selected package.</li>
+            <li>Company may introduce new subscription plans or discontinue existing plans.</li>
+            <li>Renewal before expiry is highly recommended.</li>
+            <li>Failure to renew may restrict premium services.</li>
+          </ul>
+        </div>
+        <hr class="pw-divider">
+        <h3>Subscription Benefits</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Service</th><th>Available During Active Subscription</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Photo Upload</td><td>✅ Yes</td></tr>
+              <tr><td>Photo Download</td><td>✅ Yes</td></tr>
+              <tr><td>Album Management</td><td>✅ Yes</td></tr>
+              <tr><td>Cloud Storage</td><td>✅ According to Plan</td></tr>
+              <tr><td>QR Gallery</td><td>✅ According to Plan</td></tr>
+              <tr><td>AI Face Recognition</td><td>✅ According to Plan</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <p>Photon Weddifly विभिन्न प्रकार की Monthly एवं Yearly Subscription योजनाएँ प्रदान करता है। आपकी सदस्यता सफल भुगतान के बाद ही सक्रिय मानी जाएगी।</p>
+        <p>आपके द्वारा खरीदे गए प्लान के अनुसार ही Premium सुविधाएँ उपलब्ध होंगी।</p>
+        <div class="pw-highlight">
+          <strong>महत्वपूर्ण नियम</strong>
+          <ul>
+            <li>सफल भुगतान के बाद ही Subscription सक्रिय होगी।</li>
+            <li>सदस्यता केवल निर्धारित अवधि तक मान्य रहेगी।</li>
+            <li>Premium सुविधाएँ केवल Active Subscription पर उपलब्ध रहेंगी।</li>
+            <li>Storage आपके Plan के अनुसार उपलब्ध होगी।</li>
+            <li>Renewal समय पर करना उपयोगकर्ता की जिम्मेदारी है।</li>
+            <li>Company भविष्य में नए Plan जोड़ सकती है या पुराने Plan बदल सकती है।</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SECTION 6 -->
+      <div class="pw-card" id="payment">
+        <h2>6. Payment Policy</h2>
+        <h3>🇺🇸 English</h3>
+        <p>Payments for Photon Weddifly subscriptions are processed through secure and authorized payment gateways.</p>
+        <p>Users agree to pay all applicable charges, taxes and fees associated with their selected subscription.</p>
+        <div class="pw-highlight">
+          <strong>Payment Terms</strong>
+          <ul>
+            <li>Subscription activates after successful payment.</li>
+            <li>All prices are subject to applicable taxes.</li>
+            <li>GST Invoice will be generated where applicable.</li>
+            <li>Failed or cancelled transactions will not activate services.</li>
+            <li>Duplicate payments will be reviewed individually.</li>
+            <li>Company reserves the right to modify pricing without prior notice.</li>
+            <li>Payment gateway charges may apply depending on payment method.</li>
+            <li>Users must ensure sufficient balance before making payment.</li>
+            <li>Company shall not be responsible for bank delays.</li>
+            <li>Payment confirmation may take several minutes.</li>
+          </ul>
+        </div>
+        <hr class="pw-divider">
+        <h3>Accepted Payment Methods</h3>
+        <div class="pw-pay-grid">
+          <div class="pw-pay-card"><h3>UPI</h3><p>Google Pay, PhonePe, BHIM, Paytm etc.</p></div>
+          <div class="pw-pay-card"><h3>Cards</h3><p>Credit Card &amp; Debit Card</p></div>
+          <div class="pw-pay-card"><h3>Net Banking</h3><p>All Supported Banks</p></div>
+          <div class="pw-pay-card"><h3>Wallets</h3><p>Supported Digital Wallets</p></div>
+        </div>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <p>Photon Weddifly की सभी Payments सुरक्षित Payment Gateway के माध्यम से प्रोसेस की जाती हैं।</p>
+        <div class="pw-highlight">
+          <strong>भुगतान सम्बन्धी नियम</strong>
+          <ul>
+            <li>भुगतान सफल होने के बाद ही सेवा सक्रिय होगी।</li>
+            <li>सभी शुल्क लागू Tax सहित हो सकते हैं।</li>
+            <li>GST Invoice लागू होने पर उपलब्ध कराया जाएगा।</li>
+            <li>असफल Transaction पर सेवा सक्रिय नहीं होगी।</li>
+            <li>Duplicate Payment की अलग से जाँच की जाएगी।</li>
+            <li>Payment Gateway या Bank Delay के लिए Company उत्तरदायी नहीं होगी।</li>
+            <li>Company आवश्यकता अनुसार Pricing बदल सकती है।</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SECTION 7 -->
+      <div class="pw-card" id="active-rules">
+        <h2>7. Active Subscription Features</h2>
+        <p>When your subscription remains active, you may continue using Premium Services according to your selected plan.</p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Feature</th><th>Availability</th><th>Remarks</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Photo Upload</td><td>✅ Enabled</td><td>According to Storage Limit</td></tr>
+              <tr><td>Photo Download</td><td>✅ Enabled</td><td>Unlimited as per Plan</td></tr>
+              <tr><td>Album Management</td><td>✅ Enabled</td><td>Create, Edit &amp; Delete Albums</td></tr>
+              <tr><td>Cloud Storage</td><td>✅ Enabled</td><td>Depends on Purchased Plan</td></tr>
+              <tr><td>QR Gallery</td><td>✅ Enabled</td><td>According to Subscription</td></tr>
+              <tr><td>AI Face Recognition</td><td>✅ Enabled</td><td>Available in Supported Plans</td></tr>
+              <tr><td>Priority Support</td><td>✅ Premium Users</td><td>Business Hours</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pw-highlight" style="margin-top:30px;">
+          <strong>📌 Note</strong>
+          <p style="margin-bottom:0;">Premium features remain available only while your subscription is active. After expiry, services may become restricted according to Company policies.</p>
+        </div>
+      </div>
+
+      <!-- SECTION 8 -->
+      <div class="pw-card" id="expiry">
+        <h2>8. Subscription Expiry Policy</h2>
+        <div class="pw-note-box pw-note-red">
+          <h3 style="margin-top:0;color:#E94057;">⚠ Important Notice After Subscription Expiry</h3>
+          <ul style="line-height:2;">
+            <li>❌ Photo Upload Disabled</li>
+            <li>❌ Photo Download Disabled</li>
+            <li>❌ Album Editing Disabled</li>
+            <li>❌ Album Delete Disabled</li>
+            <li>❌ QR Gallery Management Disabled</li>
+            <li>❌ AI Face Recognition Disabled</li>
+            <li>❌ Premium Features Disabled</li>
+            <li>❌ Cloud Storage Modification Disabled</li>
+            <li>⚠ Data Will Be Retained For Limited Time Only</li>
+            <li>⚠ Renewal Required To Restore Full Access</li>
+          </ul>
+        </div>
+        <hr class="pw-divider">
+        <h3>🇺🇸 English</h3>
+        <p>Immediately after your subscription expires, Photon Weddifly automatically restricts Premium Services associated with your account.</p>
+        <p>Users may temporarily lose access to uploading, downloading, editing, sharing, AI processing and cloud management functions until the subscription is successfully renewed.</p>
+        <p>Expiry of subscription does not immediately delete your data; however, data retention is governed by our Data Retention Policy.</p>
+        <div class="pw-highlight">
+          <strong>After Expiry</strong>
+          <ul>
+            <li>Premium Features become unavailable.</li>
+            <li>Storage cannot be expanded.</li>
+            <li>AI Services stop working.</li>
+            <li>QR Gallery editing is disabled.</li>
+            <li>Account remains inactive until renewal.</li>
+          </ul>
+        </div>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <p>Subscription समाप्त होते ही Photon Weddifly आपके Premium Features पर स्वचालित रूप से प्रतिबंध लगा देता है।</p>
+        <p>Upload, Download, Edit, AI Face Recognition, QR Gallery Management तथा अन्य Premium सुविधाएँ Renew होने तक उपलब्ध नहीं रहेंगी।</p>
+        <p>Subscription समाप्त होने का अर्थ यह नहीं है कि आपका Data उसी समय Delete हो जाएगा। Data हमारे Data Retention Policy के अनुसार सुरक्षित रखा जाता है।</p>
+      </div>
+
+      <!-- SECTION 9 -->
+      <div class="pw-card" id="storage">
+        <h2>9. Cloud Storage Policy</h2>
+        <h3>🇺🇸 English</h3>
+        <p>Photon Weddifly provides secure cloud infrastructure for storing photographs, albums, client selections, QR Galleries and related project files.</p>
+        <p>The amount of storage available depends entirely upon the subscription plan purchased by the user.</p>
+        <div class="pw-highlight">
+          <strong>Storage Rules</strong>
+          <ul>
+            <li>Storage is allocated according to your plan.</li>
+            <li>Storage upgrades may be purchased separately.</li>
+            <li>Uploads stop after storage becomes full.</li>
+            <li>Deleting files permanently frees storage.</li>
+            <li>Cloud Storage is intended only for business-related content.</li>
+            <li>Illegal or prohibited content is not allowed.</li>
+            <li>Storage limits may vary according to future plans.</li>
+            <li>Users should maintain their own local backup.</li>
+          </ul>
+        </div>
+        <hr class="pw-divider">
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Condition</th><th>Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Storage Available</td><td>✅ Upload Allowed</td></tr>
+              <tr><td>Storage Full</td><td>❌ Upload Restricted</td></tr>
+              <tr><td>Additional Storage Purchased</td><td>✅ Upload Continues</td></tr>
+              <tr><td>Subscription Expired</td><td>⚠ Access Restricted</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <p>Photon Weddifly आपके द्वारा Upload की गई Photos, Albums, QR Gallery तथा Client Selection Data को सुरक्षित Cloud Storage पर संग्रहित करता है।</p>
+        <p>आपको उपलब्ध Storage आपके Subscription Plan के अनुसार निर्धारित होती है।</p>
+        <p>यदि Storage पूरी भर जाती है तो नई Photos Upload नहीं की जा सकेंगी, जब तक Storage खाली नहीं की जाती या अतिरिक्त Storage Purchase नहीं की जाती।</p>
+      </div>
+
+      <!-- SECTION 10 -->
+      <div class="pw-card" id="retention">
+        <h2>10. Data Retention Policy</h2>
+        <h3>🇺🇸 English</h3>
+        <p>Photon Weddifly retains customer data for a limited period after subscription expiry in accordance with our operational, security and legal policies.</p>
+        <div class="pw-timeline">
+          <div class="pw-timeline-item"><div class="big">Day 0</div><p><strong>Subscription Expires</strong></p></div>
+          <div class="pw-timeline-item"><div class="big">90 Days</div><p><strong>Data May Be Deleted</strong></p></div>
+          <div class="pw-timeline-item"><div class="big">180 Days</div><p><strong>Account May Be Suspended</strong></p></div>
+        </div>
+        <div class="pw-highlight">
+          <strong>Retention Summary</strong>
+          <ul>
+            <li>Data is retained temporarily after expiry.</li>
+            <li>Renew before 90 days to avoid permanent deletion.</li>
+            <li>Inactive accounts may be suspended after 180 days.</li>
+            <li>Company reserves the right to clean inactive cloud resources.</li>
+            <li>Backup of important business data is strongly recommended.</li>
+          </ul>
+        </div>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <p>Subscription समाप्त होने के बाद आपका Data सीमित समय तक सुरक्षित रखा जाता है।</p>
+        <p>यदि 90 दिनों के भीतर Subscription Renew नहीं किया जाता, तो Company अपने विवेकानुसार Cloud Data हटाने का अधिकार सुरक्षित रखती है।</p>
+        <p>180 दिनों तक Account Inactive रहने पर Account Suspend अथवा Permanently Disable किया जा सकता है।</p>
+        <div class="pw-highlight">
+          <strong>महत्वपूर्ण सूचना</strong>
+          <p style="margin-bottom:0;">अपने महत्वपूर्ण Business Data का Backup सुरक्षित रखना प्रत्येक उपयोगकर्ता की स्वयं की जिम्मेदारी है।</p>
+        </div>
+      </div>
+
+      <!-- SECTION 11 -->
+      <div class="pw-card" id="delete90">
+        <h2>11. 90 Days Data Deletion Policy</h2>
+        <div class="pw-note-box pw-note-orange">
+          <h3 style="margin-top:0;color:#ff9800;">⚠ Permanent Data Deletion Notice</h3>
+          <p>If your subscription remains expired for more than <strong>90 Days</strong>, Photon Weddifly reserves the right to permanently remove all cloud data associated with your account.</p>
+        </div>
+        <h3>🇺🇸 English</h3>
+        <p>The following information may be permanently deleted after the retention period expires.</p>
+        <ul>
+          <li>Uploaded Photos</li>
+          <li>Albums</li>
+          <li>Folders</li>
+          <li>QR Galleries</li>
+          <li>AI Face Recognition Records</li>
+          <li>Client Selection Data</li>
+          <li>Project Files</li>
+          <li>Shared Gallery Links</li>
+          <li>Cloud Backups</li>
+          <li>Temporary Processing Files</li>
+        </ul>
+        <div class="pw-highlight">
+          <strong>Important</strong>
+          <ul>
+            <li>Deleted data may not be recoverable.</li>
+            <li>Recovery requests cannot be guaranteed.</li>
+            <li>Maintain your own backup before subscription expiry.</li>
+            <li>Renew your subscription before the retention period ends.</li>
+          </ul>
+        </div>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <p>यदि आपकी Subscription समाप्त होने के बाद <strong>90 दिनों</strong> तक Renew नहीं की जाती है, तो Photon Weddifly आपके Account से संबंधित Cloud Data को स्थायी रूप से Delete करने का अधिकार सुरक्षित रखता है।</p>
+        <ul>
+          <li>Uploaded Photos</li>
+          <li>Albums</li>
+          <li>Folders</li>
+          <li>QR Gallery</li>
+          <li>AI Face Recognition Data</li>
+          <li>Client Selection</li>
+          <li>Project Files</li>
+          <li>Cloud Backup</li>
+          <li>Shared Gallery Links</li>
+        </ul>
+        <p>एक बार Delete किया गया Data दोबारा उपलब्ध कराया जाना संभव नहीं हो सकता।</p>
+      </div>
+
+      <!-- SECTION 12 -->
+      <div class="pw-card" id="suspension">
+        <h2>12. Account Suspension Policy</h2>
+        <div class="pw-note-box pw-note-red">
+          <h3 style="margin-top:0;color:#E94057;">🚫 Account Suspension Notice</h3>
+          <p>Photon Weddifly reserves the right to suspend, restrict or permanently terminate any account that violates these Terms &amp; Conditions.</p>
+        </div>
+        <h3>🇺🇸 English</h3>
+        <p>Your account may be suspended without prior notice if any of the following activities are detected.</p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Reason</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Fraudulent Activity</td><td>Immediate Suspension</td></tr>
+              <tr><td>Illegal Content</td><td>Permanent Removal</td></tr>
+              <tr><td>Payment Fraud</td><td>Account Block</td></tr>
+              <tr><td>Repeated Policy Violation</td><td>Permanent Suspension</td></tr>
+              <tr><td>180 Days Inactive</td><td>May Be Suspended</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <p>यदि कोई उपयोगकर्ता नियमों का उल्लंघन करता है, गलत जानकारी देता है, Payment Fraud करता है, अवैध सामग्री Upload करता है या Account 180 दिनों तक Inactive रहता है, तो Company उसके Account को Suspend, Disable अथवा Permanently Block कर सकती है।</p>
+      </div>
+
+      <!-- SECTION 13 -->
+      <div class="pw-card" id="responsibility">
+        <h2>13. User Responsibilities</h2>
+        <h3>🇺🇸 English</h3>
+        <p>Every user is responsible for protecting their account and using the platform responsibly.</p>
+        <div class="pw-highlight">
+          <strong>User Responsibilities</strong>
+          <ul>
+            <li>Maintain a strong password.</li>
+            <li>Keep Email and Mobile Number updated.</li>
+            <li>Renew subscription before expiry.</li>
+            <li>Maintain local backups.</li>
+            <li>Use only genuine business information.</li>
+            <li>Do not share account credentials.</li>
+            <li>Protect OTP and Login Information.</li>
+            <li>Respect copyright laws.</li>
+            <li>Follow all applicable laws.</li>
+            <li>Report suspicious activity immediately.</li>
+          </ul>
+        </div>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <ul>
+          <li>अपना Password सुरक्षित रखें।</li>
+          <li>Email एवं Mobile Number अपडेट रखें।</li>
+          <li>Subscription समय पर Renew करें।</li>
+          <li>महत्वपूर्ण Data का Backup रखें।</li>
+          <li>गलत जानकारी का उपयोग न करें।</li>
+          <li>Account किसी अन्य व्यक्ति के साथ साझा न करें।</li>
+          <li>OTP एवं Login जानकारी गोपनीय रखें।</li>
+          <li>Copyright का सम्मान करें।</li>
+          <li>सभी लागू कानूनों का पालन करें।</li>
+          <li>किसी भी संदिग्ध गतिविधि की तुरंत सूचना दें।</li>
+        </ul>
+        <div class="pw-highlight">
+          <strong>📌 Responsibility Notice</strong>
+          <p style="margin-bottom:0;">Photon Weddifly उपयोगकर्ता की लापरवाही, Password साझा करने, Backup न रखने अथवा गलत उपयोग के कारण होने वाले किसी भी Data Loss या Business Loss के लिए उत्तरदायी नहीं होगा।</p>
+        </div>
+      </div>
+
+      <!-- SECTION 14 -->
+      <div class="pw-card" id="prohibited">
+        <h2>14. Prohibited Activities</h2>
+        <h3>🇺🇸 English</h3>
+        <p>Users must not misuse Photon Weddifly or engage in activities that may harm the platform, other users or the Company's infrastructure.</p>
+        <div class="pw-highlight">
+          <strong>The following activities are strictly prohibited:</strong>
+          <ul>
+            <li>Uploading illegal or copyrighted content without permission.</li>
+            <li>Hacking, reverse engineering or attempting unauthorized access.</li>
+            <li>Uploading viruses, malware or harmful software.</li>
+            <li>Creating fake or duplicate accounts.</li>
+            <li>Using bots, scripts or automated systems without approval.</li>
+            <li>Sharing login credentials with unauthorized persons.</li>
+            <li>Using the platform for fraudulent activities.</li>
+            <li>Disrupting servers, networks or cloud infrastructure.</li>
+            <li>Violating intellectual property rights.</li>
+            <li>Using the service for unlawful or abusive purposes.</li>
+          </ul>
+        </div>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <p>Photon Weddifly का उपयोग किसी भी अवैध, धोखाधड़ी, अनधिकृत अथवा नुकसान पहुंचाने वाली गतिविधि के लिए नहीं किया जा सकता।</p>
+        <ul>
+          <li>Illegal या Copyright सामग्री Upload करना।</li>
+          <li>Hacking या Unauthorized Access का प्रयास करना।</li>
+          <li>Virus या Malware Upload करना।</li>
+          <li>Fake Account बनाना।</li>
+          <li>Server को नुकसान पहुँचाना।</li>
+          <li>दूसरे User का Account उपयोग करना।</li>
+          <li>Automation Bots का दुरुपयोग करना।</li>
+          <li>किसी भी प्रकार की Fraud Activity करना।</li>
+        </ul>
+      </div>
+
+      <!-- SECTION 15 -->
+      <div class="pw-card" id="ai">
+        <h2>15. AI Face Recognition Policy</h2>
+        <h3>🇺🇸 English</h3>
+        <p>Photon Weddifly uses Artificial Intelligence to help photographers quickly identify and organize photographs.</p>
+        <div class="pw-highlight">
+          <strong>AI Terms</strong>
+          <ul>
+            <li>AI results may not always be 100% accurate.</li>
+            <li>Users are responsible for verifying final selections.</li>
+            <li>Face Recognition works according to image quality.</li>
+            <li>AI processing requires user consent.</li>
+            <li>The Company continuously improves AI models.</li>
+            <li>AI cannot guarantee identical matching in every case.</li>
+            <li>Users must upload only legally authorized photographs.</li>
+          </ul>
+        </div>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <p>Photon Weddifly का AI Face Recognition केवल सहायता के उद्देश्य से उपलब्ध कराया जाता है।</p>
+        <ul>
+          <li>AI Result हमेशा 100% सही होने की गारंटी नहीं है।</li>
+          <li>Final Verification उपयोगकर्ता की जिम्मेदारी होगी।</li>
+          <li>Image Quality के अनुसार Accuracy बदल सकती है।</li>
+          <li>AI Processing हेतु User की सहमति आवश्यक है।</li>
+          <li>केवल अधिकृत Photos ही Upload करें।</li>
+        </ul>
+      </div>
+
+      <!-- SECTION 16 -->
+      <div class="pw-card" id="qr">
+        <h2>16. QR Gallery Policy</h2>
+        <h3>🇺🇸 English</h3>
+        <p>QR Gallery allows photographers to share albums with clients using secure QR Codes and links.</p>
+        <div class="pw-highlight">
+          <strong>QR Gallery Rules</strong>
+          <ul>
+            <li>QR Links should only be shared with intended recipients.</li>
+            <li>Users are responsible for protecting gallery privacy.</li>
+            <li>Public sharing is done at the user's own risk.</li>
+            <li>Company may disable QR links after subscription expiry.</li>
+            <li>Password protection should be enabled whenever available.</li>
+          </ul>
+        </div>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <ul>
+          <li>QR Link केवल अधिकृत लोगों के साथ साझा करें।</li>
+          <li>Gallery Privacy बनाए रखना उपयोगकर्ता की जिम्मेदारी है।</li>
+          <li>Subscription समाप्त होने पर QR Gallery बंद की जा सकती है।</li>
+          <li>Password Protection उपलब्ध होने पर उसका उपयोग करें।</li>
+        </ul>
+      </div>
+
+      <!-- SECTION 17 -->
+      <div class="pw-card" id="ip">
+        <h2>17. Intellectual Property Rights</h2>
+        <h3>🇺🇸 English</h3>
+        <p>All software, source code, designs, logos, trademarks, user interface, graphics, documentation and technology used in Photon Weddifly are the exclusive intellectual property of the Company unless otherwise stated.</p>
+        <div class="pw-highlight">
+          <strong>Protected Assets</strong>
+          <ul>
+            <li>Website Design</li>
+            <li>Software Source Code</li>
+            <li>Application Interface</li>
+            <li>Logos &amp; Branding</li>
+            <li>Icons &amp; Graphics</li>
+            <li>Documentation</li>
+            <li>Database Structure</li>
+            <li>Cloud Infrastructure</li>
+          </ul>
+        </div>
+        <p>No person may copy, modify, distribute, reverse engineer or reproduce any part of the platform without prior written permission.</p>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <p>Photon Weddifly का Software, Logo, Design, Source Code, Database, Brand Name तथा अन्य सभी बौद्धिक संपत्तियाँ Company की संपत्ति हैं।</p>
+        <p>Company की लिखित अनुमति के बिना किसी भी सामग्री की Copy, Modification, Distribution या Commercial Use प्रतिबंधित है।</p>
+      </div>
+
+      <!-- SECTION 18 -->
+      <div class="pw-card" id="privacy">
+        <h2>18. Privacy &amp; Data Protection</h2>
+        <h3>🇺🇸 English</h3>
+        <p>Photon Weddifly values your privacy and implements reasonable administrative, technical and security measures to protect user information.</p>
+        <div class="pw-highlight">
+          <strong>Privacy Principles</strong>
+          <ul>
+            <li>User information is handled securely.</li>
+            <li>Passwords are protected.</li>
+            <li>Cloud infrastructure follows industry security practices.</li>
+            <li>Only authorized personnel may access operational systems.</li>
+            <li>Data may be processed to provide requested services.</li>
+            <li>Privacy Policy forms an integral part of these Terms.</li>
+          </ul>
+        </div>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <p>Photon Weddifly उपयोगकर्ताओं की गोपनीयता का सम्मान करता है तथा उचित तकनीकी एवं सुरक्षा उपाय अपनाता है।</p>
+        <ul>
+          <li>User Data सुरक्षित रखने का प्रयास किया जाता है।</li>
+          <li>Password एवं Account Information गोपनीय रखी जाती है।</li>
+          <li>Data का उपयोग केवल सेवाएँ प्रदान करने के लिए किया जाता है।</li>
+          <li>Privacy Policy इन Terms का अभिन्न हिस्सा है।</li>
+        </ul>
+      </div>
+
+      <!-- SECTION 19 -->
+      <div class="pw-card" id="refund">
+        <h2>19. Refund Policy</h2>
+        <h3>🇺🇸 English</h3>
+        <p>All subscription fees paid to Photon Weddifly are generally non-refundable, except where required by applicable law or expressly approved by the Company.</p>
+        <div class="pw-highlight">
+          <strong>Refund Terms</strong>
+          <ul>
+            <li>Subscription payments are normally non-refundable.</li>
+            <li>Duplicate payments may be reviewed individually.</li>
+            <li>Refund requests must include valid payment proof.</li>
+            <li>Approved refunds will be processed through the original payment method.</li>
+            <li>Processing time depends on the payment gateway and banking partner.</li>
+            <li>Partial use of a subscription does not qualify for a proportional refund.</li>
+          </ul>
+        </div>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <p>Photon Weddifly की Subscription सामान्यतः Non-Refundable होती है।</p>
+        <p>यदि किसी विशेष परिस्थिति में Company Refund स्वीकृत करती है, तो वह केवल मूल भुगतान माध्यम के द्वारा ही किया जाएगा।</p>
+      </div>
+
+      <!-- SECTION 20 -->
+      <div class="pw-card" id="cancel">
+        <h2>20. Cancellation Policy</h2>
+        <h3>🇺🇸 English</h3>
+        <p>Users may discontinue using Photon Weddifly at any time. However, cancellation does not automatically create eligibility for any refund.</p>
+        <div class="pw-highlight">
+          <ul>
+            <li>Subscription remains active until its expiry date.</li>
+            <li>Cancellation does not extend subscription validity.</li>
+            <li>Premium features stop after subscription expiry.</li>
+            <li>Data retention rules continue to apply.</li>
+          </ul>
+        </div>
+        <hr class="pw-divider">
+        <h3>🇮🇳 हिन्दी</h3>
+        <p>उपयोगकर्ता किसी भी समय सेवा का उपयोग बंद कर सकता है, लेकिन इससे Subscription शुल्क वापस नहीं किया जाएगा।<br><br><br></p><h2 style="color: rgb(233, 64, 87);">21. All-Access Plan – Data Rule<br></h2><h3 style="">Eng :-<br><br><p class="isSelectedEnd"><span style="font-weight: normal;">Under the All-Access Plan, only the new Photo Data stored in your own Google Drive will work and be visible.</span></p><p class="isSelectedEnd"><span style="font-weight: normal;">The All-Access Plan is completely separate from Photon Weddifly Cloud Storage.</span></p><p class="isSelectedEnd"><span style="font-weight: normal;">Data related to Photo Selection, Digital Album, and AI Face Recognition is not included in the All-Access Plan. These services will continue to work under their respective plans, with their own separate data and storage.</span></p><p><span style="font-weight: normal;">Simple Rule:<br>All-Access Plan = Only Your Own Google Drive Data<br>Photo Selection + Digital Album + AI Face Recognition = Separate Plans &amp; Separate Data<br><br><br></span></p></h3><h3 style="color: rgb(31, 31, 46);">🇮🇳 हिन्दी<br><br><p class="isSelectedEnd"><span style="font-weight: normal;">All-Access Plan में सिर्फ और सिर्फ आपके अपने Google Drive में Stored नया Photo Data ही Work और Show होगा।</span></p><p class="isSelectedEnd"><span style="font-weight: normal;">यह Plan Photon Weddifly Cloud Storage से पूरी तरह अलग रहेगा।</span></p><p class="isSelectedEnd"><span style="font-weight: normal;">Photo Selection, Digital Album और AI Face Recognition का Data इस Plan में न तो Work करेगा और न ही Show होगा। ये तीनों Services अपने-अपने अलग Plans और अलग Data Storage के साथ ही काम करेंगी।</span></p><p><span style="font-weight: normal;">Simple Rule:<br>All-Access Plan = केवल आपका अपना Google Drive Data<br>Photo Selection + Digital Album + AI Face Recognition = अलग Plans + अलग Data</span></p></h3>
+      </div>
+
+    </div>
+    <!-- End Main -->
+
+  </div>
+  <!-- End Layout -->
+
+</div>
+<!-- End Container -->
+</div>
+<!-- End Terms & Conditions -->
+                        </article>
+                </div>
+            </div>
+            
+            <div class="legal-foot-links mt-4 pt-3" style="border-top:1px solid #eef0f4;">
+                <span class="fw-semibold me-2" style="color:#64748b;">Legal Pages:</span>
+                <a href="/about" class="me-3 ">About Us</a>
+                <a href="/privacy-policy" class="me-3 ">Privacy Policy</a>
+                <a href="/terms-and-conditions" class="me-3 text-danger fw-semibold">Terms &amp; Conditions</a>
+                <a href="/refund-policy" class="me-3 ">Refund Policy</a>
+                <a href="/return-policy" class="me-3 ">Return Policy</a>
+                <a href="/cancellation-policy" class="me-3 ">Cancellation Policy</a>
+                <a href="/shipping-policy" class="">Shipping Policy</a>
+            </div>
+        </div>
+    </main>
+
+    
+    <section class="big-brand" aria-hidden="true">
+        <div class="big-brand-stars">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="big-brand-tag">
+            <span class="pill">Made with <i class="fa-solid fa-heart"></i> for photographers · India</span>
+        </div>
+        <h2 class="big-brand-text">Photon<span class="dot">.</span></h2>
+        <div class="big-brand-shine"></div>
+    </section>
+
+    
+    <footer class="ft">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <img src="/public/assets/frontend/images/logo/logo.png" alt="Photon" style="height:40px;">
+                    <p class="mt-3" style="max-width:300px;">AI-powered photo platform built for wedding &amp; event photographers.</p>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6>Product</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/#features">Face Recognition</a></li>
+                        <li class="mb-2"><a href="/#products">Photo Selection</a></li>
+                        <li class="mb-2"><a href="/#products">FlipBook</a></li>
+                        <li class="mb-2"><a href="/#pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6>Company</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/about">About</a></li>
+                        <li class="mb-2"><a href="/blog">Blog</a></li>
+                        <li class="mb-2"><a href="/login">Login</a></li>
+                        <li class="mb-2"><a href="/register">Register</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6>Legal</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/privacy-policy">Privacy</a></li>
+                        <li class="mb-2"><a href="/refund-policy">Refund</a></li>
+                        <li class="mb-2"><a href="/terms-and-conditions">Terms</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6>Contact</h6>
+                    <p class="mb-1">+91 92341 78017</p>
+                    <p class="mb-1">support@photonweddifly.com</p>
+                    <p class="mb-0">Patna, India</p>
+                </div>
+            </div>
+            <div class="ft-bottom d-flex flex-wrap justify-content-between gap-2">
+                <span>&copy; 2021-2026 Bhagat Photo Art</span>
+                <span>Built by <a href="https://givni.in" target="_blank" rel="noopener" style="color:var(--brand);">Givni Pvt. Ltd.</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/919234178017" target="_blank" rel="noopener" class="wa-fab" aria-label="Chat on WhatsApp">
+        <img src="/public/assets/icons/whatsapp.svg" alt="WhatsApp">
+    </a>
+</body>
+</html>

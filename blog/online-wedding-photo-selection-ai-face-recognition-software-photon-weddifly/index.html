@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en-US">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="author" content="Photon Weddifly" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Online Wedding Photo Selection &amp; Digital Flipbook Album | Photon Weddifly" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="/blog/online-wedding-photo-selection-ai-face-recognition-software-photon-weddifly" />
+    <title>Online Wedding Photo Selection &amp; Ai Face Recognition Software | Photon Weddifly | Photon Blog</title>
+    <link href="/public/assets/frontend/images/logo/favicon.ico" rel="icon" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link
+        href="/vendor/fonts.googleapis.com/3702622a12.css"
+        rel="stylesheet" />
+    <link href="/public/assets/frontend/css/vendor.min.css" rel="stylesheet" />
+    <link href="/public/plugins/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+    
+    <link href="/public/assets/frontend/css/style.css" rel="stylesheet" />
+    <link href="/public/assets/frontend/css/custom.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/vendor/cdnjs.cloudflare.com/60ef7f8691.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="/vendor/fonts.googleapis.com/b1f00f7636.css"
+    rel="stylesheet" />
+<style>
+    :root {
+        --brand: #e23751;
+        --brand-soft: #fdecef;
+        --brand-dark: #a51d38;
+        --brand-2: #c22942;
+        --brand-2-dark: #a51d38;
+        --brand-grad: linear-gradient(120deg, #e23751 0%, #e8556b 45%, #c22942 100%);
+        --ink: #0f172a;
+        --text: #475569;
+        --muted: #94a3b8;
+        --line: #e2e8f0;
+    }
+
+    /* overflow:clip prevents x-scroll without breaking position:sticky */
+    html, body { overflow-x: clip; }
+
+    /* ---------- HEADER (floating pill) ---------- */
+    .site-header {
+        position: sticky;
+        top: 0;
+        background: transparent;
+        padding: 14px 0;
+        z-index: 1000;
+        transition: padding .25s ease;
+    }
+    .site-header.scrolled { padding: 10px 0; }
+
+    .nav-pill {
+        background: rgba(255, 255, 255, .92);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(226, 55, 81, .10);
+        border-radius: 999px;
+        padding: 6px 6px 6px 18px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow:
+            0 10px 30px rgba(15, 23, 42, .06),
+            0 2px 8px rgba(226, 55, 81, .06);
+        transition: box-shadow .3s ease, transform .25s ease;
+        max-width: 1080px;
+        margin: 0 auto;
+        position: relative;
+        overflow: hidden;
+    }
+    .nav-pill::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(226, 55, 81, .4), transparent);
+        opacity: .6;
+    }
+    .site-header.scrolled .nav-pill {
+        box-shadow:
+            0 14px 40px rgba(15, 23, 42, .10),
+            0 4px 12px rgba(226, 55, 81, .10);
+    }
+
+    .nav-pill .nav-logo {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        padding: 2px 8px 2px 0;
+        transition: transform .2s;
+    }
+    .nav-pill .nav-logo:hover { transform: scale(1.04); }
+    .nav-pill .nav-logo img { height: 34px; display: block; }
+
+    .nav-pill .nav-center {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 2px;
+        margin: 0 8px;
+    }
+    .nav-pill .nav-link {
+        display: inline-flex;
+        align-items: center;
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 13.5px;
+        padding: 9px 16px;
+        border-radius: 999px;
+        position: relative;
+        transition: color .2s, background .2s;
+    }
+    .nav-pill .nav-link:hover,
+    .nav-pill .nav-link.active {
+        color: var(--brand);
+        background: var(--brand-soft);
+    }
+
+    .nav-pill .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+    }
+    .nav-pill .nav-login {
+        color: var(--text);
+        font-weight: 500;
+        font-size: 13.5px;
+        padding: 9px 14px;
+        border-radius: 999px;
+        text-decoration: none;
+        transition: color .2s, background .2s;
+    }
+    .nav-pill .nav-login:hover { color: var(--brand); background: var(--brand-soft); }
+    .nav-pill .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: linear-gradient(135deg, var(--brand), #ef6d80);
+        color: #fff;
+        font-weight: 600;
+        font-size: 13.5px;
+        padding: 10px 20px;
+        border-radius: 999px;
+        text-decoration: none;
+        box-shadow: 0 6px 16px rgba(226, 55, 81, .30);
+        position: relative;
+        overflow: hidden;
+        transition: transform .2s, box-shadow .2s;
+    }
+    .nav-pill .nav-cta::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        height: 100%;
+        width: 60%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent);
+        animation: cta-shine 3s ease-in-out infinite;
+    }
+    @keyframes cta-shine {
+        0%, 60% { left: -100%; }
+        100% { left: 100%; }
+    }
+    .nav-pill .nav-cta:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px rgba(226, 55, 81, .40);
+        color: #fff;
+    }
+    .nav-pill .nav-cta i { font-size: 10px; }
+
+    .nav-pill .mobile-toggle {
+        display: none;
+        background: transparent;
+        border: 0;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        color: var(--ink);
+        font-size: 16px;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background .2s, color .2s;
+    }
+    .nav-pill .mobile-toggle:hover { background: var(--brand-soft); color: var(--brand); }
+
+    .site-mobile-menu { display: none; }
+    @media (max-width: 991px) {
+        .nav-pill { padding: 6px 6px 6px 14px; gap: 4px; }
+        .nav-pill .nav-center { display: none; }
+        .nav-pill .nav-login { display: none; }
+        .nav-pill .nav-cta { padding: 9px 14px; font-size: 12.5px; }
+        .nav-pill .mobile-toggle { display: grid; place-items: center; }
+
+        .site-mobile-menu {
+            display: block;
+            position: fixed;
+            top: 80px;
+            left: 16px;
+            right: 16px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, .15);
+            padding: 16px;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all .25s ease;
+        }
+        .site-mobile-menu.open { opacity: 1; visibility: visible; transform: translateY(0); }
+        .site-mobile-menu a {
+            display: block;
+            padding: 12px 16px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            border-radius: 10px;
+            transition: all .2s;
+        }
+        .site-mobile-menu a:hover,
+        .site-mobile-menu a.active {
+            background: var(--brand-soft);
+            color: var(--brand);
+        }
+    }
+
+    /* ---------- BIG BRAND WATERMARK ---------- */
+    .big-brand {
+        background: linear-gradient(180deg, #0f0a1f 0%, #1a0d2b 55%, #1d0f33 100%);
+        position: relative;
+        overflow: hidden;
+        padding: 50px 0 0;
+        border-top-left-radius: 32px;
+        border-top-right-radius: 32px;
+        margin-top: 40px;
+    }
+    .big-brand::before {
+        content: "";
+        position: absolute;
+        top: -60px;
+        left: 50%;
+        width: 520px;
+        height: 420px;
+        background:
+            radial-gradient(circle at 35% 40%, rgba(226, 55, 81, .30) 0%, transparent 60%),
+            radial-gradient(circle at 70% 55%, rgba(194, 41, 66, .28) 0%, transparent 62%);
+        filter: blur(50px);
+        pointer-events: none;
+        animation: aurora-drift 12s ease-in-out infinite;
+    }
+    @keyframes aurora-drift {
+        0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
+        50% { transform: translateX(-46%) translateY(22px) scale(1.12); }
+    }
+    .big-brand-tag {
+        text-align: center;
+        margin-bottom: 14px;
+        position: relative;
+        z-index: 1;
+    }
+    .big-brand-tag .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, .06);
+        border: 1px solid rgba(226, 55, 81, .22);
+        color: rgba(255, 255, 255, .78);
+        padding: 7px 16px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        box-shadow: 0 0 22px rgba(194, 41, 66, .16);
+    }
+    .big-brand-tag .pill i {
+        color: var(--brand);
+        animation: heart-beat 1.4s ease-in-out infinite;
+    }
+    @keyframes heart-beat {
+        0%, 100% { transform: scale(1); text-shadow: 0 0 6px rgba(226, 55, 81, .5); }
+        30% { transform: scale(1.28); text-shadow: 0 0 16px rgba(194, 41, 66, .9); }
+        60% { transform: scale(1); text-shadow: 0 0 6px rgba(226, 55, 81, .5); }
+    }
+    .big-brand-text {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 800;
+        font-size: clamp(80px, 18vw, 260px);
+        line-height: 0.85;
+        text-align: center;
+        letter-spacing: -0.05em;
+        margin: 0;
+        padding: 0 20px 0;
+        background: linear-gradient(110deg,
+            rgba(226, 55, 81, .30) 0%,
+            rgba(217, 70, 239, .16) 30%,
+            rgba(194, 41, 66, .34) 58%,
+            rgba(226, 55, 81, .20) 85%,
+            rgba(194, 41, 66, .32) 100%);
+        background-size: 240% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        transform: translateY(20%);
+        user-select: none;
+        position: relative;
+        animation: brand-flow 9s ease-in-out infinite,
+                   neon-flicker 7s steps(1, end) infinite;
+    }
+    @keyframes brand-flow {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+    }
+    @keyframes neon-flicker {
+        0%, 100% { opacity: 1; filter: drop-shadow(0 0 16px rgba(226, 55, 81, .55)) drop-shadow(0 0 34px rgba(194, 41, 66, .40)); }
+        8% { opacity: .35; filter: drop-shadow(0 0 3px rgba(226, 55, 81, .18)); }
+        9% { opacity: 1; filter: drop-shadow(0 0 16px rgba(226, 55, 81, .55)) drop-shadow(0 0 34px rgba(194, 41, 66, .40)); }
+        10% { opacity: .5; filter: drop-shadow(0 0 4px rgba(226, 55, 81, .2)); }
+        11%, 39% { opacity: 1; filter: drop-shadow(0 0 16px rgba(226, 55, 81, .55)) drop-shadow(0 0 34px rgba(194, 41, 66, .40)); }
+        40% { opacity: .4; filter: drop-shadow(0 0 3px rgba(194, 41, 66, .18)); }
+        41% { opacity: 1; filter: drop-shadow(0 0 16px rgba(226, 55, 81, .55)) drop-shadow(0 0 34px rgba(194, 41, 66, .40)); }
+        41.6% { opacity: .55; filter: drop-shadow(0 0 4px rgba(226, 55, 81, .2)); }
+        42%, 71% { opacity: 1; filter: drop-shadow(0 0 16px rgba(226, 55, 81, .55)) drop-shadow(0 0 34px rgba(194, 41, 66, .40)); }
+        72% { opacity: .3; filter: drop-shadow(0 0 3px rgba(226, 55, 81, .15)); }
+        72.5% { opacity: 1; filter: drop-shadow(0 0 16px rgba(226, 55, 81, .55)) drop-shadow(0 0 34px rgba(194, 41, 66, .40)); }
+        73% { opacity: .6; filter: drop-shadow(0 0 5px rgba(194, 41, 66, .22)); }
+        74% { opacity: 1; filter: drop-shadow(0 0 16px rgba(226, 55, 81, .55)) drop-shadow(0 0 34px rgba(194, 41, 66, .40)); }
+    }
+    .big-brand-text .dot {
+        background: var(--brand-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        animation: dot-glow 2.4s ease-in-out infinite;
+    }
+    @keyframes dot-glow {
+        0%, 100% { filter: drop-shadow(0 0 10px rgba(226, 55, 81, .45)); }
+        50% { filter: drop-shadow(0 0 26px rgba(194, 41, 66, .85)); }
+    }
+    .big-brand-shine {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg,
+            transparent 30%,
+            rgba(226, 55, 81, .22) 44%,
+            rgba(255, 255, 255, .14) 50%,
+            rgba(194, 41, 66, .26) 56%,
+            transparent 72%);
+        mix-blend-mode: screen;
+        opacity: 0;
+        animation: shine-sweep 6s ease-in-out infinite;
+        pointer-events: none;
+    }
+    @keyframes shine-sweep {
+        0%, 40%, 100% { opacity: 0; transform: translateX(-30%); }
+        50%, 70% { opacity: 1; transform: translateX(0); }
+        80% { opacity: 0; transform: translateX(30%); }
+    }
+    .big-brand-stars { position: absolute; inset: 0; pointer-events: none; }
+    .big-brand-stars span {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: var(--brand);
+        border-radius: 50%;
+        box-shadow: 0 0 8px var(--brand);
+        animation: star-life 5s ease-in-out infinite;
+    }
+    .big-brand-stars span:nth-child(even) {
+        background: var(--brand-2);
+        box-shadow: 0 0 8px var(--brand-2);
+    }
+    @keyframes star-life {
+        0%, 100% { opacity: 0; transform: translateY(0) scale(.5); }
+        50% { opacity: 1; transform: translateY(-14px) scale(1.25); }
+    }
+    .big-brand-stars span:nth-child(1) { top: 20%; left: 12%; animation-delay: 0s; }
+    .big-brand-stars span:nth-child(2) { top: 35%; right: 15%; animation-delay: .7s; }
+    .big-brand-stars span:nth-child(3) { top: 55%; left: 25%; animation-delay: 1.5s; }
+    .big-brand-stars span:nth-child(4) { top: 25%; right: 30%; animation-delay: 2.3s; }
+    .big-brand-stars span:nth-child(5) { top: 60%; right: 8%; animation-delay: 3.1s; width: 5px; height: 5px; }
+    .big-brand-stars span:nth-child(6) { top: 18%; left: 45%; animation-delay: 3.9s; width: 5px; height: 5px; }
+
+    /* ---------- FOOTER ---------- */
+    .ft {
+        background: #fff;
+        border-top: 1px solid var(--line);
+        padding: 48px 0 20px;
+        color: var(--text);
+        font-size: 14px;
+    }
+    .ft h6 {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 14px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+    .ft a { color: var(--text); text-decoration: none; transition: color .15s; }
+    .ft a:hover { color: var(--brand); }
+    .ft .social a {
+        display: inline-grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        margin-right: 6px;
+        transition: all .2s;
+    }
+    .ft .social a:hover { border-color: var(--brand); color: var(--brand); }
+    .ft-bottom {
+        border-top: 1px solid var(--line);
+        padding-top: 20px;
+        margin-top: 32px;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+        .big-brand { padding: 36px 0 0; margin-top: 24px; }
+        .big-brand-text { font-size: clamp(56px, 22vw, 120px); transform: translateY(25%); }
+        .big-brand-tag .pill { font-size: 10.5px; padding: 6px 12px; }
+        .ft { padding: 36px 0 16px; }
+        .ft h6 { margin-bottom: 12px; font-size: 12px; }
+        .ft-bottom { margin-top: 24px; padding-top: 16px; font-size: 12px; }
+    }
+</style>
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Photon Weddifly">
+    <meta property="og:title" content="Online Wedding Photo Selection &amp; Ai Face Recognition Software | Photon Weddifly">
+    <meta property="og:description" content="Online Wedding Photo Selection &amp; Digital Flipbook Album | Photon Weddifly">
+    <meta property="og:image" content="/media/spaces/DDQEiYbcCeksvlgkPoClcMsJVYP6DNj4h5wPq0Qh.webp">
+    <meta property="og:url" content="https://riyafilm3-cell.github.io/blog/online-wedding-photo-selection-ai-face-recognition-software-photon-weddifly">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:published_time" content="2025-11-05T15:12:51+05:30">
+    <meta property="article:modified_time" content="2025-11-12T22:03:03+05:30">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Online Wedding Photo Selection &amp; Ai Face Recognition Software | Photon Weddifly">
+    <meta name="twitter:description" content="Online Wedding Photo Selection &amp; Digital Flipbook Album | Photon Weddifly">
+    <meta name="twitter:image" content="/media/spaces/DDQEiYbcCeksvlgkPoClcMsJVYP6DNj4h5wPq0Qh.webp">
+    <style>
+        .card-img-top {
+            /* height: 350px; */
+            object-fit: cover;
+            object-position: top;
+            border-radius: 8px;
+        }
+
+        .blog .blog-title {
+            /* font-size: 25px; */
+            line-height: 1.2;
+            font-weight: 500;
+            margin-bottom: 13px;
+            text-transform: capitalize;
+        }
+
+        .card .card-title {
+            overflow: hidden;
+            line-height: 1.2;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            white-space: normal;
+        }
+    </style>
+
+        <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"BlogPosting","headline":"Online Wedding Photo Selection & Ai Face Recognition Software | Photon Weddifly","description":"Online Wedding Photo Selection & Digital Flipbook Album | Photon Weddifly","image":"/media/spaces/DDQEiYbcCeksvlgkPoClcMsJVYP6DNj4h5wPq0Qh.webp","articleBody":"Online Photo Selection &amp; Digital Album Maker— Photon Weddifly :root { --pink: #ff2e6d; --dark-pink: #d81b60; --muted: #6b6b6b; --bg: #fff7fb; --card: #ffffff; } body { margin:0; background:var(--bg); font-family:'Poppins', Arial, sans-serif; color:#222; } .blog-container { background: var(--bg); color: #222; line-height: 1.75; padding: 28px 20px; max-width: 980px; margin: 28px auto; } .blog-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; } .blog-logo { width: 72px; height: 72px; border-radius: 12px; background: linear-gradient(135deg, var(--pink), var(--dark-pink)); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 18px; flex-shrink: 0; } .blog-header h1 { color: var(--dark-pink); margin: 8px 0 6px; font-size: 28px; } .blog-sub { color: var(--muted); margin-bottom: 10px; } .blog-article { background: var(--card); padding: 24px; border-radius: 14px; box-shadow: 0 6px 24px rgba(216,27,96,0.08); } .blog-article h2 { color: var(--dark-pink); font-size: 22px; margin-top: 26px; margin-bottom: 10px; } .blog-article h3 { color: var(--dark-pink); font-size: 18px; margin-bottom: 8px; } .blog-article p { margin-bottom: 14px; } .blog-article ul, .blog-article ol { margin: 8px 0 16px 22px; } .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; } .feature-card { padding: 16px; border-radius: 10px; background: #fff; border: 1px solid #fff0f2; } .cta { display: inline-block; background: var(--dark-pink); color: #fff; padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; margin-top: 10px; } .faq { margin-top: 24px; } .faq p { margin-bottom: 12px; } .blog-footer { margin-top: 28px; padding-top: 18px; border-top: 1px dashed #ffd7e6; color: var(--muted); font-size: 14px; } @media (max-width:700px) { .feature-grid { grid-template-columns:1fr; } .blog-header{ flex-direction:column; align-items:flex-start; } .blog-logo{ width:60px; height:60px; font-size:16px; } .blog-header h1{ font-size:24px; } } PW Online Photo Selection &amp; Digital Album Maker — Photon Weddifly Flipbook Digital Album, AI Face Recognition और आसान Online Photo Selection — प्रोफेशनल फोटोग्राफरों के लिए बनाया गया। Photon Weddifly — शादी का Photo Selection को डिजिटल, तेज़ और बेहद सरल बनाना हमारा मिशन है। चाहे आप फोटोग्राफर हों या दुल्हा-दुल्हन, हमारी स्मार्ट Online Photo Selection Tool के द्वारा आप अपने क्लाइंट से आसानी से Wedding का Photo Select करवा सकते है और आपका क्लाइंट कही से भी और किसी भी डिवाइस से Photo Select कर सकता है क्यों चुनें Photon Weddifly? तेज़ और यूज़र-फ्रेंडली: क्लाइंट आसानी से फोटो देखकर चुन सकते हैं — मोबाइल और डेस्कटॉप दोनों पर। Flipbook Digital Album: सुंदर, एनिमेटेड फ्लिपबुक जो असली एलबम जैसा अनुभव देता है और QR/Link से शेयर होता है। AI Face Recognition: चेहरे पहचान करिए — हर व्यक्ति की तस्वीरें ऑटोमैटिक ग्रुप में आएँगी, जिससे चयन और शेयरिंग और तेज़ हो जाती है। मुख्य फीचर — जल्दी से समझें AI Face Recognition चेहरों के आधार पर automatic grouping — रिश्तेदारों और दोस्तों के लिए अलग-अलग link Create करके photo अलग कर देता है । बड़े इवेंट्स में यह फीचर आपका काफी समय बचत करेगा: समय, मेहनत और टेंशन से छुटकारा। Client Management क्लाइंट प्रोफाइल, उनके नोट्स और फाइनल चॉइस सेव करें — बार-बार जानकारी न डालनी पड़े। रिकॉर्डेड प्रेफरेंसेस से आप हर बार बेहतर सर्विस दे पाएँगे। फोटोग्राफर्स के लिए यह कैसे गेम-चेंजर है एक प्रोफेशनल फोटोग्राफर के लिए समय ही सबसे कीमती संसाधन होता है। Photon Weddifly का मकसद यही है कि आप वही करिए जो आप सबसे अच्छा करते हैं — फ़ोटोग्राफी — और बाकी के Tension का काम हमारे टूल संभाल लेगा । यहाँ कुछ ठोस तरीके हैं जिनसे यह आपकी workflow बदल देगा: समय की बचत: पारंपरिक तरीकों (USB/Hard drive भेजना, manual sorting) की जगह क्लाइंट सिर्फ लिंक पर जाकर कुछ ही मिनट में अपनी पसंद चुन लेते हैं। इससे photo selection का समय 50–80% तक घट सकता है। कम revisions: क्लाइंट के साथ visual proofing होने से revisions और misunderstandings कम होते हैं। आप पहले से ही client-approved photos के अनुसार final edits कर सकते हैं। प्रोफेशनल प्रेजेंटेशन: Flipbook और high-quality previews से आपका काम और भी professional दिखेगा — जो leads और referrals बढ़ाता है। ब्रांडिंग: हर shared flipbook पर आपका watermark और logo दिखता है — यह आपकी ब्रांड वैल्यू बढ़ाता है और unauthorized sharing पर नियंत्रण देता है। ऑटोमेशन: Auto-tagging, bulk download, और print-ready exports जैसे फीचर रूटिन कामों को automate करते हैं। Flipbook Digital Album के फायदे Flipbook केवल एक खूबसूरत प्रेजेंटेशन नहीं है — यह आपकी सर्विस को एक product की तरह पैक करने का तरीका है। नीचे इसके कुछ महत्वपूर्ण फायदे दिए गए हैं: इंप्रेशनल प्रेजेंटेशन: ग्राहक जब पहली बार अपना एलबम खोलते हैं तो flip animation, page transitions और zoom features से एक premium अनुभव मिलता है, जो पारंपरिक फोटो शेयरिंग से कहीं बेहतर है। सुलभता: QR कोड या लिंक से कोई भी एम्प्लॉई, परिवार या मित्र तुरंत तस्वीरें देख सकते हैं — भले ही उनके पास technical skills न हों। SEO और शेयरिंग: Flipbook के पब्लिक पेज से आपका वर्क ऑनलाइन index होगा — जिससे नए क्लाइंट्स तक पहुँच बनती है। कस्टम लेआउट: अलग","wordCount":509,"datePublished":"2025-11-05T15:12:51+05:30","dateModified":"2025-11-12T22:03:03+05:30","inLanguage":"en","url":"https://riyafilm3-cell.github.io/blog/online-wedding-photo-selection-ai-face-recognition-software-photon-weddifly","mainEntityOfPage":{"@type":"WebPage","@id":"https://riyafilm3-cell.github.io/blog/online-wedding-photo-selection-ai-face-recognition-software-photon-weddifly"},"author":{"@type":"Organization","name":"Photon Weddifly"},"publisher":{"@type":"Organization","name":"Photon Weddifly","logo":{"@type":"ImageObject","url":"https://riyafilm3-cell.github.io/public/assets/frontend/images/logo/logo.png"}}}
+    </script>
+</head>
+
+<body class="body-scroll">
+    <div class="wrapper clearfix" id="wrapperParallax">
+        <header class="site-header" id="siteHeader">
+    <div class="container">
+        <nav class="nav-pill">
+            <a class="nav-logo" href="/">
+                <img src="/public/assets/frontend/images/logo/logo.png" alt="Photon Weddifly" />
+            </a>
+            <div class="nav-center">
+                <a class="nav-link" href="/#features">Features</a>
+                <a class="nav-link" href="/#products">Products</a>
+                <a class="nav-link can-visible-to-this-device" href="/#pricing">Pricing</a>
+                <a class="nav-link" href="/#reviews">Reviews</a>
+                <a class="nav-link " href="/awards">Awards</a>
+                <a class="nav-link  active " href="/blog">Blog</a>
+            </div>
+            <div class="nav-actions">
+                <a class="nav-login" href="/login">Login</a>
+                <a class="nav-cta" href="/register">
+                    Start Free <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+
+        <div class="site-mobile-menu" id="mobileMenu">
+            <a href="/#features">Features</a>
+            <a href="/#products">Products</a>
+            <a href="/#pricing" class="can-visible-to-this-device">Pricing</a>
+            <a href="/#reviews">Reviews</a>
+            <a href="/awards" >Awards</a>
+            <a href="/blog"  class="active" >Blog</a>
+            <a href="/login">Login</a>
+        </div>
+    </div>
+</header>
+        <section class="mt-4">
+            <img src="/public/assets/frontend/images/blog/banner.jpg"
+                alt="Photon blog — AI photo tips for photographers" class="img img-fluid w-100">
+        </section>
+        <section class="pt-4">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 col-12 mx-auto">
+                        <div class="card blog text-start bg-white border-0 shadow-sm rounded-3 p-4">
+                            <div class="d-flex align-items-end justify-content-between">
+                                <div class="d-flex justify-content-between">
+                                    <span class="mb-0 mt-2 me-2 fs-5" aria-hidden="true"><i
+                                            class="fa-solid fa-pencil"></i></span>
+                                    <h1 class="blog-title mb-0">Online Wedding Photo Selection &amp; Ai Face Recognition Software | Photon Weddifly</h1>
+                                </div>
+                                <a href="javascript:;" data-id="309"
+                                    data-slug="online-wedding-photo-selection-ai-face-recognition-software-photon-weddifly" class="shareButton border-0"
+                                    data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Share">
+                                    <div class="rounded-circle p-2"
+                                        style="background: #e23751; width: 40px;height: 40px;">
+                                        <i class="fa fa-share-alt text-white fs-4 p-1" aria-hidden="true"></i>
+                                    </div>
+                                </a>
+                            </div>
+                            <img class="card-img-top mt-4" src="/media/spaces/DDQEiYbcCeksvlgkPoClcMsJVYP6DNj4h5wPq0Qh.webp"
+                                alt="Online Wedding Photo Selection &amp; Ai Face Recognition Software | Photon Weddifly" />
+
+                            <!-- in Gallery Ads -->
+                            <div class="h-100">
+                                <ins class="adsbygoogle" style="display:block"
+                                    data-ad-client="ca-pub-1288316055133352" data-ad-slot="5178983830"
+                                    data-ad-format="auto" data-full-width-responsive="true"></ins>
+                                <script>
+                                    (adsbygoogle = window.adsbygoogle || [])
+                                    .push({});
+                                </script>
+                            </div>
+
+                            <div class="card-body p-0 my-4">
+                                <div class="blog-desc">
+                                    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Photo Selection &amp; Digital Album Maker— Photon Weddifly</title>
+  <meta name="description" content="Photon Weddifly: Flipbook Digital Album, AI Face Recognition और आसान Online Photo Selection — पेशेवर फोटोग्राफरों के लिए मोबाइल-फर्स्ट, सिक्योर और तेज़ समाधान।">
+  <style>
+    :root {
+      --pink: #ff2e6d;
+      --dark-pink: #d81b60;
+      --muted: #6b6b6b;
+      --bg: #fff7fb;
+      --card: #ffffff;
+    }
+    body { margin:0; background:var(--bg); font-family:'Poppins', Arial, sans-serif; color:#222; }
+    .blog-container {
+      background: var(--bg);
+      color: #222;
+      line-height: 1.75;
+      padding: 28px 20px;
+      max-width: 980px;
+      margin: 28px auto;
+    }
+    .blog-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .blog-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--pink), var(--dark-pink));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .blog-header h1 { color: var(--dark-pink); margin: 8px 0 6px; font-size: 28px; }
+    .blog-sub { color: var(--muted); margin-bottom: 10px; }
+
+    .blog-article { background: var(--card); padding: 24px; border-radius: 14px; box-shadow: 0 6px 24px rgba(216,27,96,0.08); }
+    .blog-article h2 { color: var(--dark-pink); font-size: 22px; margin-top: 26px; margin-bottom: 10px; }
+    .blog-article h3 { color: var(--dark-pink); font-size: 18px; margin-bottom: 8px; }
+    .blog-article p { margin-bottom: 14px; }
+    .blog-article ul, .blog-article ol { margin: 8px 0 16px 22px; }
+    .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    .feature-card { padding: 16px; border-radius: 10px; background: #fff; border: 1px solid #fff0f2; }
+    .cta { display: inline-block; background: var(--dark-pink); color: #fff; padding: 12px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; margin-top: 10px; }
+    .faq { margin-top: 24px; }
+    .faq p { margin-bottom: 12px; }
+    .blog-footer { margin-top: 28px; padding-top: 18px; border-top: 1px dashed #ffd7e6; color: var(--muted); font-size: 14px; }
+    @media (max-width:700px) { .feature-grid { grid-template-columns:1fr; } .blog-header{ flex-direction:column; align-items:flex-start; } .blog-logo{ width:60px; height:60px; font-size:16px; } .blog-header h1{ font-size:24px; } }
+  </style>
+
+
+  <div class="blog-container">
+    <div class="blog-header">
+      <div class="blog-logo">PW</div>
+      <div>
+        <h1>Online Photo Selection &amp; Digital Album Maker — Photon Weddifly</h1>
+        <div class="blog-sub">Flipbook Digital Album, AI Face Recognition और आसान Online Photo Selection — प्रोफेशनल फोटोग्राफरों के लिए बनाया गया।</div>
+      </div>
+    </div>
+
+    <div class="blog-article">
+      <p><strong>Photon Weddifly</strong> — शादी का Photo Selection  को डिजिटल, तेज़ और बेहद सरल बनाना हमारा मिशन है। चाहे आप फोटोग्राफर हों या दुल्हा-दुल्हन, हमारी स्मार्ट Online Photo Selection Tool के द्वारा आप अपने क्लाइंट से आसानी से  Wedding का Photo Select करवा सकते है और आपका क्लाइंट कही से भी और किसी भी डिवाइस से Photo Select कर सकता है </p>
+
+      <h2>क्यों चुनें Photon Weddifly?</h2>
+      <ul>
+        <li><strong>तेज़ और यूज़र-फ्रेंडली:</strong> क्लाइंट आसानी से फोटो देखकर चुन सकते हैं — मोबाइल और डेस्कटॉप दोनों पर।</li>
+        <li><strong>Flipbook Digital Album:</strong> सुंदर, एनिमेटेड फ्लिपबुक जो असली एलबम जैसा अनुभव देता है और QR/Link से शेयर होता है।</li>
+        <li><strong>AI Face Recognition:</strong> चेहरे पहचान करिए — हर व्यक्ति की तस्वीरें ऑटोमैटिक ग्रुप में आएँगी, जिससे चयन और शेयरिंग और तेज़ हो जाती है।</li>
+      </ul>
+
+      <h2>मुख्य फीचर — जल्दी से समझें</h2>
+    
+        <div class="feature-card">
+          <h3>AI Face Recognition</h3>
+          <p>चेहरों के आधार पर automatic grouping — रिश्तेदारों और दोस्तों के लिए अलग-अलग link Create करके photo अलग कर देता है । बड़े इवेंट्स में यह फीचर आपका काफी समय बचत करेगा: समय, मेहनत और टेंशन से छुटकारा।</p>
+        </div>
+        <div class="feature-card">
+          <h3>Client Management</h3>
+          <p>क्लाइंट प्रोफाइल, उनके नोट्स और फाइनल चॉइस सेव करें — बार-बार जानकारी न डालनी पड़े। रिकॉर्डेड प्रेफरेंसेस से आप हर बार बेहतर सर्विस दे पाएँगे।</p>
+        </div>
+      </div>
+
+      <h2>फोटोग्राफर्स के लिए यह कैसे गेम-चेंजर है</h2>
+      <p>एक  प्रोफेशनल फोटोग्राफर के लिए समय ही सबसे कीमती संसाधन होता है। Photon Weddifly का मकसद यही है कि आप वही करिए जो आप सबसे अच्छा करते हैं — फ़ोटोग्राफी — और बाकी के Tension का काम हमारे टूल संभाल लेगा । यहाँ कुछ ठोस तरीके हैं जिनसे यह आपकी workflow बदल देगा:</p>
+      <ul>
+        <li><strong>समय की बचत:</strong> पारंपरिक तरीकों (USB/Hard drive भेजना, manual sorting) की जगह क्लाइंट सिर्फ लिंक पर जाकर कुछ ही मिनट में अपनी पसंद चुन लेते हैं। इससे photo selection का समय 50–80% तक घट सकता है।</li>
+        <li><strong>कम revisions:</strong> क्लाइंट के साथ visual proofing होने से revisions और misunderstandings कम होते हैं। आप पहले से ही client-approved photos के अनुसार final edits कर सकते हैं।</li>
+        <li><strong>प्रोफेशनल प्रेजेंटेशन:</strong> Flipbook और high-quality previews से आपका काम और भी professional दिखेगा — जो leads और referrals बढ़ाता है।</li>
+        <li><strong>ब्रांडिंग:</strong> हर shared flipbook पर आपका watermark और logo दिखता है — यह आपकी ब्रांड वैल्यू बढ़ाता है और unauthorized sharing पर नियंत्रण देता है।</li>
+        <li><strong>ऑटोमेशन:</strong> Auto-tagging, bulk download, और print-ready exports जैसे फीचर रूटिन कामों को automate करते हैं।</li>
+      </ul>
+
+      <h2>Flipbook Digital Album के फायदे</h2>
+      <p>Flipbook केवल एक खूबसूरत प्रेजेंटेशन नहीं है — यह आपकी सर्विस को एक product की तरह पैक करने का तरीका है। नीचे इसके कुछ महत्वपूर्ण फायदे दिए गए हैं:</p>
+      <ol>
+        <li><strong>इंप्रेशनल प्रेजेंटेशन:</strong> ग्राहक जब पहली बार अपना एलबम खोलते हैं तो flip animation, page transitions और zoom features से एक premium अनुभव मिलता है, जो पारंपरिक फोटो शेयरिंग से कहीं बेहतर है।</li>
+        <li><strong>सुलभता:</strong> QR कोड या लिंक से कोई भी एम्प्लॉई, परिवार या मित्र तुरंत तस्वीरें देख सकते हैं — भले ही उनके पास technical skills न हों।</li>
+        <li><strong>SEO और शेयरिंग:</strong> Flipbook के पब्लिक पेज से आपका वर्क ऑनलाइन index होगा — जिससे नए क्लाइंट्स तक पहुँच बनती है।</li>
+        <li><strong>कस्टम लेआउट:</strong> अलग-अलग थीम, बैकग्राउंड और टेक्स्ट ऑप्शन से आप हर जोड़े के लिए personalized एल्बम बना सकते हैं।</li>
+        <li><strong>ऑफलाइन-प्रिंट रीडी:</strong> Flipbook का print-ready export आपके प्रिंटर या पैकेजिंग पार्टनर के लिए सीधे इस्तेमाल किया जा सकता है।</li>
+      </ol>
+
+      <h2>AI Face Recognition कैसे समय बचाता है</h2>
+      <p>AI Face Recognition सिर्फ एक photo Sharing software नहीं — यह practical समस्या का हल है। बड़े शादी समारोहों में हजारों फोटो होते हैं और हर फोटो में कई लोगों के चेहरे होते हैं। चेहरों की automatic grouping से आप और आपके क्लाइंट दोनों को मिलता है:</p>
+      <ul>
+        <li><strong>तेज़ सर्च:</strong> किसी भी व्यक्ति के सारे फोटो बस एक क्लिक में मिल जाते हैं।</li>
+        <li><strong>auto-tagging:</strong> चेहरे के आधार पर नाम या रिश्तेदारी जोड़ना आसान होता है — जिससे बाद में फोटो select करना सरल हो जाता है।</li>
+        <li><strong>accuracy &amp; privacy:</strong> हमारा सिस्टम face recognition को secure तरीके से प्रोसेस करता है — sensitive data encryption और local processing options उपलब्ध हैं ताकि privacy बनी रहे।</li>
+        <li><strong>use-case:</strong> मान लीजिए दुल्हन चाहती हैं कि सिर्फ परिवार के बड़े लोगों की तस्वीरें एक अलग एल्बम में हों — AI से यह काम मिनटों में हो जाता है, न कि घंटों में।</li>
+      </ul>
+
+      <h2>फोटोग्राफर्स के लिए बिजनेस ग्रोथ टिप्स</h2>
+      <p>Photon Weddifly का इस्तेमाल करके आप सिर्फ काम तेज़ नहीं करेंगे, बल्कि अपने बिजनेस को भी बढ़ा पाएँगे। नीचे कुछ प्रैक्टिकल टिप्स दिए गए हैं जो आप तुरंत लागू कर सकते हैं:</p>
+      <ul>
+        <li><strong>Flipbook को Portfolio बनाइए:</strong> हर सफल प्रोजेक्ट की flipbook को अपनी वेबसाइट पर showcase करें — यह संभावित क्लाइंट्स को आपके काम का बेहतर अंदाज़ देता है।</li>
+        <li><strong>QR को Promos में जोड़ें:</strong> visiting cards, brochures और event banners पर flipbook के QR लगाएँ — लोग स्कैन करके तुरंत आपका काम देख पाएँगे।</li>
+        <li><strong>Client Testimonials:</strong> एलबम के अंदर छोटे client reviews डालें — इससे trust build होता है और conversion बढ़ता है।</li>
+        <li><strong>SEO के लिए optimize करें:</strong> Flipbook के पब्लिक पेज पर descriptive titles, ALT text और structured data डालें — इससे Google से organic traffic मिलेगा।</li>
+        <li><strong>पार्टनरशिप:</strong> local printers और framing shops के साथ साझेदारी करें — आप उन्हें print-ready फ़ाइल देकर कमाई के नए रास्ते खोल सकते हैं।</li>
+      </ul>
+
+      <h2>कैसे शुरू करें (Quick Start)</h2>
+      <ol>
+        <li>हमारी वेबसाइट पर जाएँ और अपना प्रोजेक्ट बनाइए।</li>
+        <li>फोटो अपलोड करें और एल्बम-लेआउट चुनें।</li>
+        <li>AI tagging और grouping लागू करें (या manual tag चुनें)।</li>
+        <li>क्लाइंट को लिंक/QR भेजें — जब वे चुन लें, आप final download या print-ready फ़ाइल निकाल पाएंगे।</li>
+      </ol>
+
+      <a href="https://riyafilm3-cell.github.io/" class="cta">Demo देखें / Sign up करें</a>
+
+      
+      <h2>भविष्य की योजना — डिजिटल वेडिंग एलबम का नया दौर</h2>
+      <p>डिजिटल ट्रांसफॉर्मेशन रुकने वाला नहीं है। आने वाले वर्षों में हम देखेंगें कि हर स्टूडियो और फ़ोटोग्राफर डिजिटल फर्स्ट अप्रोच अपनाएगा। Photon Weddifly इस बदलाव को आसान बनाता है — चाहे यह AI improvements हों, AR-based previews हों या collaborative editing tools। हमारी roadmap में शामिल हैं:</p>
+      <ul>
+        <li><strong>AR Preview:</strong> ग्राहकों के लिए real-size album preview जहाँ वे देख सकें कि एलबम उनके गृह पर कैसा दिखेगा।</li>
+        <li><strong>Collaborative Editing:</strong> टीम और क्लाइंट दोनों एक साथ edits suggest कर सकेंगे।</li>
+        <li><strong>Better Localisation:</strong> कई भाषाओं में UI और support ताकि हर क्षेत्र के क्लाइंट आराम से इस्तेमाल कर सकें।</li>
+        <li><strong>Analytics for Photographers:</strong> कौन-सी images ज्यादा पसंद की जा रही हैं, कौन से pages ज़्यादा देखें जा रहे हैं — इन insights से आप अपने future shoots और marketing बेहतर कर पाएँगे।</li>
+      </ul>
+
+      <div class="faq">
+        <h3>अक्सर पूछे जाने वाले प्रश्न (FAQ)</h3>
+        <p><strong>Q:</strong> क्या यह मोबाइल पर भी ठीक काम करता है?<br>
+        <strong>A:</strong> हाँ — हमारा UI मोबाइल-फर्स्ट है और क्लाइंट पूरी प्रक्रिया मोबाइल से ही पूरा कर सकते हैं।</p>
+
+        <p><strong>Q:</strong> क्या चेहरे पहचान सुरक्षित है?<br>
+        <strong>A:</strong> हाँ — Face Recognition डेटा लोकली/secure server पर प्रोसेस होता है और हम प्राइवेसी बेस्ट प्रैक्टिस फॉलो करते हैं।</p>
+
+        <p><strong>Q:</strong> क्या मैं Flipbook को अपनी वेबसाइट में embed कर सकता हूँ?<br>
+        <strong>A:</strong> बिल्कुल — embed code, iframe और direct link तीनों उपलब्ध हैं।</p>
+
+        <p><strong>Q:</strong> क्या मैं print-ready फाइल डाउनलोड कर सकता हूँ?<br>
+        <strong>A:</strong> हाँ — high resolution print-ready exports उपलब्ध हैं, जिन्हें आप किसी भी प्रिंटर को दे सकते हैं।</p>
+      </div>
+
+      <div class="blog-footer">
+        <p>Photon Weddifly — India's Best Online Photo Selection &amp; Digital Album Platform.<br>• कॉल: +91-9234178017</p>
+        <p><small>© 2025 Bhagat Photo Art. All Rights Reserved.</small></p>
+      </div>
+    </div>
+                                </div>
+                            </div>
+
+                            <!-- in Gallery Ads -->
+                            <div class="h-100">
+                                <ins class="adsbygoogle" style="display:block"
+                                    data-ad-client="ca-pub-1288316055133352" data-ad-slot="5178983830"
+                                    data-ad-format="auto" data-full-width-responsive="true"></ins>
+                                <script>
+                                    (adsbygoogle = window.adsbygoogle || [])
+                                    .push({});
+                                </script>
+                            </div>
+                        </div>
+
+                    </div>
+                                            <div class="col-lg-4 col-12">
+                            <div class="card border-0 shadow-sm p-4">
+                                <h2 class="fs-5 mb-0 py-3" style="color:#e23751;">Recent Blogs</h2>
+                                <hr>
+                                <div class="mt-4">
+                                                                            <a href="/blog/enterprise-photo-selection-software-photon-weddifly"
+                                            class="card-body text-decoration-none d-flex px-0 py-3">
+                                            <img loading="lazy" class="me-3" style="height: 60px;width:60px;"
+                                                src="/media/spaces/EkN7TgExTJWos1gPQAKgFiHu5TSDnNeufW2GrMd5.jpg" alt="Enterprise Photo Selection Software | Photon Weddifly" />
+                                            <h3 class="card-title fs-6 mb-0">Enterprise Photo Selection Software | Photon Weddifly</h3>
+                                        </a>
+                                                                            <a href="/blog/premium-photo-selection-software-photon-weddifly"
+                                            class="card-body text-decoration-none d-flex px-0 py-3">
+                                            <img loading="lazy" class="me-3" style="height: 60px;width:60px;"
+                                                src="/media/spaces/T6ln1mZTsMaZzva92o8E3AJ4m6N4c64DMPRCwpNd.jpg" alt="Premium Photo Selection Software | Photon Weddifly" />
+                                            <h3 class="card-title fs-6 mb-0">Premium Photo Selection Software | Photon Weddifly</h3>
+                                        </a>
+                                                                            <a href="/blog/professional-photo-selection-software-photon-weddifly"
+                                            class="card-body text-decoration-none d-flex px-0 py-3">
+                                            <img loading="lazy" class="me-3" style="height: 60px;width:60px;"
+                                                src="/media/spaces/xEVFZ0Tele14RU4rQP7n9jx3JEzoonkM4BHbFABm.jpg" alt="Professional Photo Selection Software | Photon Weddifly" />
+                                            <h3 class="card-title fs-6 mb-0">Professional Photo Selection Software | Photon Weddifly</h3>
+                                        </a>
+                                                                            <a href="/blog/budget-photo-selection-software-photon-weddifly"
+                                            class="card-body text-decoration-none d-flex px-0 py-3">
+                                            <img loading="lazy" class="me-3" style="height: 60px;width:60px;"
+                                                src="/media/spaces/8ZWzqUeXoo1xrhxGJewFBa12p9Bv4qtN70v7lkhq.jpg" alt="Budget Photo Selection Software | Photon Weddifly" />
+                                            <h3 class="card-title fs-6 mb-0">Budget Photo Selection Software | Photon Weddifly</h3>
+                                        </a>
+                                                                            <a href="/blog/low-cost-photo-selection-software-photon-weddifly"
+                                            class="card-body text-decoration-none d-flex px-0 py-3">
+                                            <img loading="lazy" class="me-3" style="height: 60px;width:60px;"
+                                                src="/media/spaces/rQ6O0fCzw9IxFn3NbPriFaqXv2AHMOvjRPEAoMG0.jpg" alt="Low Cost Photo Selection Software | Photon Weddifly" />
+                                            <h3 class="card-title fs-6 mb-0">Low Cost Photo Selection Software | Photon Weddifly</h3>
+                                        </a>
+                                                                            <a href="/blog/affordable-photo-selection-software-photon-weddifly"
+                                            class="card-body text-decoration-none d-flex px-0 py-3">
+                                            <img loading="lazy" class="me-3" style="height: 60px;width:60px;"
+                                                src="/media/spaces/mc4uYzZjWu67NnT9AN5lCuhSK0OaqKErXpoxJSXC.jpg" alt="Affordable Photo Selection Software | Photon Weddifly" />
+                                            <h3 class="card-title fs-6 mb-0">Affordable Photo Selection Software | Photon Weddifly</h3>
+                                        </a>
+                                                                            <a href="/blog/cheap-photo-selection-software-photon-weddifly"
+                                            class="card-body text-decoration-none d-flex px-0 py-3">
+                                            <img loading="lazy" class="me-3" style="height: 60px;width:60px;"
+                                                src="/media/spaces/3YptHE16ARFo2jbdQuuiUm7AHoN62A5YOC91acRp.jpg" alt="Cheap Photo Selection Software | Photon Weddifly" />
+                                            <h3 class="card-title fs-6 mb-0">Cheap Photo Selection Software | Photon Weddifly</h3>
+                                        </a>
+                                                                            <a href="/blog/srinagar-photo-selection-software-photon-weddifly"
+                                            class="card-body text-decoration-none d-flex px-0 py-3">
+                                            <img loading="lazy" class="me-3" style="height: 60px;width:60px;"
+                                                src="/media/spaces/ETYVQU8HD4lTTGe4P7KgHr7hOjCFejDV3iFks6IT.jpg" alt="Srinagar Photo Selection Software | Photon Weddifly" />
+                                            <h3 class="card-title fs-6 mb-0">Srinagar Photo Selection Software | Photon Weddifly</h3>
+                                        </a>
+                                                                            <a href="/blog/jammu-wedding-photography-made-simple-with-photo-selection-digital-sharing"
+                                            class="card-body text-decoration-none d-flex px-0 py-3">
+                                            <img loading="lazy" class="me-3" style="height: 60px;width:60px;"
+                                                src="/media/spaces/OgyWQ8XEnqAGGyhlwTA2pxRmcPj8gQmJygLjWIQr.jpg" alt="Jammu Wedding Photography Made Simple with Photo Selection &amp; Digital Sharing" />
+                                            <h3 class="card-title fs-6 mb-0">Jammu Wedding Photography Made Simple with Photo Selection &amp; Digital Sharing</h3>
+                                        </a>
+                                                                            <a href="/blog/shimla-photo-selection-software-photon-weddifly"
+                                            class="card-body text-decoration-none d-flex px-0 py-3">
+                                            <img loading="lazy" class="me-3" style="height: 60px;width:60px;"
+                                                src="/media/spaces/52uGOquW85ir8EKoajjvMnX8dpdj1sERpJntOymK.jpg" alt="Shimla Photo Selection Software | Photon Weddifly" />
+                                            <h3 class="card-title fs-6 mb-0">Shimla Photo Selection Software | Photon Weddifly</h3>
+                                        </a>
+                                                                    </div>
+                            </div>
+                        </div>
+                                    </div>
+            </div>
+        </section>
+        
+        <section class="big-brand" aria-hidden="true">
+    <div class="big-brand-stars">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="big-brand-tag">
+        <span class="pill">Made with <i class="fa-solid fa-heart"></i> for photographers · India</span>
+    </div>
+    <h2 class="big-brand-text">Photon<span class="dot">.</span></h2>
+    <div class="big-brand-shine"></div>
+</section>
+
+<footer class="ft" id="footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <img src="/public/assets/frontend/images/logo/logo.png" alt="Photon" style="height:44px;">
+                <p class="mt-3" style="max-width:320px;">AI-powered photo platform built for wedding &amp; event
+                    photographers.</p>
+                <div class="social mt-3">
+                    <a href="https://www.facebook.com/profile.php?id=100090868136267" aria-label="Facebook"><i
+                            class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.youtube.com/@weddifly" aria-label="YouTube"><i
+                            class="fa-brands fa-youtube"></i></a>
+                    <a href="https://www.instagram.com/photon.weddifly" aria-label="Instagram"><i
+                            class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-md-3 col-lg-2">
+                <h6>Product</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="/#features">Face Recognition</a></li>
+                    <li class="mb-2"><a href="/#products">Photo Selection</a></li>
+                    <li class="mb-2"><a href="/#products">FlipBook</a></li>
+                    <li class="mb-2 can-visible-to-this-device"><a href="/#pricing">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-3 col-lg-2">
+                <h6>Company</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="/about">About</a></li>
+                    <li class="mb-2"><a href="/blog">Blog</a></li>
+                    <li class="mb-2"><a href="/login">Login</a></li>
+                    <li class="mb-2"><a href="/register">Register</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-3 col-lg-2">
+                <h6>Legal</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="/privacy-policy">Privacy</a></li>
+                    <li class="mb-2"><a href="/refund-policy">Refund</a></li>
+                    <li class="mb-2"><a href="/terms-and-conditions">Terms</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-3 col-lg-2">
+                <h6>Contact</h6>
+                <p class="mb-1">+91 92341 78017</p>
+                <p class="mb-1">support@photonweddifly.com</p>
+                <p class="mb-0">Patna, India</p>
+            </div>
+        </div>
+        <div class="ft-bottom d-flex flex-wrap justify-content-between gap-2">
+            <span>&copy; 2021-2026 Bhagat Photo Art</span>
+            <span>Built by <a href="https://givni.in" target="_blank" rel="noopener">Givni Pvt. Ltd.</a></span>
+        </div>
+    </div>
+</footer>
+
+<script>
+    (function () {
+        var hdr = document.getElementById('siteHeader');
+        if (hdr) {
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 30) hdr.classList.add('scrolled');
+                else hdr.classList.remove('scrolled');
+            }, { passive: true });
+        }
+        var mobileToggle = document.getElementById('mobileToggle');
+        var mobileMenu = document.getElementById('mobileMenu');
+        if (mobileToggle && mobileMenu) {
+            mobileToggle.addEventListener('click', function () {
+                mobileMenu.classList.toggle('open');
+                var icon = mobileToggle.querySelector('i');
+                if (mobileMenu.classList.contains('open')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                } else {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            mobileMenu.querySelectorAll('a').forEach(function (a) {
+                a.addEventListener('click', function () {
+                    mobileMenu.classList.remove('open');
+                    var icon = mobileToggle.querySelector('i');
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                });
+            });
+        }
+    })();
+</script>
+    </div>
+    <script src="/public/assets/frontend/js/vendor/jquery-3.4.1.min.js"></script>
+    <script src="/public/assets/frontend/js/vendor.js"></script>
+    <script src="/public/assets/frontend/js/functions.js"></script>
+
+    <!-- AJAX FORM SUBMIT JS -->
+    <script src="/public/assets/js/ajax-form-submit.js"></script>
+    <script src="/public/plugins/sweetalert2/sweetalert2.min.js"></script>
+    <script src="/vendor/cdnjs.cloudflare.com/2d753e2dec.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            $('.shareButton').on('click', function() {
+                let button = $(this);
+                let blogId = button.data('id');
+                let blogSlug = button.data('slug');
+
+                let shareUrl = new URL("/blog/online-wedding-photo-selection-ai-face-recognition-software-photon-weddifly", location.origin);
+
+                let blogTitle = "Online Wedding Photo Selection \u0026 Ai Face Recognition Software | Photon Weddifly";
+                let text = 'Check out this blog: ' + blogTitle;
+
+                if (navigator.share) {
+                    navigator.share({
+                            title: blogTitle,
+                            text: text,
+                            url: shareUrl.href
+                        })
+                        .then(() => console.log('Shared successfully'))
+                        .catch((error) => console.error('Error sharing:', error));
+                } else {
+                    alert('Web Share API is not supported on this browser.');
+                }
+            });
+        });
+
+
+        // $(document).ready(function() {
+        //     $('.shareButton').on('click', function() {
+        //         // Retrieve the data-id attribute value from the button
+        //         let button = $(this);
+        //         let memberId = button.data('id');
+
+        //         let shareUrl = new URL("https://riyafilm3-cell.github.io/" + memberId);
+        //         let text = `Check out this link!`;
+        //         // Make an API request to get the value from the database
+        //         if (navigator.share) {
+        //             // Use the retrieved value (assuming it's a URL) for sharing
+        //             navigator.share({
+        //                     title: 'Photonweddifly',
+        //                     text: text, // You can customize the sharing text
+        //                     url: shareUrl // Replace with the actual property from your database response
+        //                 })
+        //                 .then(() => console.log('Shared successfully'))
+        //                 .catch((error) => console.error('Error sharing:', error));
+        //         } else {
+        //             // Fallback if Web Share API is not supported
+        //             alert('Web Share API is not supported on this browser.');
+        //         }
+        //     });
+        // });
+    </script>
+</body>
+
+</html>

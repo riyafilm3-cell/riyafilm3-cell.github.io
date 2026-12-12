@@ -1,0 +1,10 @@
+shots/
+*.zip
+.DS_Store
+__MACOSX/
+tools/failures.json
+tools/missing.json
+tools/spaces-failures.json
+tools/asset-map.json
+compare.html
+tools/bin/
