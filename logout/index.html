@@ -2,5 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><title>Logging out…</title>
 <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,Segoe UI,sans-serif;color:#475569}</style>
 </head><body><p>Logging out…</p>
-<script>try{localStorage.removeItem('clone_auth')}catch(e){}location.replace('/');</script>
+<script>
+try { localStorage.removeItem('photon_session_v1'); localStorage.removeItem('clone_auth'); } catch (e) {}
+location.replace('/');
+</script>
 </body></html>

@@ -4430,11 +4430,8 @@
                                                                             <option value="ZW">ZW (Zimbabwe)</option>
                                                                     </select>
                                 <input type="number" name="phone" id="phone" placeholder="Phone" required>
-                                <button type="button" id="send-otp" class="btn-line send-otp" disabled>OTP</button>
-                            </div>
-                            <small id="phone-help" class="text-danger d-none" style="font-size:11px;"></small>
-                            <input type="number" name="otp" id="otp" placeholder="Enter OTP">
-                            <div class="d-flex gap-2">
+                                                            </div>
+                                                                                    <div class="d-flex gap-2">
                                 <input type="password" name="password" placeholder="Password" required>
                                 <input type="password" name="password_confirmation" placeholder="Confirm" required>
                             </div>
@@ -4442,7 +4439,7 @@
                                 <input type="checkbox" name="marketing_consent" id="reg-consent" value="1" required style="margin-top:3px;flex:0 0 auto;width:16px;height:16px;">
                                 <span>I would like to receive communication from <b>Photon Weddifly</b> via SMS, Email, RCS, and WhatsApp for services, offers, and updates.</span>
                             </label>
-                            <button type="submit" id="register_submit" class="btn-brand w-100 justify-content-center" disabled style="margin-top:3px;">
+                            <button type="submit" id="register_submit" class="btn-brand w-100 justify-content-center" style="margin-top:3px;">
                                 Get started free <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
                             </button>
                         </form>
@@ -4454,9 +4451,6 @@
                             <button type="submit" class="btn-brand w-100 justify-content-center">
                                 Login <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
                             </button>
-                            <div class="text-center mt-2">
-                                <a href="/forgot-password" style="color:var(--brand);font-size:12px;text-decoration:none;">Forgot password?</a>
-                            </div>
                         </form>
                     </div>
                     <p class="lm-foot">By continuing, you agree to our <a href="/terms-and-conditions">Terms</a> &amp; <a href="/privacy-policy">Privacy</a></p>
@@ -4724,75 +4718,7 @@
     </script>
 
     
-    <script>
-        function isValidPhone(phone) { return /^\+?\d{7,15}$/.test(phone.trim()); }
-        (function() {
-            var sendBtn = document.getElementById('send-otp');
-            var countryCodeSelect = document.querySelector('select[name="country_code"]');
-            var phoneInput = document.getElementById('phone');
-            var phoneHelp = document.getElementById('phone-help');
-            var otpInput = document.getElementById('otp');
-            var registerBtn = document.getElementById('register_submit');
-            var consentBox = document.getElementById('reg-consent');
-            if (!sendBtn) return;
-
-            var resentOtp = false;
-            var otpSent = false;
-            // "Get started free" is enabled only once OTP is sent AND the consent box is ticked.
-            function syncRegBtn() { registerBtn.disabled = !(otpSent && consentBox && consentBox.checked); }
-            if (consentBox) consentBox.addEventListener('change', syncRegBtn);
-            registerBtn.disabled = true; sendBtn.disabled = true;
-
-            phoneInput.addEventListener('input', function() {
-                otpInput.value = ''; sendBtn.textContent = 'Send OTP';
-                otpSent = false; syncRegBtn();
-                sendBtn.disabled = !isValidPhone(phoneInput.value || '');
-                phoneHelp.classList.add('d-none');
-            });
-
-            sendBtn.addEventListener('click', function() {
-                if (resentOtp === true) {
-                    otpInput.value = ''; resentOtp = false;
-                    phoneHelp.classList.add('d-none');
-                    phoneInput.readOnly = false; phoneInput.focus();
-                    return;
-                }
-                var phone = phoneInput.value || '';
-                var countryCode = countryCodeSelect.value || '';
-                if (!isValidPhone(phone)) {
-                    phoneHelp.classList.remove('d-none');
-                    phoneHelp.textContent = 'Invalid phone number';
-                    return;
-                }
-                phoneHelp.classList.add('d-none');
-                sendBtn.disabled = true; sendBtn.textContent = 'Sending...';
-
-                fetch('/otp/send', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value },
-                    body: JSON.stringify({ country_code: countryCode, phone: phone })
-                })
-                .then(r => r.json())
-                .then(function(data) {
-                    if (data && data.success) {
-                        phoneInput.readOnly = true; otpInput.focus();
-                        sendBtn.textContent = 'OTP Sent'; otpSent = true; syncRegBtn();
-                        setTimeout(function() { sendBtn.disabled = false; sendBtn.textContent = 'Resend OTP'; resentOtp = true; }, 30000);
-                    } else {
-                        sendBtn.disabled = false; sendBtn.textContent = 'Send OTP';
-                        phoneHelp.classList.remove('d-none');
-                        phoneHelp.textContent = (data && data.message) ? data.message : 'Failed to send OTP';
-                    }
-                })
-                .catch(function(err) {
-                    console.error(err);
-                    sendBtn.disabled = false; sendBtn.textContent = 'Send OTP';
-                    phoneHelp.classList.remove('d-none');
-                    phoneHelp.textContent = 'Network error';
-                });
-            });
-        })();
-    </script>
+    
     <style>
     .pw-eye-toggle {
         position: absolute; top: 50%; right: 12px; transform: translateY(-50%);

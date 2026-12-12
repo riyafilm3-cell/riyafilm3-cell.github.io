@@ -1,97 +1,171 @@
 (function () {
   'use strict';
 
-  var JSON_ENDPOINTS = {
-    '/otp/send': { success: true, message: 'OTP sent (demo mode)' },
-    '/forgot-password': { success: true, message: 'OTP sent (demo mode)' },
-    '/forgot-password/send-otp': { success: true, message: 'OTP sent (demo mode)' },
-    '/forgot-password/reset': { success: true, message: 'Password updated (demo mode)' }
-  };
-  var TEXT_ENDPOINTS = {
-    '/login': 'Login successfully',
-    '/register': 'Registered Successfully'
-  };
+  var USERS = 'photon_users_v1';
+  var SESSION = 'photon_session_v1';
+  var LAST_EMAIL = 'photon_last_email';
 
+  function read(key) {
+    try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : []; } catch (e) { return []; }
+  }
+  function write(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+  function session() {
+    try { return localStorage.getItem(SESSION) || ''; } catch (e) { return ''; }
+  }
   function pathOf(u) {
-    try { return new URL(u, window.location.origin).pathname.replace(/\/+$/, '') || '/'; }
+    try { return new URL(u, location.origin).pathname.replace(/\/+$/, '') || '/'; }
     catch (e) { return String(u || ''); }
   }
 
-  function response(text, type) {
-    return {
-      ok: true, status: 200, statusText: 'OK', url: '',
-      headers: { get: function (k) { return String(k).toLowerCase() === 'content-type' ? type : null; } },
-      text: function () { return Promise.resolve(text); },
-      json: function () { return Promise.resolve(JSON.parse(text)); },
-      clone: function () { return this; }
-    };
+  async function hash(text) {
+    if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+      var data = new TextEncoder().encode(text);
+      var buf = await crypto.subtle.digest('SHA-256', data);
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ('0' + b.toString(16)).slice(-2);
+      }).join('');
+    }
+    return 'plain:' + text;
   }
 
-  function markAuth() {
-    try { localStorage.setItem('clone_auth', '1'); } catch (e) {}
+  function formToObject(formData) {
+    var out = {};
+    formData.forEach(function (v, k) {
+      if (out[k] !== undefined) {
+        if (!Array.isArray(out[k])) out[k] = [out[k]];
+        out[k].push(v);
+      } else out[k] = v;
+    });
+    return out;
   }
 
-  var nativeFetch = window.fetch;
-  if (nativeFetch) {
-    window.fetch = function (input, init) {
-      var url = typeof input === 'string' ? input : (input && input.url) || '';
-      var method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
-      var p = pathOf(url);
-      if (JSON_ENDPOINTS[p]) return Promise.resolve(response(JSON.stringify(JSON_ENDPOINTS[p]), 'application/json'));
-      if (TEXT_ENDPOINTS[p] && method === 'POST') {
-        markAuth();
-        return Promise.resolve(response(TEXT_ENDPOINTS[p], 'text/plain'));
-      }
-      return nativeFetch.apply(this, arguments);
-    };
+  var handlers = {};
+
+  handlers['/register'] = async function (d) {
+    var email = String(d.email || '').trim().toLowerCase();
+    var pass = String(d.password || '');
+    var confirm = String(d.password_confirmation || '');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { ok: false, msg: 'Please enter a valid email address.' };
+    if (pass.length < 6) return { ok: false, msg: 'Password must be at least 6 characters.' };
+    if (confirm && pass !== confirm) return { ok: false, msg: 'Passwords do not match.' };
+
+    var users = read(USERS);
+    if (users.some(function (u) { return u.email === email; })) {
+      return { ok: false, msg: 'An account with this email already exists. Please log in.' };
+    }
+    users.push({
+      email: email,
+      name: String(d.name || '').trim(),
+      phone: (d.country_code ? '+' + d.country_code + ' ' : '') + String(d.phone || '').trim(),
+      profession: String(d.profession || ''),
+      hash: await hash(pass),
+      createdAt: new Date().toISOString()
+    });
+    write(USERS, users);
+    try { localStorage.setItem(LAST_EMAIL, email); sessionStorage.setItem('photon_flash', 'Account created successfully. Please log in.'); } catch (e) {}
+    return { ok: true, msg: 'Registered Successfully' };
+  };
+
+  handlers['/login'] = async function (d) {
+    var email = String(d.email || '').trim().toLowerCase();
+    var pass = String(d.password || '');
+    var user = read(USERS).find(function (u) { return u.email === email; });
+    if (!user) return { ok: false, msg: 'No account found with this email. Please sign up first.' };
+    if (user.hash !== await hash(pass)) return { ok: false, msg: 'Invalid email or password.' };
+    try { localStorage.setItem(SESSION, email); sessionStorage.setItem('photon_flash', 'Login successfully. Welcome back!'); } catch (e) {}
+    return { ok: true, msg: 'Login successfully' };
+  };
+
+  function fakeXhr() {
+    return { abort: function () {}, done: function () { return this; }, fail: function () { return this; }, always: function () { return this; } };
   }
 
   function patchJQuery() {
     var $ = window.jQuery;
-    if (!$ || $.ajax.__demoPatched) return;
+    if (!$ || $.ajax.__authPatched) return;
     var nativeAjax = $.ajax;
-    var demoAjax = function (opts) {
+    var wrapped = function (opts) {
       var isStr = typeof opts === 'string';
       var url = isStr ? opts : (opts && opts.url) || '';
       var method = String((!isStr && opts.type) || 'GET').toUpperCase();
       var p = pathOf(url);
-      var fake = {
-        abort: function () {},
-        done: function () { return this; },
-        fail: function () { return this; },
-        always: function () { return this; }
-      };
-      if (TEXT_ENDPOINTS[p] && method === 'POST') {
-        markAuth();
-        setTimeout(function () {
-          if (opts.beforeSend) opts.beforeSend();
-          if (opts.success) opts.success(TEXT_ENDPOINTS[p], 'success', fake);
-          if (opts.complete) opts.complete(fake, 'success');
-        }, 350);
-        return fake;
-      }
-      if (JSON_ENDPOINTS[p]) {
-        setTimeout(function () {
-          if (opts.success) opts.success(JSON_ENDPOINTS[p], 'success', fake);
-          if (opts.complete) opts.complete(fake, 'success');
-        }, 350);
-        return fake;
-      }
-      return nativeAjax.apply(this, arguments);
+      if (!handlers[p] || method !== 'POST') return nativeAjax.apply(this, arguments);
+
+      var xhr = fakeXhr();
+      var body = (!isStr && opts.data) || new FormData();
+      var data = body instanceof FormData ? formToObject(body) : (body || {});
+      setTimeout(function () {
+        if (opts.beforeSend) opts.beforeSend(xhr);
+        handlers[p](data).then(function (res) {
+          if (opts.success) opts.success(res.msg, 'success', xhr);
+          if (opts.complete) opts.complete(xhr, 'success');
+        }).catch(function () {
+          if (opts.success) opts.success('Something went wrong. Please try again.', 'error', xhr);
+          if (opts.complete) opts.complete(xhr, 'error');
+        });
+      }, 250);
+      return xhr;
     };
-    demoAjax.__demoPatched = true;
-    $.ajax = demoAjax;
+    wrapped.__authPatched = true;
+    $.ajax = wrapped;
   }
+
+  function toast(msg) {
+    var el = document.createElement('div');
+    el.textContent = msg;
+    el.setAttribute('role', 'status');
+    el.style.cssText = 'position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:99999;background:#0f172a;color:#fff;' +
+      'padding:12px 18px;border-radius:12px;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;' +
+      'box-shadow:0 10px 30px rgba(15,23,42,.25);opacity:0;transition:opacity .25s,top .25s';
+    document.body.appendChild(el);
+    requestAnimationFrame(function () { el.style.opacity = '1'; el.style.top = '30px'; });
+    setTimeout(function () { el.style.opacity = '0'; el.style.top = '18px'; }, 3600);
+    setTimeout(function () { el.remove(); }, 4000);
+  }
+  try {
+    var flash = sessionStorage.getItem('photon_flash');
+    if (flash) {
+      sessionStorage.removeItem('photon_flash');
+      if (document.body) toast(flash);
+      else document.addEventListener('DOMContentLoaded', function () { toast(flash); });
+    }
+  } catch (e) {}
 
   if (window.jQuery) patchJQuery();
   document.addEventListener('DOMContentLoaded', patchJQuery);
   setTimeout(patchJQuery, 300);
   setTimeout(patchJQuery, 1200);
 
-  try {
-    var here = window.location.pathname.replace(/\/+$/, '') || '/';
-    if (here === '/login' && localStorage.getItem('clone_auth') === '1') {
-      window.location.replace('/');
-    }
-  } catch (e) {}
+  var here = (location.pathname.replace(/\/+$/, '') || '/');
+  if (session() && (here === '/login' || here === '/register')) {
+    location.replace('/');
+  }
+
+  if (here === '/login') {
+    try {
+      var email = localStorage.getItem(LAST_EMAIL);
+      var input = document.querySelector('form input[name=email]');
+      if (email && input && !input.value) {
+        input.value = email;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    } catch (e) {}
+  }
+
+  if (here === '/' && session()) {
+    var ready = function () {
+      document.querySelectorAll('a[href="/login"]').forEach(function (a) {
+        if (/login/i.test(a.textContent || '')) {
+          a.setAttribute('href', '/logout');
+          a.textContent = 'Logout';
+          if (a.classList.contains('nav-login')) a.classList.add('is-logout');
+        }
+      });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+    else ready();
+    setTimeout(ready, 600);
+  }
 })();

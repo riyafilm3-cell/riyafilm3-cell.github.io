@@ -66,15 +66,6 @@ a{display:inline-block;padding:11px 20px;border-radius:10px;background:#e23751;c
     return;
   }
 
-  if (p === '/logout') {
-    res.writeHead(302, { location: '/', 'set-cookie': 'clone_auth=; Path=/; Max-Age=0' });
-    return res.end();
-  }
-  if (p === '/login' && /clone_auth=1/.test(req.headers.cookie || '')) {
-    res.writeHead(302, { location: '/' });
-    return res.end();
-  }
-
   const file = resolveFile(p);
   if (!file) return send(res, 404, 'Not Found');
   const type = TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream';
